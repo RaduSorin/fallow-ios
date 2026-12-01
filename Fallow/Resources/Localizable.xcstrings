@@ -782,6 +782,26 @@
         }
       }
     },
+    "Claude reads the intention, the sign and the text of last month's notes to suggest three intentions. Nothing is kept on the server.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude citește intenția, semnul și textul notelor din luna trecută ca să-ți propună trei intenții. Nu se păstrează nimic pe server."
+          }
+        }
+      }
+    },
+    "Claude reads the intention, the sign and the text of this month's notes to write the summary. Nothing is kept on the server.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude citește intenția, semnul și textul notelor din luna asta ca să scrie rezumatul. Nu se păstrează nimic pe server."
+          }
+        }
+      }
+    },
     "Claude reads this with every message. Keep only what you are happy to share.": {
       "localizations": {
         "ro": {
@@ -2802,6 +2822,36 @@
         }
       }
     },
+    "Send last month's notes to Claude?": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trimiți notele lunii trecute la Claude?"
+          }
+        }
+      }
+    },
+    "Send this month's notes to Claude?": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trimiți notele lunii la Claude?"
+          }
+        }
+      }
+    },
+    "Send to Claude": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trimite la Claude"
+          }
+        }
+      }
+    },
     "Show and tick rhythms": {
       "localizations": {
         "ro": {
@@ -2848,6 +2898,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Conectează-te"
+          }
+        }
+      }
+    },
+    "Sign in to Claude again in Me, then try again.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conectează-te din nou la Claude din Eu, apoi încearcă iar."
           }
         }
       }
@@ -4178,6 +4238,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Intenția lunii te așteaptă."
+          }
+        }
+      }
+    },
+    "Your intention, the sign and this month's notes go to Claude through your Kitchen Tales account, only for this answer. Nothing is kept there.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intenția, semnul și notele lunii ajung la Claude prin contul tău Kitchen Tales, doar pentru acest răspuns. Nu se păstrează nimic acolo."
           }
         }
       }

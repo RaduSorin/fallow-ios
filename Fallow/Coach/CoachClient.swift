@@ -96,6 +96,8 @@ struct CoachRequest: Encodable, Sendable {
     var note: String?
     var context: String?
     var items: [String]?
+    /// The month as plain text, for "summary" and "intentions" (see OnDeviceAI.digest).
+    var month: String?
 }
 
 /// Talks to Cognito and to the coach. Stateless apart from the session store.
@@ -160,6 +162,24 @@ struct CoachClient: Sendable {
         let turns = messages.suffix(40).map { CoachRequest.Turn(role: $0.role.rawValue, text: $0.text) }
         let data = try await call(CoachRequest(kind: "remember", lang: english ? "en" : "ro", messages: Array(turns), note: note))
         return try JSONDecoder().decode(Out.self, from: data).text
+    }
+
+    /// Three or four sentences about the month, in the app's language.
+    func summarize(month: String, english: Bool) async throws -> String {
+        struct Out: Decodable { var text: String }
+        let data = try await call(CoachRequest(kind: "summary", lang: english ? "en" : "ro", month: month))
+        return try JSONDecoder().decode(Out.self, from: data).text.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    /// Three short ideas for next month's intention, in the app's language.
+    func intentionIdeas(month: String, english: Bool) async throws -> [String] {
+        struct Out: Decodable { var ideas: [String] }
+        let data = try await call(CoachRequest(kind: "intentions", lang: english ? "en" : "ro", month: month))
+        return try JSONDecoder().decode(Out.self, from: data).ideas
+            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+            .filter { !$0.isEmpty }
+            .prefix(3)
+            .map { $0 }
     }
 
     // MARK: Cognito

@@ -113,6 +113,35 @@ struct CoachTests {
         #expect(store.load() == nil)
     }
 
+    @Test func summaryAndIdeasSendTheMonthInTheAppLanguage() async throws {
+        let store = MemoryCoachSessionStore(CoachSession(email: "a@b.c", refreshToken: "r", idToken: "id", expiresAt: .now.addingTimeInterval(3600)))
+        StubProtocol.handler = { request in
+            let body = String(decoding: request.httpBody ?? Data(), as: UTF8.self)
+            if body.contains("intentions") {
+                return (200, #"{"data":{"mindCoach":"{\"kind\":\"intentions\",\"ideas\":[\" Odihnă \",\"\",\"Plimbări\",\"Somn\",\"Extra\"]}"}}"#)
+            }
+            return (200, #"{"data":{"mindCoach":"{\"kind\":\"summary\",\"text\":\" O lună blândă. \"}"}}"#)
+        }
+        let c = client(store)
+        let summary = try await c.summarize(month: "Intention: rest", english: false)
+        #expect(summary == "O lună blândă.")
+        let input = try #require((json(StubProtocol.seen[0])["variables"] as? [String: String])?["input"])
+        let parsed = try #require(try JSONSerialization.jsonObject(with: Data(input.utf8)) as? [String: Any])
+        #expect(parsed["kind"] as? String == "summary")
+        #expect(parsed["lang"] as? String == "ro")
+        #expect(parsed["month"] as? String == "Intention: rest")
+        #expect(parsed["messages"] == nil)
+
+        let ideas = try await c.intentionIdeas(month: "Intention: rest", english: false)
+        #expect(ideas == ["Odihnă", "Plimbări", "Somn"])
+    }
+
+    @Test func claudeComesFirstWhenItIsSetUp() {
+        #expect(MonthHelper.pick(claudeReady: true, onDeviceAvailable: true) == .claude)
+        #expect(MonthHelper.pick(claudeReady: false, onDeviceAvailable: true) == .onDevice)
+        #expect(MonthHelper.pick(claudeReady: false, onDeviceAvailable: false) == nil)
+    }
+
     @Test func notConfiguredMeansNoCalls() async {
         let c = CoachClient(config: nil, store: MemoryCoachSessionStore())
         #expect(!c.isConfigured)
