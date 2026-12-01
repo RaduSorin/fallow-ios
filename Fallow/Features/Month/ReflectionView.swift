@@ -58,6 +58,8 @@ struct ReflectionView: View {
                     }
                 }
 
+                toolsSections
+
                 if OnDeviceAI.isAvailable {
                     MonthSummarySection(plan: plan, notes: vault.contents?.notes(in: month) ?? []) { summary in
                         let current = answers[ReflectionQuestion.changed.rawValue] ?? ""
@@ -128,6 +130,42 @@ struct ReflectionView: View {
 
     private func binding(_ key: String) -> Binding<String> {
         Binding(get: { answers[key] ?? "" }, set: { answers[key] = $0 })
+    }
+
+    /// What helped most and where it did not fit, from the Friday notes' numbers and ratings only.
+    @ViewBuilder
+    private var toolsSections: some View {
+        let notes = vault.contents?.notes(in: month) ?? []
+        let helped = LookBack.helped(notes)
+        let poorFit = LookBack.poorFit(notes)
+        if !helped.isEmpty {
+            Section {
+                ForEach(helped) { tool in
+                    LabeledContent {
+                        Text(verbatim: "−" + (tool.averageDrop ?? 0).formatted(.number.precision(.fractionLength(0...1))))
+                            .monospacedDigit()
+                            .foregroundStyle(Theme.moss)
+                    } label: {
+                        Text(tool.title)
+                    }
+                }
+            } header: {
+                Text("What helped most")
+            } footer: {
+                Text("How much the feeling eased on average, from before to after.")
+            }
+        }
+        if !poorFit.isEmpty {
+            Section {
+                ForEach(poorFit) { tool in
+                    Text(tool.title)
+                }
+            } header: {
+                Text("Where it did not fit")
+            } footer: {
+                Text("Maybe change these, or leave them for another month.")
+            }
+        }
     }
 
     private func save() {

@@ -43,7 +43,7 @@ struct ExerciseSessionView: View {
             Task { await MindfulHealth.save(interval) }
         }
         .sheet(item: $writing, onDismiss: { run.close() }) { note in
-            NoteEditor(note: note, isNew: true)
+            NoteEditor(note: note, isNew: !(vault.contents?.notes.contains { $0.id == note.id } ?? false))
         }
         .confirmationDialog(Text("Stop the exercise?"), isPresented: $confirmStop, titleVisibility: .visible) {
             Button(role: .destructive) { run.close() } label: { Text("Stop") }
@@ -262,16 +262,18 @@ struct ExerciseSessionView: View {
     private func writeNote() {
         guard let exercise else { return }
         let today = Date.now
-        var note = Note(
-            date: DayKey.string(today),
-            month: MonthID(today),
+        let day = session?.friday ?? DayKey.string(today)
+        // A Friday that already has its note: open that one instead of writing a second.
+        var note = (session?.friday).flatMap { vault.contents?.fridayNote(on: $0) } ?? Note(
+            date: day,
+            month: DayKey.date(day).map { MonthID($0) } ?? MonthID(today),
             kind: .friday,
             exerciseId: exercise.id,
             title: exercise.title
         )
         // Rated on the Apple Watch during the exercise, if it was.
-        note.before = session?.before
-        note.after = session?.after
+        if let before = session?.before { note.before = before }
+        if let after = session?.after { note.after = after }
         writing = note
     }
 }
