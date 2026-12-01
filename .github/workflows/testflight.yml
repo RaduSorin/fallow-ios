@@ -1,7 +1,8 @@
 name: TestFlight
 
 # Started by hand: Actions › TestFlight › Run workflow. Archives the app on a macOS runner,
-# signs it with Xcode's automatic signing through an App Store Connect API key and uploads it.
+# archives with automatic signing through an App Store Connect API key, then signs for the App Store
+# with a temporary distribution certificate (see scripts/appstore_signing.py) and uploads it.
 on:
   workflow_dispatch:
 
@@ -59,16 +60,6 @@ jobs:
           chmod 600 "$KEY"
           echo "ASC_KEY_PATH=$KEY" >> "$GITHUB_ENV"
 
-      - name: Install Apple's intermediate certificates
-        # codesign embeds the chain up to Apple's root. Without the WWDR intermediates in a keychain
-        # the signature is incomplete and App Store Connect answers "Invalid Signature. Code failed
-        # to satisfy specified code requirement(s)".
-        run: |
-          for c in AppleWWDRCAG3 AppleWWDRCAG4 AppleWWDRCAG5 AppleWWDRCAG6; do
-            curl -fsSL "https://www.apple.com/certificateauthority/$c.cer" -o "$RUNNER_TEMP/$c.cer"
-            sudo security add-certificates -k /Library/Keychains/System.keychain "$RUNNER_TEMP/$c.cer" || true
-          done
-
       - name: Archive
         run: |
           xcodebuild archive \
@@ -86,41 +77,55 @@ jobs:
             | tee archive.log | grep -E '(error|\*\* )' || true
           grep -q '\*\* ARCHIVE SUCCEEDED \*\*' archive.log
 
-      - name: Upload to TestFlight
+      - name: Create the distribution certificate and profiles
+        run: python3 scripts/appstore_signing.py setup app.fallow.ios app.fallow.ios.widgets app.fallow.ios.watchkitapp app.fallow.ios.watchkitapp.widgets
+
+      - name: Sign for the App Store
         run: |
-          cat > "$RUNNER_TEMP/ExportOptions.plist" <<PLIST
-          <?xml version="1.0" encoding="UTF-8"?>
-          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-          <plist version="1.0">
-          <dict>
-            <key>method</key><string>app-store-connect</string>
-            <key>destination</key><string>upload</string>
-            <key>signingStyle</key><string>automatic</string>
-            <key>teamID</key><string>$APPLE_TEAM_ID</string>
-            <key>manageAppVersionAndBuildNumber</key><false/>
-          </dict>
-          </plist>
-          PLIST
           xcodebuild -exportArchive \
             -archivePath "$RUNNER_TEMP/Fallow.xcarchive" \
-            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
+            -exportOptionsPlist "$EXPORT_OPTIONS" \
             -exportPath "$RUNNER_TEMP/export" \
-            -allowProvisioningUpdates \
-            -authenticationKeyPath "$ASC_KEY_PATH" \
-            -authenticationKeyID "$ASC_KEY_ID" \
-            -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
-            | tee export.log | grep -E '(error|Upload|\*\* )' || true
+            | tee export.log | grep -E '(error|\*\* )' || true
           grep -q '\*\* EXPORT SUCCEEDED \*\*' export.log
+
+      - name: Re-sign with codesign's own designated requirement
+        # Xcode's export writes the designated requirement with the certificate name re-encoded
+        # (a composed "Á"), so it no longer matches the certificate and App Store Connect rejects
+        # it. Signing again lets codesign derive the requirement from the certificate itself.
+        run: |
+          IPA=$(ls "$RUNNER_TEMP"/export/*.ipa | head -1)
+          OUT="$RUNNER_TEMP/ipa"
+          rm -rf "$OUT" && mkdir -p "$OUT" && unzip -q "$IPA" -d "$OUT"
+          APP=$(ls -d "$OUT"/Payload/*.app | head -1)
+          find "$APP" -depth \( -name '*.appex' -o -name '*.app' -o -name '*.framework' -o -name '*.dylib' \) | while read -r BIN; do
+            codesign --force --sign "$SIGN_IDENTITY" --keychain "$SIGN_KEYCHAIN" \
+              --preserve-metadata=identifier,entitlements,flags,runtime --generate-entitlement-der "$BIN"
+          done
+          find "$APP" -depth \( -name '*.appex' -o -name '*.app' \) | while read -r BIN; do
+            echo "== $BIN"
+            codesign --verify --strict -vvv "$BIN" 2>&1
+          done
+          codesign --verify --deep --strict "$APP"
+          (cd "$OUT" && rm -f "$RUNNER_TEMP/Fallow.ipa" && zip -qry "$RUNNER_TEMP/Fallow.ipa" .)
+
+      - name: Upload to TestFlight
+        run: |
+          export API_PRIVATE_KEYS_DIR="$(dirname "$ASC_KEY_PATH")"
+          xcrun altool --upload-app -f "$RUNNER_TEMP/Fallow.ipa" -t ios --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID" \
+            --output-format normal 2>&1 | tee upload.log
+          # altool exits 0 even when Apple refuses the build.
+          if grep -qE "UPLOAD FAILED|ERROR:" upload.log || ! grep -qiE "UPLOAD SUCCEEDED|No errors uploading" upload.log; then
+            echo "::error::App Store Connect did not accept the build (see above)."
+            exit 1
+          fi
           echo "Build ${{ github.run_number }} is uploaded. It shows in TestFlight after Apple processes it (usually 10–30 minutes)."
 
-      - name: Show the signature
-        if: failure()
+      - name: Revoke the temporary certificate
+        if: always()
         run: |
-          security find-identity -v -p codesigning || true
-          APP=$(ls -d "$RUNNER_TEMP/Fallow.xcarchive"/Products/Applications/*.app | head -1)
-          codesign -dvvv "$APP" 2>&1 | grep -vE '^(Hash|CandidateCDHash)' || true
-          codesign -d -r- "$APP" 2>&1 || true
-          codesign --verify --deep --strict -vvv "$APP" 2>&1 || true
+          python3 scripts/appstore_signing.py cleanup || true
+          if [ -n "$SIGN_KEYCHAIN" ]; then security delete-keychain "$SIGN_KEYCHAIN" || true; fi
 
       - name: Remove the API key
         if: always()
@@ -134,3 +139,4 @@ jobs:
           path: |
             archive.log
             export.log
+            upload.log
