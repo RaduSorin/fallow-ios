@@ -27,6 +27,8 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: app.fallow.ios
+        # The TestFlight workflow archives with its own App Store profile (empty elsewhere).
+        PROVISIONING_PROFILE_SPECIFIER: "$(FALLOW_PROFILE_APP)"
         PRODUCT_NAME: Fallow
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_FILE: Fallow/Info.plist
@@ -54,6 +56,8 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: app.fallow.ios.widgets
+        # The TestFlight workflow archives with its own App Store profile (empty elsewhere).
+        PROVISIONING_PROFILE_SPECIFIER: "$(FALLOW_PROFILE_WIDGETS)"
         PRODUCT_NAME: FallowWidgets
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_FILE: FallowWidgets/Info.plist
@@ -82,6 +86,8 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: app.fallow.ios.watchkitapp
+        # The TestFlight workflow archives with its own App Store profile (empty elsewhere).
+        PROVISIONING_PROFILE_SPECIFIER: "$(FALLOW_PROFILE_WATCH)"
         PRODUCT_NAME: FallowWatch
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_FILE: FallowWatch/App/Info.plist
@@ -108,6 +114,8 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: app.fallow.ios.watchkitapp.widgets
+        # The TestFlight workflow archives with its own App Store profile (empty elsewhere).
+        PROVISIONING_PROFILE_SPECIFIER: "$(FALLOW_PROFILE_WATCH_WIDGETS)"
         PRODUCT_NAME: FallowWatchWidgets
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_FILE: FallowWatch/Complications/Info.plist
