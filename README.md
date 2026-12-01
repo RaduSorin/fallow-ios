@@ -23,7 +23,7 @@ One-time setup, once the Apple Developer account is approved:
    - `app.fallow.ios.widgets` with App Groups (`group.app.fallow.ios`).
    - `app.fallow.ios.watchkitapp` (the Apple Watch app) and `app.fallow.ios.watchkitapp.widgets` (its complications), both with App Groups (`group.app.fallow.ios`).
 2. **The app** in App Store Connect › Apps › + › New App: iOS, bundle id `app.fallow.ios`, SKU `fallow-ios`. If the name "Fallow" is taken, pick another listing name; the name on the home screen stays Fallow.
-3. **API key** in App Store Connect › Users and Access › Integrations › App Store Connect API: a team key with the **Admin** role (automatic signing needs it to create the distribution certificate and profiles). Download the `.p8` once.
+3. **API key** in App Store Connect › Users and Access › Integrations › App Store Connect API: a team key with the **Admin** role (the workflow creates a distribution certificate and profiles for each run and revokes the certificate afterwards, see `scripts/appstore_signing.py`). Download the `.p8` once.
 4. **Secrets** in this repo (Settings › Secrets and variables › Actions):
    - `ASC_KEY_ID`: the key's ID.
    - `ASC_ISSUER_ID`: the Issuer ID shown above the keys.
