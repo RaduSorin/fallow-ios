@@ -59,6 +59,16 @@ jobs:
           chmod 600 "$KEY"
           echo "ASC_KEY_PATH=$KEY" >> "$GITHUB_ENV"
 
+      - name: Install Apple's intermediate certificates
+        # codesign embeds the chain up to Apple's root. Without the WWDR intermediates in a keychain
+        # the signature is incomplete and App Store Connect answers "Invalid Signature. Code failed
+        # to satisfy specified code requirement(s)".
+        run: |
+          for c in AppleWWDRCAG3 AppleWWDRCAG4 AppleWWDRCAG5 AppleWWDRCAG6; do
+            curl -fsSL "https://www.apple.com/certificateauthority/$c.cer" -o "$RUNNER_TEMP/$c.cer"
+            sudo security add-certificates -k /Library/Keychains/System.keychain "$RUNNER_TEMP/$c.cer" || true
+          done
+
       - name: Archive
         run: |
           xcodebuild archive \
@@ -102,6 +112,15 @@ jobs:
             | tee export.log | grep -E '(error|Upload|\*\* )' || true
           grep -q '\*\* EXPORT SUCCEEDED \*\*' export.log
           echo "Build ${{ github.run_number }} is uploaded. It shows in TestFlight after Apple processes it (usually 10–30 minutes)."
+
+      - name: Show the signature
+        if: failure()
+        run: |
+          security find-identity -v -p codesigning || true
+          APP=$(ls -d "$RUNNER_TEMP/Fallow.xcarchive"/Products/Applications/*.app | head -1)
+          codesign -dvvv "$APP" 2>&1 | grep -vE '^(Hash|CandidateCDHash)' || true
+          codesign -d -r- "$APP" 2>&1 || true
+          codesign --verify --deep --strict -vvv "$APP" 2>&1 || true
 
       - name: Remove the API key
         if: always()
