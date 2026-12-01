@@ -29,6 +29,9 @@ final class ExerciseRun {
         /// The feeling rated on the watch, 0 to 10, put in the note's draft at the end.
         var before: Int?
         var after: Int?
+        /// The Friday it was started from ("2026-11-13"), so the note after it lands on that Friday
+        /// even when it is done later. Nil: started from the bank, the note is for today.
+        var friday: String?
 
         var isTimed: Bool { (minutes ?? 0) > 0 }
     }
@@ -40,9 +43,10 @@ final class ExerciseRun {
     /// Called after every change, with what the Apple Watch may mirror (nil when no exercise runs).
     @ObservationIgnored var onWatchChange: ((WatchExercise?) -> Void)?
 
-    func start(_ exercise: Exercise) {
+    func start(_ exercise: Exercise, friday: String? = nil) {
         close()
         var next = Session(exerciseID: exercise.id, minutes: exercise.minutes)
+        next.friday = friday
         next.stepCount = exercise.stepList.count
         if showStepsOnWatch { next.watchStepTexts = exercise.stepList }
         session = next

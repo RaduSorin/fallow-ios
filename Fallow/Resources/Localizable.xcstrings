@@ -252,6 +252,16 @@
         }
       }
     },
+    "A good month: you reached %lld Fridays.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O lună bună: ai ajuns la %lld vineri."
+          }
+        }
+      }
+    },
     "A line is enough": {
       "localizations": {
         "ro": {
@@ -342,6 +352,16 @@
         }
       }
     },
+    "A theme of your own for this evening, without an exercise from the bank.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O temă a ta pentru seara asta, fără un exercițiu din bancă."
+          }
+        }
+      }
+    },
     "A theme or an exercise for each Friday evening. Leave one empty to keep it free.": {
       "localizations": {
         "ro": {
@@ -418,6 +438,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "După un exercițiu ghidat cu cronometru, durata lui ajunge în Sănătate ca minute de mindfulness. Nimic din ce ai scris nu ajunge acolo."
+          }
+        }
+      }
+    },
+    "After the exercise": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "După exercițiu"
           }
         }
       }
@@ -628,6 +658,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Schimbă limba"
+          }
+        }
+      }
+    },
+    "Change the note": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schimbă nota"
           }
         }
       }
@@ -1142,6 +1182,16 @@
         }
       }
     },
+    "Feeling: %lld → %lld": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intensitatea: %1$lld → %2$lld"
+          }
+        }
+      }
+    },
     "File": {
       "localizations": {
         "ro": {
@@ -1272,6 +1322,16 @@
         }
       }
     },
+    "Fridays done": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vineri făcute"
+          }
+        }
+      }
+    },
     "Fridays so far": {
       "localizations": {
         "ro": {
@@ -1342,12 +1402,32 @@
         }
       }
     },
+    "How much the feeling eased on average, from before to after.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cu cât a scăzut în medie intensitatea, de la înainte la după."
+          }
+        }
+      }
+    },
     "How strong the feeling was before and after each Friday exercise": {
       "localizations": {
         "ro": {
           "stringUnit": {
             "state": "translated",
             "value": "Cât de puternică a fost trăirea înainte și după fiecare exercițiu de vineri"
+          }
+        }
+      }
+    },
+    "How well did it fit you?": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cât de bine ți s-a potrivit?"
           }
         }
       }
@@ -1632,6 +1712,16 @@
         }
       }
     },
+    "Maybe change these, or leave them for another month.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poate le schimbi sau le lași pentru altă lună."
+          }
+        }
+      }
+    },
     "Me": {
       "localizations": {
         "ro": {
@@ -1748,6 +1838,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mută sus ce apasă cel mai tare. Apoi împarte-l pe cel mai mare în pași mici."
+          }
+        }
+      }
+    },
+    "My Fridays": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vinerile mele"
           }
         }
       }
@@ -2018,6 +2118,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nimic nou de adăugat în notiță."
+          }
+        }
+      }
+    },
+    "Nothing planned for this evening. You can still write how it went.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nimic plănuit pentru seara asta. Poți scrie totuși cum a fost."
           }
         }
       }
@@ -2408,6 +2518,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Program"
+          }
+        }
+      }
+    },
+    "Propose from my bank": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Propune din banca mea"
           }
         }
       }
@@ -3672,6 +3792,16 @@
         }
       }
     },
+    "What helped most": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce a ajutat cel mai mult"
+          }
+        }
+      }
+    },
     "What helps you, what you avoid, where you left off…": {
       "localizations": {
         "ro": {
@@ -3768,6 +3898,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Când să-ți amintească Fallow?"
+          }
+        }
+      }
+    },
+    "Where it did not fit": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unde nu s-a potrivit"
           }
         }
       }
@@ -3928,6 +4068,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ai spus în reflecția lunii că ai văzut semnul pe care ți l-ai ales."
+          }
+        }
+      }
+    },
+    "You write the note on the evening itself. Until then you can read the exercise.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nota o scrii chiar în seara aceea. Până atunci poți citi exercițiul."
           }
         }
       }

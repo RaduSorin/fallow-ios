@@ -35,6 +35,10 @@ struct TodayView: View {
                 }
             }
 
+            if let plan, !plan.fridays.isEmpty {
+                FridayList(plan: plan)
+            }
+
             if let friday = todaysFriday {
                 NotebookCard {
                     SpecimenLabel(text: "Tonight")
@@ -42,7 +46,7 @@ struct TodayView: View {
                         .font(.notebookTitle(.title3))
                     if let exercise = vault.contents?.exercise(friday.exerciseId) {
                         Button {
-                            run.start(exercise)
+                            run.start(exercise, friday: friday.date)
                         } label: {
                             Label { Text("Start the exercise") } icon: { Image(systemName: "play.fill") }
                         }
@@ -83,6 +87,11 @@ struct TodayView: View {
     }
 
     private func writeFridayNote(_ friday: FridayPlan) {
+        // Tonight's note already written: open it again rather than starting a second one.
+        if let note = vault.contents?.fridayNote(on: friday.date) {
+            writing = note
+            return
+        }
         writing = Note(
             date: todayKey, month: month, kind: .friday,
             exerciseId: friday.exerciseId, title: friday.title.isEmpty ? nil : friday.title
@@ -97,7 +106,7 @@ struct TodayView: View {
             router.pending = nil
             guard let friday = todaysFriday else { return }
             if let exercise = vault.contents?.exercise(friday.exerciseId) {
-                if run.session == nil { run.start(exercise) }
+                if run.session == nil { run.start(exercise, friday: friday.date) }
             } else {
                 writeFridayNote(friday)
             }

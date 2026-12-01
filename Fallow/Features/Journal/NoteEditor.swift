@@ -221,6 +221,11 @@ struct NoteRow: View {
                         .font(.specimenLabel)
                         .foregroundStyle(Theme.moss)
                 }
+                if let fit = note.fit {
+                    Text(fit.label)
+                        .font(.specimenLabel)
+                        .foregroundStyle(fit == .no ? Theme.inkMuted : Theme.moss)
+                }
             }
             if let title = note.title, !title.isEmpty, note.kind == .friday {
                 Text(title).font(.notebookTitle(.headline))

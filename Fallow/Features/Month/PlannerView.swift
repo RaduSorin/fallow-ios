@@ -6,6 +6,7 @@ struct PlannerView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var draft: MonthPlan
     @State private var failed = false
+    @State private var proposedOnce = false
 
     private var bank: [Exercise] { vault.contents?.sortedExercises ?? [] }
 
@@ -101,6 +102,14 @@ struct PlannerView: View {
                                 Text(friday.dayName)
                             }
                         }
+                        if !bank.isEmpty {
+                            Button {
+                                propose()
+                            } label: {
+                                Label { Text("Propose from my bank") } icon: { Image(systemName: "wand.and.stars") }
+                            }
+                            .accessibilityIdentifier("planner.propose")
+                        }
                     } header: {
                         Text("Fridays")
                     } footer: {
@@ -128,6 +137,25 @@ struct PlannerView: View {
                 Button { } label: { Text("OK") }
             }
         }
+        .onAppear {
+            // A month planned for the first time starts with its Fridays filled from the bank,
+            // like Răgaz did. Each one can still be changed or cleared.
+            guard !proposedOnce, vault.contents?.plan(for: draft.id) == nil,
+                  draft.fridays.allSatisfy({ $0.exerciseId == nil && $0.title.isEmpty }) else { return }
+            proposedOnce = true
+            propose()
+        }
+    }
+
+    /// Fills the empty Fridays still ahead with exercises from the bank, the ones not planned in
+    /// the last two months first.
+    private func propose() {
+        guard let contents = vault.contents else { return }
+        draft = draft.proposing(
+            from: bank,
+            recentlyUsed: contents.recentlyUsedExercises(before: draft.id),
+            today: DayKey.string(.now)
+        )
     }
 
     private func save() {

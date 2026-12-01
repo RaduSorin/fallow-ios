@@ -90,33 +90,7 @@ struct MonthView: View {
     }
 
     private func fridays(_ plan: MonthPlan) -> some View {
-        let written = Set(contents?.notes(in: month).filter { $0.kind == .friday }.map(\.date) ?? [])
-        let nextDate = plan.fridays.first { $0.date >= todayKey }?.date
-        return VStack(alignment: .leading, spacing: 8) {
-            SpecimenLabel(text: "Fridays")
-            NotebookCard {
-                ForEach(plan.fridays) { friday in
-                    HStack(alignment: .firstTextBaseline, spacing: 12) {
-                        Text(friday.dayName)
-                            .font(.specimenLabel)
-                            .foregroundStyle(Theme.inkMuted)
-                            .frame(width: 92, alignment: .leading)
-                        Text(friday.title.isEmpty ? String(localized: "Free") : friday.title)
-                            .fontWeight(friday.date == nextDate ? .semibold : .regular)
-                            .foregroundStyle(friday.date < todayKey ? Theme.inkMuted : Theme.ink)
-                        Spacer(minLength: 0)
-                        if written.contains(friday.date) {
-                            Image(systemName: "checkmark")
-                                .foregroundStyle(Theme.moss)
-                                .accessibilityLabel(Text("Note written"))
-                        }
-                    }
-                    if friday.id != plan.fridays.last?.id {
-                        Divider().overlay(Theme.cardBorder)
-                    }
-                }
-            }
-        }
+        FridayList(plan: plan)
     }
 
     /// Looking back: the month that just ended during its first week, else this one.
