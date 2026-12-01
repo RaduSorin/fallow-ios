@@ -1,7 +1,7 @@
 name: TestFlight
 
-# Started by hand: Actions › TestFlight › Run workflow. Archives the app on a macOS runner,
-# archives with automatic signing through an App Store Connect API key, then signs for the App Store
+# Started by hand: Actions › TestFlight › Run workflow. Archives the app on a macOS runner with
+# automatic signing through an App Store Connect API key, then signs it for the App Store
 # with a temporary distribution certificate (see scripts/appstore_signing.py) and uploads it.
 on:
   workflow_dispatch:
