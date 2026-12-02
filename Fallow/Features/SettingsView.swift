@@ -5,6 +5,8 @@ struct SettingsView: View {
     @Environment(\.locale) private var locale
     @Environment(Vault.self) private var vault
     @Environment(Backup.self) private var backup
+    /// Read when Me appears, not live: the row must not vanish while its page is open.
+    @State private var claudeInMe = true
     @State private var confirmErase = false
     @AppStorage(SeasonalIcon.key) private var seasonalIcon = false
 
@@ -38,10 +40,13 @@ struct SettingsView: View {
                 } label: {
                     Label { Text("Journal") } icon: { Image(systemName: "book.closed") }
                 }
-                NavigationLink {
-                    CoachView()
-                } label: {
-                    Label { Text(verbatim: "Claude") } icon: { Image(systemName: "bubble.left.and.text.bubble.right") }
+                // Once Claude is set up it has its own tab, so the row is only here for the setup.
+                if claudeInMe {
+                    NavigationLink {
+                        CoachView()
+                    } label: {
+                        Label { Text(verbatim: "Claude") } icon: { Image(systemName: "quote.bubble") }
+                    }
                 }
                 NavigationLink {
                     BackupView()
@@ -143,6 +148,7 @@ struct SettingsView: View {
                 }
             }
         }
+        .onAppear { claudeInMe = vault.contents?.coach?.consent != true }
         .confirmationDialog(
             Text("Erase everything?"),
             isPresented: $confirmErase,

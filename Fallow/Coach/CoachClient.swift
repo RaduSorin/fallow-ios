@@ -8,12 +8,16 @@ struct CoachConfig: Sendable, Equatable {
     var region: String
     var clientID: String
     var graphQLURL: URL
+    /// mind-coach-stream's function URL: the chat answer word by word. Without it the chat waits
+    /// for the whole answer through the API, as before.
+    var streamURL: URL?
 
     /// The Kitchen Tales family user pool (eu-central-1_mH3Vk6Rfm), its web app client and the API.
     static let kitchenTales: CoachConfig? = CoachConfig(
         region: "eu-central-1",
         clientID: "4eiiqrg9hfhm54ckehvnr2d86d",
-        graphQLURL: URL(string: "https://vm7rxsikqndzva5cntsnnziqoq.appsync-api.eu-central-1.amazonaws.com/graphql")!
+        graphQLURL: URL(string: "https://vm7rxsikqndzva5cntsnnziqoq.appsync-api.eu-central-1.amazonaws.com/graphql")!,
+        streamURL: nil
     )
 
     var cognitoURL: URL { URL(string: "https://cognito-idp.\(region).amazonaws.com/")! }
@@ -154,6 +158,61 @@ struct CoachClient: Sendable {
         let turns = messages.suffix(CoachState.send).map { CoachRequest.Turn(role: $0.role.rawValue, text: $0.text) }
         let data = try await call(CoachRequest(kind: "chat", lang: english ? "en" : "ro", messages: Array(turns), note: note, context: context))
         return try JSONDecoder().decode(Out.self, from: data).text
+    }
+
+    /// Claude's chat answer piece by piece, as it is written. Without a streaming address it gives
+    /// the whole answer as one piece.
+    func chatStream(_ messages: [CoachState.Message], note: String, context: String, english: Bool) -> AsyncThrowingStream<String, Error> {
+        AsyncThrowingStream { continuation in
+            let task = Task {
+                do {
+                    guard let url = config?.streamURL else {
+                        continuation.yield(try await chat(messages, note: note, context: context, english: english))
+                        continuation.finish()
+                        return
+                    }
+                    let turns = messages.suffix(CoachState.send).map { CoachRequest.Turn(role: $0.role.rawValue, text: $0.text) }
+                    let body = CoachRequest(kind: "chat", lang: english ? "en" : "ro", messages: Array(turns), note: note, context: context)
+                    let token = try await idToken()
+                    var http = URLRequest(url: url, timeoutInterval: 60)
+                    http.httpMethod = "POST"
+                    http.setValue("application/json", forHTTPHeaderField: "Content-Type")
+                    http.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
+                    http.httpBody = try JSONEncoder().encode(body)
+                    try await readStream(http, into: continuation)
+                    continuation.finish()
+                } catch {
+                    continuation.finish(throwing: error)
+                }
+            }
+            continuation.onTermination = { _ in task.cancel() }
+        }
+    }
+
+    /// One JSON line of mind-coach-stream's answer.
+    struct StreamLine: Decodable, Equatable {
+        var t: String?
+        var done: Bool?
+        var error: String?
+    }
+
+    /// Reads mind-coach-stream's lines and passes on the text pieces in order.
+    private func readStream(_ request: URLRequest, into continuation: AsyncThrowingStream<String, Error>.Continuation) async throws {
+        let offline: [URLError.Code] = [.notConnectedToInternet, .networkConnectionLost, .timedOut, .cannotFindHost]
+        do {
+            let (bytes, response) = try await session.bytes(for: request)
+            let status = (response as? HTTPURLResponse)?.statusCode ?? 0
+            if status == 401 { store.save(nil); throw CoachError.signedOut }
+            guard status == 200 else { throw CoachError.server("") }
+            for try await text in bytes.lines {
+                guard let line = try? JSONDecoder().decode(StreamLine.self, from: Data(text.utf8)) else { continue }
+                if let error = line.error { throw CoachError.server(error) }
+                if let piece = line.t { continuation.yield(piece) }
+                if line.done == true { break }
+            }
+        } catch let error as URLError where offline.contains(error.code) {
+            throw CoachError.offline
+        }
     }
 
     /// What Claude proposes to add to the note ("" when nothing new).

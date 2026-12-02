@@ -9,6 +9,8 @@ struct CoachView: View {
     @State private var email: String?
     @State private var draft = ""
     @State private var sending = false
+    /// Claude's answer while it is being written; saved to the vault once it is complete.
+    @State private var streaming: String?
     @State private var problem: LocalizedStringResource?
     @State private var showingNote = false
     @State private var proposal: String?
@@ -112,18 +114,26 @@ struct CoachView: View {
         VStack(spacing: 0) {
             ScrollViewReader { proxy in
                 ScrollView {
-                    LazyVStack(alignment: .leading, spacing: 10) {
+                    LazyVStack(alignment: .leading, spacing: 16) {
+                        seesChip
                         if coach.messages.isEmpty {
-                            Text("What is on your mind today?")
-                                .font(.notebookTitle(.title3).italic())
-                                .foregroundStyle(Theme.moss)
-                                .padding(.vertical, 24)
+                            starters
                         }
-                        ForEach(coach.messages) { message in
-                            Bubble(message: message).id(message.id)
+                        ForEach(Array(coach.messages.enumerated()), id: \.element.id) { index, message in
+                            if index == 0 || !Calendar.current.isDate(message.at, inSameDayAs: coach.messages[index - 1].at) {
+                                Text(message.at, format: .dateTime.weekday(.wide).day().month(.wide).hour().minute())
+                                    .specimen()
+                                    .frame(maxWidth: .infinity)
+                                    .padding(.top, 4)
+                            }
+                            LetterLine(message: message).id(message.id)
+                        }
+                        if let streaming, !streaming.isEmpty {
+                            LetterLine(message: .init(role: .assistant, text: streaming))
                         }
                         if sending {
-                            ProgressView().padding(.leading, 8).id("typing")
+                            // Until the answer is complete, so it is clear when Claude has finished.
+                            ThinkingDots().id("typing")
                         }
                         if let problem {
                             Text(problem)
@@ -131,32 +141,123 @@ struct CoachView: View {
                                 .foregroundStyle(.red)
                         }
                     }
-                    .padding(16)
+                    .padding(20)
                 }
+                .scrollDismissesKeyboard(.interactively)
                 .onChange(of: coach.messages.count) {
                     guard let last = coach.messages.last?.id else { return }
                     withAnimation { proxy.scrollTo(last, anchor: .bottom) }
+                }
+                .onChange(of: sending) {
+                    guard sending else { return }
+                    withAnimation { proxy.scrollTo("typing", anchor: .bottom) }
+                }
+                .onChange(of: streaming) {
+                    guard streaming != nil else { return }
+                    proxy.scrollTo("typing", anchor: .bottom)
                 }
                 .onAppear {
                     if let last = coach.messages.last?.id { proxy.scrollTo(last, anchor: .bottom) }
                 }
             }
-            HStack(alignment: .bottom, spacing: 8) {
-                TextField(text: $draft, axis: .vertical) { Text("Write to Claude") }
-                    .lineLimit(1...6)
-                    .padding(10)
-                    .background(Theme.card, in: RoundedRectangle(cornerRadius: 10))
-                    .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(Theme.cardBorder))
-                Button(action: send) {
-                    Image(systemName: "arrow.up.circle.fill").font(.title)
-                }
-                .disabled(sending || draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-                .accessibilityLabel(Text("Send"))
-            }
-            .padding(12)
-            .background(Theme.paper)
+            composer
         }
         .background(Theme.paper)
+    }
+
+    /// What Claude gets besides the conversation, always in sight; tap to change it.
+    private var seesChip: some View {
+        Menu {
+            levelPicker
+        } label: {
+            Label { seesText } icon: { Image(systemName: "eye") }
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(Theme.moss)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 5)
+                .background(Theme.moss.opacity(0.13), in: Capsule())
+                .frame(minHeight: 44)
+                .contentShape(Rectangle())
+        }
+        .frame(maxWidth: .infinity)
+        .accessibilityLabel(Text("What Claude sees"))
+        .accessibilityValue(seesText)
+    }
+
+    private var seesText: Text {
+        switch coach.level {
+        case .chat: Text("Sees only the conversation")
+        case .intention: Text("Sees the month's intention")
+        case .month: Text("Sees the intention and the Fridays")
+        }
+    }
+
+    /// An empty conversation: a question, and three ways to begin that fit the week.
+    private var starters: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("What is on your mind today?")
+                .font(.notebookTitle(.title2).italic())
+                .foregroundStyle(Theme.moss)
+                .padding(.vertical, 12)
+            ForEach(starterPrompts, id: \.self) { prompt in
+                Button {
+                    draft = prompt
+                    send()
+                } label: {
+                    Text(verbatim: prompt)
+                }
+                .buttonStyle(.fallowRow)
+                .disabled(sending)
+            }
+        }
+    }
+
+    private var starterPrompts: [String] {
+        let isMonday = Calendar.current.component(.weekday, from: .now) == 2
+        return [
+            String(localized: "How is my intention for this month going?"),
+            isMonday
+                ? String(localized: "Help me with this week's worry list")
+                : String(localized: "Help me get ready for this Friday"),
+            String(localized: "I just need to let it out"),
+        ]
+    }
+
+    private var canSend: Bool {
+        !sending && !draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
+    /// A line to write on, like the next line of a letter.
+    private var composer: some View {
+        HStack(alignment: .bottom, spacing: 10) {
+            TextField(text: $draft, axis: .vertical) { Text("Write to Claude") }
+                .font(.notebookTitle(.body).italic())
+                .foregroundStyle(Theme.ink)
+                .lineLimit(1...6)
+                .padding(.vertical, 8)
+                .overlay(alignment: .bottom) {
+                    Rectangle().fill(Theme.sage).frame(height: 1)
+                }
+            Button(action: send) {
+                Image(systemName: "arrow.up")
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(Theme.onMoss)
+                    .frame(width: 34, height: 34)
+                    .background(Theme.moss, in: Circle())
+                    .frame(width: 44, height: 44)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .disabled(!canSend)
+            .opacity(canSend ? 1 : 0.4)
+            .accessibilityLabel(Text("Send"))
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 6)
+        .background(Theme.paper)
+        .overlay(alignment: .top) {
+            Rectangle().fill(Theme.cardBorder).frame(height: 1)
+        }
     }
 
     private var menu: some View {
@@ -191,12 +292,25 @@ struct CoachView: View {
         let state = vault.contents?.coach ?? CoachState()
         let context = contents.coachContext(state.level, english: english)
         sending = true
+        streaming = ""
         Task {
-            defer { sending = false }
+            var text = ""
+            defer {
+                sending = false
+                streaming = nil
+            }
             do {
-                let answer = try await client.chat(state.messages, note: state.note, context: context, english: english)
+                for try await piece in client.chatStream(state.messages, note: state.note, context: context, english: english) {
+                    text += piece
+                    streaming = text
+                }
+                let answer = text.trimmingCharacters(in: .whitespacesAndNewlines)
+                guard !answer.isEmpty else { throw CoachError.server("") }
                 update { $0.append(.init(role: .assistant, text: answer)) }
             } catch {
+                // What already arrived stays, so a dropped connection does not lose the answer.
+                let partial = text.trimmingCharacters(in: .whitespacesAndNewlines)
+                if !partial.isEmpty { update { $0.append(.init(role: .assistant, text: partial + " …")) } }
                 show(error)
             }
         }
@@ -234,21 +348,67 @@ struct CoachView: View {
     }
 }
 
-private struct Bubble: View {
+/// One message, set like a letter: Claude's answer in serif on the page, what you wrote in moss
+/// italic with a sage rule beside it, like the month's intention.
+private struct LetterLine: View {
     let message: CoachState.Message
 
     var body: some View {
-        let mine = message.role == .user
-        HStack {
-            if mine { Spacer(minLength: 40) }
+        if message.role == .user {
             Text(message.text)
+                .font(.notebookTitle(.body).italic())
+                .foregroundStyle(Theme.moss)
+                .lineSpacing(2)
                 .textSelection(.enabled)
-                .padding(.horizontal, 12)
-                .padding(.vertical, 9)
-                .background(mine ? Theme.moss.opacity(0.14) : Theme.card, in: RoundedRectangle(cornerRadius: 12))
-                .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(mine ? .clear : Theme.cardBorder))
-            if !mine { Spacer(minLength: 40) }
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.leading, 12)
+                .overlay(alignment: .leading) {
+                    Rectangle().fill(Theme.sage).frame(width: 2)
+                }
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(Text("You: \(message.text)"))
+        } else {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(verbatim: "Claude").specimen()
+                Text(message.text)
+                    .font(.notebookTitle(.body))
+                    .foregroundStyle(Theme.ink)
+                    .lineSpacing(3)
+                    .textSelection(.enabled)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityElement(children: .combine)
         }
+    }
+}
+
+/// Shown for as long as Claude is answering, so its end is clear: four dots in the app's greens
+/// that rise and swell one after another, like a small wave. With Reduce Motion they stay still.
+struct ThinkingDots: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    private let shades: [Color] = [Theme.moss, Theme.sage, Theme.moss.opacity(0.55), Theme.sage.opacity(0.65)]
+
+    var body: some View {
+        TimelineView(.animation(minimumInterval: 1.0 / 30, paused: reduceMotion)) { context in
+            let time = context.date.timeIntervalSinceReferenceDate
+            HStack(spacing: 6) {
+                ForEach(shades.indices, id: \.self) { index in
+                    let wave = sin(time * 2.6 - Double(index) * 0.7)
+                    Circle()
+                        .fill(shades[index])
+                        .frame(width: 8, height: 8)
+                        .scaleEffect(reduceMotion ? 1 : 0.75 + 0.3 * (wave + 1) / 2)
+                        .offset(y: reduceMotion ? 0 : -5 * max(0, wave))
+                }
+            }
+            .frame(height: 20, alignment: .bottom)
+        }
+        .padding(.vertical, 4)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text("Claude is writing"))
     }
 }
 

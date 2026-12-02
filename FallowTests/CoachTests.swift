@@ -75,6 +75,40 @@ struct CoachTests {
         await #expect(throws: CoachError.newPasswordRequired) { try await client().signIn(email: "a@b.c", password: "x") }
     }
 
+    func streamingClient() -> CoachClient {
+        var streaming = config
+        streaming.streamURL = URL(string: "https://stream.lambda-url.eu-central-1.on.aws/")!
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.protocolClasses = [StubProtocol.self]
+        StubProtocol.seen = []
+        let store = MemoryCoachSessionStore(CoachSession(email: "a@b.c", refreshToken: "r", idToken: "id-1", expiresAt: .now.addingTimeInterval(3600)))
+        return CoachClient(config: streaming, store: store, session: URLSession(configuration: configuration))
+    }
+
+    @Test func chatStreamJoinsThePiecesInOrder() async throws {
+        StubProtocol.handler = { _ in (200, "{\"t\":\"Bună\"}\n{\"t\":\" seara\"}\n\n{\"done\":true}\n") }
+        var text = ""
+        for try await piece in streamingClient().chatStream([.init(role: .user, text: "Salut")], note: "", context: "", english: false) {
+            text += piece
+        }
+        #expect(text == "Bună seara")
+        let sent = try #require(StubProtocol.seen.last)
+        #expect(sent.url?.host == "stream.lambda-url.eu-central-1.on.aws")
+        #expect(sent.value(forHTTPHeaderField: "Authorization") == "Bearer id-1")
+        #expect(json(sent)["kind"] as? String == "chat")
+    }
+
+    @Test func chatStreamPassesOnTheServersWords() async {
+        StubProtocol.handler = { _ in (200, "{\"t\":\"Bu\"}\n{\"error\":\"Limit reached\"}\n") }
+        await #expect(throws: CoachError.server("Limit reached")) {
+            for try await _ in streamingClient().chatStream([.init(role: .user, text: "Salut")], note: "", context: "", english: true) {}
+        }
+        StubProtocol.handler = { _ in (401, "") }
+        await #expect(throws: CoachError.signedOut) {
+            for try await _ in streamingClient().chatStream([.init(role: .user, text: "Salut")], note: "", context: "", english: true) {}
+        }
+    }
+
     @Test func chatRefreshesTheTokenAndSendsFallowInput() async throws {
         let store = MemoryCoachSessionStore(CoachSession(email: "a@b.c", refreshToken: "refresh-1"))
         StubProtocol.handler = { request in

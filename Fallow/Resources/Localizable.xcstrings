@@ -742,6 +742,16 @@
         }
       }
     },
+    "Claude": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude"
+          }
+        }
+      }
+    },
     "Claude also sees": {
       "localizations": {
         "ro": {
@@ -768,6 +778,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Claude nu poate răspunde acum. Încearcă din nou peste puțin."
+          }
+        }
+      }
+    },
+    "Claude is writing": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude scrie"
           }
         }
       }
@@ -1402,6 +1422,26 @@
         }
       }
     },
+    "Help me get ready for this Friday": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajută-mă să mă pregătesc pentru vinerea asta"
+          }
+        }
+      }
+    },
+    "Help me with this week's worry list": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajută-mă cu lista de griji a săptămânii"
+          }
+        }
+      }
+    },
     "Herbarium": {
       "localizations": {
         "ro": {
@@ -1418,6 +1458,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cum a fost azi? Un rând ajunge."
+          }
+        }
+      }
+    },
+    "How is my intention for this month going?": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cum merge intenția mea pentru luna asta?"
           }
         }
       }
@@ -1468,6 +1518,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Am întrebat"
+          }
+        }
+      }
+    },
+    "I just need to let it out": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Am nevoie doar să mă descarc"
           }
         }
       }
@@ -2812,6 +2872,36 @@
         }
       }
     },
+    "Sees only the conversation": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vede doar conversația"
+          }
+        }
+      }
+    },
+    "Sees the intention and the Fridays": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vede intenția și vinerile"
+          }
+        }
+      }
+    },
+    "Sees the month's intention": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vede intenția lunii"
+          }
+        }
+      }
+    },
     "Send": {
       "localizations": {
         "ro": {
@@ -4148,6 +4238,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nota o scrii chiar în seara aceea. Până atunci poți citi exercițiul."
+          }
+        }
+      }
+    },
+    "You: %@": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu: %@"
           }
         }
       }
