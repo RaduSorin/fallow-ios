@@ -257,6 +257,7 @@ struct HerbMoment: View {
     let herb: Herb
     let onPress: () -> Void
     let onLater: () -> Void
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var shown = false
 
     var body: some View {
@@ -294,12 +295,12 @@ struct HerbMoment: View {
                 Button(action: onPress) {
                     Text("Press into the herbarium").frame(maxWidth: .infinity)
                 }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(.fallowPrimary)
                 .controlSize(.large)
                 Button(action: onLater) {
                     Text("Later")
                 }
-                .foregroundStyle(Theme.inkMuted)
+                .buttonStyle(.fallowSecondary)
             }
             .padding(24)
             .background(Theme.paper, in: RoundedRectangle(cornerRadius: 12))
@@ -308,6 +309,9 @@ struct HerbMoment: View {
             .accessibilityElement(children: .contain)
             .accessibilityAddTraits(.isModal)
         }
-        .onAppear { withAnimation(.spring(duration: 0.6, bounce: 0.3)) { shown = true } }
+        .onAppear {
+            // With Reduce Motion the card fades in instead of springing up.
+            withAnimation(reduceMotion ? .easeOut(duration: 0.25) : .spring(duration: 0.6, bounce: 0.3)) { shown = true }
+        }
     }
 }

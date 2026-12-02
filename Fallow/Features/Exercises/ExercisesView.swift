@@ -139,7 +139,7 @@ struct ExerciseDetail: View {
                     } label: {
                         Label { Text("Start the exercise") } icon: { Image(systemName: "play.fill") }
                     }
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(.fallowPrimary)
                 }
                 ForEach(Array(exercise.stepList.enumerated()), id: \.offset) { _, paragraph in
                     Text(paragraph)

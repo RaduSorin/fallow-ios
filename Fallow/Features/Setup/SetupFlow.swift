@@ -6,6 +6,7 @@ struct SetupFlow: View {
     @Environment(Vault.self) private var vault
     @Environment(Backup.self) private var backup
     @Environment(\.openURL) private var openURL
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     @State private var step = 0
     @State private var settings = VaultSettings()
@@ -47,7 +48,7 @@ struct SetupFlow: View {
                 .padding(20)
         }
         .background(Theme.paper)
-        .animation(.easeInOut(duration: 0.25), value: step)
+        .animation(reduceMotion ? nil : .easeInOut(duration: 0.25), value: step)
         .task { foundBackup = await backup.hasBackup() }
         .fileImporter(isPresented: $picking, allowedContentTypes: [.fallowFile, .data]) { result in
             guard case .success(let url) = result else { return }
@@ -86,19 +87,24 @@ struct SetupFlow: View {
                 Text("There is a Fallow backup in your iCloud.")
                     .foregroundStyle(Theme.inkMuted)
             }
-            HStack {
+            VStack(alignment: .leading, spacing: 4) {
                 Button {
                     restoreFromICloud()
                 } label: {
-                    if restoring { ProgressView() } else { Text("Restore from iCloud") }
+                    if restoring {
+                        ProgressView()
+                    } else {
+                        Label { Text("Restore from iCloud") } icon: { Image(systemName: "icloud.and.arrow.down") }
+                    }
                 }
+                .buttonStyle(.fallowSecondary)
                 .disabled(restoring)
-                Spacer()
                 Button {
                     picking = true
                 } label: {
-                    Text("Open a .fallow file")
+                    Label { Text("Open a .fallow file") } icon: { Image(systemName: "doc") }
                 }
+                .buttonStyle(.fallowSecondary)
             }
             if let restoreError {
                 Text(restoreError)
@@ -154,8 +160,9 @@ struct SetupFlow: View {
                 Button {
                     if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
                 } label: {
-                    Text("Change language")
+                    Label { Text("Change language") } icon: { Image(systemName: "arrow.up.forward.app") }
                 }
+                .buttonStyle(.fallowSecondary)
             }
             bringBack
         }
@@ -241,8 +248,9 @@ struct SetupFlow: View {
                 Button {
                     step -= 1
                 } label: {
-                    Text("Back")
+                    Label { Text("Back") } icon: { Image(systemName: "chevron.left") }
                 }
+                .buttonStyle(.fallowSecondary)
             }
             Spacer()
             Button {
@@ -261,7 +269,7 @@ struct SetupFlow: View {
                 }
                 .padding(.horizontal, 8)
             }
-            .buttonStyle(.borderedProminent)
+            .buttonStyle(.fallowPrimary)
         }
     }
 

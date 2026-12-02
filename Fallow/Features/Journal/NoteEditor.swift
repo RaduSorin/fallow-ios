@@ -212,6 +212,7 @@ struct NoteRow: View {
                 .foregroundStyle(Theme.inkMuted)
                 if let count = note.photos?.count, count > 0 {
                     Label { Text("\(count)") } icon: { Image(systemName: "photo") }
+                        .labelStyle(.titleAndIcon)
                         .font(.specimenLabel)
                         .foregroundStyle(Theme.inkMuted)
                         .accessibilityLabel(Text("\(count) photos"))

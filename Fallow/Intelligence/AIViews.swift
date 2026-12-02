@@ -168,13 +168,20 @@ struct IntentionIdeasRow: View {
             .disabled(working)
             ForEach(ideas, id: \.self) { idea in
                 Button { onPick(idea) } label: {
-                    Text(idea)
-                        .font(.notebookTitle(.subheadline).italic())
-                        .foregroundStyle(Theme.moss)
-                        .multilineTextAlignment(.leading)
-                        .frame(maxWidth: .infinity, alignment: .leading)
+                    HStack(alignment: .firstTextBaseline, spacing: 10) {
+                        Text(idea)
+                            .font(.notebookTitle(.subheadline).italic())
+                            .foregroundStyle(Theme.ink)
+                            .multilineTextAlignment(.leading)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                        Image(systemName: "plus.circle")
+                            .foregroundStyle(Theme.moss)
+                            .accessibilityHidden(true)
+                    }
+                    .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
+                .accessibilityHint(Text("Use as the intention"))
             }
             if let problem {
                 Text(problem)

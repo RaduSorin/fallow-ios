@@ -133,20 +133,26 @@ struct BreatheSessionView: View {
 private struct BreathingCircle: View {
     let elapsed: TimeInterval
     let total: TimeInterval
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         let cycle = BreatheSessionView.inhale + BreatheSessionView.exhale
         let phase = elapsed.truncatingRemainder(dividingBy: cycle)
         let inhaling = phase < BreatheSessionView.inhale
-        let scale = inhaling
-            ? 0.55 + 0.45 * (phase / BreatheSessionView.inhale)
-            : 1 - 0.45 * ((phase - BreatheSessionView.inhale) / BreatheSessionView.exhale)
+        // 0 at the bottom of a breath, 1 at the top.
+        let depth = inhaling
+            ? phase / BreatheSessionView.inhale
+            : 1 - (phase - BreatheSessionView.inhale) / BreatheSessionView.exhale
+        // With Reduce Motion the circle keeps its size and only its colour deepens and fades;
+        // the taps on the wrist still carry the rhythm.
+        let scale = reduceMotion ? 1 : 0.55 + 0.45 * depth
         let left = max(0, Int(total - elapsed))
         VStack(spacing: 8) {
             ZStack {
                 Circle().fill(WatchPalette.moss.opacity(0.12))
                 Circle().fill(WatchPalette.moss.opacity(0.22)).padding(12)
                 Circle().fill(WatchPalette.mossDeep).padding(26)
+                    .opacity(reduceMotion ? 0.4 + 0.6 * depth : 1)
                 if inhaling {
                     Text("Breathe in").font(.system(.headline, design: .serif))
                 } else {

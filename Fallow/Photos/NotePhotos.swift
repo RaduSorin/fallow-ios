@@ -24,6 +24,7 @@ struct NotePhotosSection: View {
                                 .frame(width: 84, height: 84)
                                 .clipShape(RoundedRectangle(cornerRadius: 6))
                                 .onTapGesture { showing = id }
+                                .accessibilityAddTraits(.isButton)
                                 .overlay(alignment: .topTrailing) {
                                     Button {
                                         withAnimation { photos = ids.filter { $0 != id } }
@@ -32,9 +33,12 @@ struct NotePhotosSection: View {
                                             .symbolRenderingMode(.palette)
                                             .foregroundStyle(.white, .black.opacity(0.55))
                                             .font(.title3)
+                                            .padding(3)
+                                            // The circle stays small; the finger gets 44 points.
+                                            .frame(width: 44, height: 44, alignment: .topTrailing)
+                                            .contentShape(Rectangle())
                                     }
                                     .buttonStyle(.plain)
-                                    .padding(3)
                                     .accessibilityLabel(Text("Remove photo"))
                                 }
                         }

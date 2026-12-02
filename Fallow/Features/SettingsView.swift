@@ -21,7 +21,7 @@ struct SettingsView: View {
                         openURL(url)
                     }
                 } label: {
-                    Text("Change language")
+                    Label { Text("Change language") } icon: { Image(systemName: "arrow.up.forward.app") }
                 }
             } footer: {
                 Text("Fallow is in English by default. You can switch to Romanian in the app's iOS settings.")
