@@ -117,6 +117,13 @@ extension VaultContents {
                     ? "\"Two minutes\" breathing pauses in the last 7 days: \(pauses.count) (felt better after \(better))."
                     : "Pauze „Două minute” în ultimele 7 zile: \(pauses.count) (mai bine după \(better)).")
             }
+            let felt = moodDays(in: month, now: today, calendar: calendar).compactMap { $0.mood }
+            if !felt.isEmpty {
+                let good = felt.filter { $0 == .good }.count, hard = felt.filter { $0 == .hard }.count
+                lines.append(english
+                    ? "Days this month: good \(good), so-so \(felt.count - good - hard), hard \(hard)."
+                    : "Zilele lunii: bune \(good), așa și așa \(felt.count - good - hard), grele \(hard).")
+            }
             if let nights = nightsInTime(in: month, now: today, calendar: calendar), nights.known > 0,
                let before = sleepRhythm?.sleepBefore {
                 lines.append(english

@@ -22,6 +22,16 @@
         }
       }
     },
+    "%lld good · %lld hard": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld bune · %2$lld grele"
+          }
+        }
+      }
+    },
     "%lld min": {
       "localizations": {
         "ro": {
@@ -342,6 +352,16 @@
         }
       }
     },
+    "A month ago": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acum o lună"
+          }
+        }
+      }
+    },
     "A new month": {
       "localizations": {
         "ro": {
@@ -442,6 +462,16 @@
         }
       }
     },
+    "A year ago": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acum un an"
+          }
+        }
+      }
+    },
     "Add": {
       "localizations": {
         "ro": {
@@ -468,6 +498,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Adaugă poze"
+          }
+        }
+      }
+    },
+    "Add to what Claude knows about me": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adaugă la ce știe Claude despre mine"
           }
         }
       }
@@ -628,6 +668,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Îi ceri lui Claude o scrisoare despre anul tău?"
+          }
+        }
+      }
+    },
+    "Ask Claude for this week's letter?": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Îi ceri lui Claude scrisoarea săptămânii?"
+          }
+        }
+      }
+    },
+    "Ask for this week's letter": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cere scrisoarea săptămânii"
           }
         }
       }
@@ -912,6 +972,16 @@
         }
       }
     },
+    "Claude can look back on your week with you, in a few lines.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude se poate uita înapoi la săptămâna ta, în câteva rânduri."
+          }
+        }
+      }
+    },
     "Claude can write you a short letter about your year, from your intentions and these numbers only.": {
       "localizations": {
         "ro": {
@@ -928,6 +998,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Claude nu poate răspunde acum. Încearcă din nou peste puțin."
+          }
+        }
+      }
+    },
+    "Claude gets what you let it see in the Claude tab and this week's counts (rhythms, Fridays, days, pauses), never your notes. Nothing is kept on the server.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude primește ce i-ai dat voie să vadă în tabul Claude și cifrele săptămânii (ritmuri, vineri, zile, pauze), niciodată notele tale. Nimic nu rămâne pe server."
           }
         }
       }
@@ -1092,12 +1172,32 @@
         }
       }
     },
+    "Copy": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiază"
+          }
+        }
+      }
+    },
     "Day": {
       "localizations": {
         "ro": {
           "stringUnit": {
             "state": "translated",
             "value": "Zi"
+          }
+        }
+      }
+    },
+    "Days": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zilele"
           }
         }
       }
@@ -1662,12 +1762,32 @@
         }
       }
     },
+    "Good": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bună"
+          }
+        }
+      }
+    },
     "Good morning": {
       "localizations": {
         "ro": {
           "stringUnit": {
             "state": "translated",
             "value": "Bună dimineața"
+          }
+        }
+      }
+    },
+    "Hard": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grea"
           }
         }
       }
@@ -1722,6 +1842,16 @@
         }
       }
     },
+    "How is today?": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cum e azi?"
+          }
+        }
+      }
+    },
     "How much the feeling eased on average, from before to after.": {
       "localizations": {
         "ro": {
@@ -1738,6 +1868,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cât de puternică a fost trăirea înainte și după fiecare exercițiu de vineri"
+          }
+        }
+      }
+    },
+    "How today feels": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cum e ziua"
           }
         }
       }
@@ -1932,6 +2072,16 @@
         }
       }
     },
+    "Keep in my journal": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Păstrează în jurnal"
+          }
+        }
+      }
+    },
     "Keep it to two or three. Swipe left to remove one. Tap one to tick it from your sleep in Apple Health.": {
       "localizations": {
         "ro": {
@@ -1968,6 +2118,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Păstrată în jurnal"
+          }
+        }
+      }
+    },
+    "Kept in your journal.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Păstrat în jurnal."
           }
         }
       }
@@ -2178,6 +2338,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Luni"
+          }
+        }
+      }
+    },
+    "Mood": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stare"
           }
         }
       }
@@ -2612,6 +2782,16 @@
         }
       }
     },
+    "On this day": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "În ziua asta"
+          }
+        }
+      }
+    },
     "Once more": {
       "localizations": {
         "ro": {
@@ -2788,6 +2968,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Deschide Fallow la exercițiul de vineri de diseară."
+          }
+        }
+      }
+    },
+    "Opens the conversation with Claude in Fallow.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deschide conversația cu Claude în Fallow."
           }
         }
       }
@@ -3462,6 +3652,16 @@
         }
       }
     },
+    "So-so": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Așa și așa"
+          }
+        }
+      }
+    },
     "Something went wrong. Try again.": {
       "localizations": {
         "ro": {
@@ -3692,6 +3892,16 @@
         }
       }
     },
+    "Sunday letter": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scrisoarea de duminică"
+          }
+        }
+      }
+    },
     "Surprise": {
       "localizations": {
         "ro": {
@@ -3728,6 +3938,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Respiră. Cât de puternică e trăirea acum?"
+          }
+        }
+      }
+    },
+    "Talk to Claude": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vorbește cu Claude"
           }
         }
       }

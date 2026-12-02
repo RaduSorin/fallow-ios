@@ -69,6 +69,12 @@ struct TodayView: View {
                 }
             }
 
+            MoodCard()
+
+            if Calendar.current.component(.weekday, from: .now) == 1 {
+                SundayLetterCard()
+            }
+
             RhythmsCard()
 
             pauseCard
@@ -76,6 +82,8 @@ struct TodayView: View {
             worryCard
 
             notesToday
+
+            onThisDay
         }
         .sheet(item: $planning) { plan in
             PlannerView(plan: plan)
@@ -163,6 +171,30 @@ struct TodayView: View {
                 Label { Text("Start the worry list") } icon: { Image(systemName: "list.bullet") }
             }
             .buttonStyle(.fallowSecondary)
+        }
+    }
+
+    /// Notes from this day a month ago and a year ago, when there are any.
+    @ViewBuilder
+    private var onThisDay: some View {
+        let past = vault.contents?.onThisDay() ?? []
+        if !past.isEmpty {
+            NotebookCard {
+                SpecimenLabel(text: "On this day")
+                ForEach(past.indices, id: \.self) { index in
+                    Text(past[index].when.label)
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(Theme.inkMuted)
+                    ForEach(past[index].notes) { note in
+                        Button {
+                            writing = note
+                        } label: {
+                            NoteRow(note: note)
+                        }
+                        .buttonStyle(.fallowRow)
+                    }
+                }
+            }
         }
     }
 

@@ -38,6 +38,10 @@ enum SharedBridge {
         snapshot.rhythmDay = today
         let ids = Set(contents.rhythms.map(\.id))
         snapshot.rhythmsDone = contents.rhythmsDone(on: today).filter { ids.contains($0) }.sorted()
+        if let mood = contents.moods[today] {
+            snapshot.mood = mood
+            snapshot.moodDay = today
+        }
 
         if contents.settings.widgetIntention, let intention = contents.plan(for: month)?.intention, !intention.isEmpty {
             snapshot.intention = intention
@@ -103,6 +107,9 @@ extension VaultContents {
             let text = (entry.text ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
             guard !text.isEmpty, let date = DayKey.date(entry.day) else { return }
             save(Note(date: entry.day, month: MonthID(date), kind: .free, text: text, createdAt: entry.createdAt))
+        case .mood:
+            guard let value = entry.feeling, DayMood(rawValue: value) != nil else { return }
+            moods[entry.day] = value
         case .pause:
             addPause(feeling: entry.feeling.flatMap(PauseFeeling.init(rawValue:)), trigger: entry.text, day: entry.day, at: entry.createdAt)
         }

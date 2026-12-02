@@ -119,4 +119,57 @@ struct YearPauseSleepTests {
         let back = try JSONDecoder.shared.decode(VaultContents.self, from: JSONSerialization.data(withJSONObject: json))
         #expect(back.pauses.isEmpty && back.sleepLog.isEmpty && back.yearLetters.isEmpty)
     }
+
+    // MARK: Mood, Sunday letter, on this day, .fallow photos
+
+    @MainActor
+    @Test func moodTapsAndTheWidgetEntry() {
+        var c = VaultContents(createdAt: .now, settings: VaultSettings())
+        c.setMood(.good, on: "2026-12-02")
+        #expect(c.mood(on: "2026-12-02") == .good)
+        c.setMood(.good, on: "2026-12-02")
+        #expect(c.mood(on: "2026-12-02") == nil)
+        c.apply(.mood(0, day: "2026-12-01"))
+        c.apply(.mood(7, day: "2026-12-03"))
+        #expect(c.moods == ["2026-12-01": 0])
+        let days = c.moodDays(in: MonthID(year: 2026, month: 12), now: date(2026, 12, 2), calendar: calendar)
+        #expect(days.map { $0.mood } == [.hard, nil])
+        let snapshot = SharedBridge.snapshot(from: c, now: date(2026, 12, 1), calendar: calendar)
+        #expect(snapshot.mood(on: "2026-12-01") == 0)
+        #expect(snapshot.mood(on: "2026-12-02") == nil)
+    }
+
+    @Test func weekDigestHasCountsButNoNotes() {
+        var c = VaultContents(createdAt: .now, settings: VaultSettings())
+        c.rhythms = [Rhythm(id: "r", title: "Walk")]
+        c.toggleRhythm("r", on: "2026-12-05")
+        c.save(Note(date: "2026-12-04", month: MonthID(year: 2026, month: 12), kind: .free, text: "very private"))
+        c.setMood(.hard, on: "2026-12-04")
+        let digest = c.weekDigest(level: .chat, english: true, now: date(2026, 12, 6), calendar: calendar)
+        #expect(digest.contains("Rhythms kept this week: 1 of 7"))
+        #expect(digest.contains("hard 1"))
+        #expect(!digest.contains("very private"))
+    }
+
+    @Test func onThisDayFindsAMonthAndAYearAgo() {
+        var c = VaultContents(createdAt: .now, settings: VaultSettings())
+        c.save(Note(date: "2026-11-02", month: MonthID(year: 2026, month: 11), kind: .free, text: "a"))
+        c.save(Note(date: "2025-12-02", month: MonthID(year: 2025, month: 12), kind: .free, text: "b"))
+        let past = c.onThisDay(date(2026, 12, 2), calendar: calendar)
+        #expect(past.map { $0.when } == [.monthAgo, .yearAgo])
+        #expect(past.map { $0.notes.first?.text } == ["a", "b"])
+    }
+
+    @Test func claudeRouteOpensTheClaudeTab() {
+        #expect(AppRoute(rawValue: "claude")?.tab == .claude)
+    }
+
+    @Test func fallowFileCarriesPhotos() throws {
+        let c = VaultContents(createdAt: Date(timeIntervalSince1970: 0), settings: VaultSettings())
+        let file = try TransferFile.seal(c, photos: ["p1": Data([1, 2, 3])], passphrase: "quiet forest walk", rounds: 1_000)
+        let opened = try TransferFile.openWithPhotos(file, passphrase: "quiet forest walk")
+        #expect(opened.photos == ["p1": Data([1, 2, 3])])
+        let plain = try TransferFile.seal(c, passphrase: "quiet forest walk", rounds: 1_000)
+        #expect(try TransferFile.openWithPhotos(plain, passphrase: "quiet forest walk").photos.isEmpty)
+    }
 }

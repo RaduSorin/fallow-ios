@@ -31,22 +31,35 @@ enum TransferFile {
         var version = 1
         var exportedAt: Date
         var contents: VaultContents
+        /// The notes' photos by id, still sealed with the vault's photo key (inside `contents`).
+        /// Files from Kitchen Tales and older versions have none.
+        var photos: [String: Data]?
     }
 
-    static func seal(_ contents: VaultContents, passphrase: String, rounds: UInt32 = defaultRounds, now: Date = .now) throws -> Data {
+    /// What a file holds: the vault and its photos.
+    struct Opened: Sendable {
+        var contents: VaultContents
+        var photos: [String: Data]
+    }
+
+    static func seal(_ contents: VaultContents, photos: [String: Data] = [:], passphrase: String, rounds: UInt32 = defaultRounds, now: Date = .now) throws -> Data {
         let phrase = normalized(passphrase)
         guard phrase.count >= minimumPassphrase else { throw Failure.shortPassphrase }
         var salt = Data(count: 16)
         let status = salt.withUnsafeMutableBytes { SecRandomCopyBytes(kSecRandomDefault, 16, $0.baseAddress!) }
         guard status == errSecSuccess else { throw Failure.unreadable }
         let key = try deriveKey(phrase, salt: salt, rounds: rounds)
-        let json = try VaultCoding.encoder.encode(Payload(exportedAt: now, contents: contents))
+        let json = try VaultCoding.encoder.encode(Payload(exportedAt: now, contents: contents, photos: photos.isEmpty ? nil : photos))
         guard let combined = try AES.GCM.seal(json, using: key).combined else { throw Failure.unreadable }
         var r = rounds.bigEndian
         return header + salt + Data(bytes: &r, count: 4) + combined
     }
 
     static func open(_ data: Data, passphrase: String) throws -> VaultContents {
+        try openWithPhotos(data, passphrase: passphrase).contents
+    }
+
+    static func openWithPhotos(_ data: Data, passphrase: String) throws -> Opened {
         let bytes = Data(data)
         let start = header.count
         guard bytes.starts(with: header), bytes.count > start + 16 + 4 + 12 + 16 else { throw Failure.notAFallowFile }
@@ -62,7 +75,8 @@ enum TransferFile {
             throw Failure.wrongPassphrase
         }
         do {
-            return try VaultCoding.decoder.decode(Payload.self, from: plain).contents
+            let payload = try VaultCoding.decoder.decode(Payload.self, from: plain)
+            return Opened(contents: payload.contents, photos: payload.photos ?? [:])
         } catch {
             throw Failure.unreadable
         }

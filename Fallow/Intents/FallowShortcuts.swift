@@ -47,6 +47,15 @@ struct FallowShortcuts: AppShortcutsProvider {
             systemImageName: "wind"
         )
         AppShortcut(
+            intent: TalkToClaudeIntent(),
+            phrases: [
+                "Talk to Claude in \(.applicationName)",
+                "Open Claude in \(.applicationName)",
+            ],
+            shortTitle: "Talk to Claude",
+            systemImageName: "quote.bubble"
+        )
+        AppShortcut(
             intent: NoteInFallowIntent(),
             phrases: [
                 "Note in \(.applicationName)",

@@ -89,6 +89,8 @@ struct FallowApp: App {
                 }
         }
         .onChange(of: scenePhase) { _, phase in
+            // The App Switcher shows a leaf, not the journal.
+            if phase == .active { PrivacyShield.shared.hide() } else { PrivacyShield.shared.show() }
             // Lock as soon as the app leaves the screen.
             if phase == .background {
                 vault.lock()

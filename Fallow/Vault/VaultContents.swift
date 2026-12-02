@@ -29,6 +29,10 @@ struct VaultContents: Codable, Equatable, Sendable {
     var sleepLog: [String: Int] = [:]
     /// The letter Claude wrote about a year, by year ("2026").
     var yearLetters: [String: String] = [:]
+    /// Day to how it felt, in one tap: 0 hard, 1 so-so, 2 good.
+    var moods: [String: Int] = [:]
+    /// Claude's Sunday letter about the week, by that Sunday ("2026-12-06").
+    var weekLetters: [String: String] = [:]
 
     init(createdAt: Date, settings: VaultSettings) {
         self.createdAt = createdAt
@@ -53,6 +57,8 @@ struct VaultContents: Codable, Equatable, Sendable {
         pauses = try c.decodeIfPresent([PauseLog].self, forKey: .pauses) ?? []
         sleepLog = try c.decodeIfPresent([String: Int].self, forKey: .sleepLog) ?? [:]
         yearLetters = try c.decodeIfPresent([String: String].self, forKey: .yearLetters) ?? [:]
+        moods = try c.decodeIfPresent([String: Int].self, forKey: .moods) ?? [:]
+        weekLetters = try c.decodeIfPresent([String: String].self, forKey: .weekLetters) ?? [:]
     }
 
     func plan(for month: MonthID) -> MonthPlan? {

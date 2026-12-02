@@ -154,13 +154,20 @@ struct BackupView: View {
         switch mode {
         case .export:
             guard let contents = vault.contents else { return }
-            let data = try await Task.detached { try TransferFile.seal(contents, passphrase: passphrase) }.value
+            // The photos go as they are on this iPhone: sealed with the photo key the file carries.
+            var photos: [String: Data] = [:]
+            for id in contents.photoIDs {
+                if let sealed = vault.photos.read(id) { photos[id] = sealed }
+            }
+            let data = try await Task.detached { [photos] in try TransferFile.seal(contents, photos: photos, passphrase: passphrase) }.value
             afterSheet.document = FallowDocument(data: data)
         case .open:
             guard let data = importedData else { return }
-            let contents = try await Task.detached { try TransferFile.open(data, passphrase: passphrase) }.value
+            let opened = try await Task.detached { try TransferFile.openWithPhotos(data, passphrase: passphrase) }.value
             importedData = nil
-            afterSheet.contents = contents
+            // Unused photo files are cleaned up at the next Face ID if the person does not replace.
+            for (id, sealed) in opened.photos { try? vault.photos.write(sealed, id: id) }
+            afterSheet.contents = opened.contents
         }
     }
 }

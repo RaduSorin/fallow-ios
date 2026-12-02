@@ -285,6 +285,83 @@ struct TwoMinutesControl: ControlWidget {
     }
 }
 
+/// How today feels, in one tap, from the Home Screen or the Lock Screen. Sealed for the vault.
+struct MoodWidget: Widget {
+    var body: some WidgetConfiguration {
+        StaticConfiguration(kind: "app.fallow.ios.mood", provider: FallowProvider()) { entry in
+            MoodWidgetView(entry: entry)
+        }
+        .configurationDisplayName("How today feels")
+        .description("One tap for how the day feels. It goes sealed into your journal.")
+        .supportedFamilies([.systemSmall, .accessoryRectangular])
+    }
+}
+
+private struct MoodWidgetView: View {
+    let entry: FallowEntry
+    @Environment(\.widgetFamily) private var family
+
+    var body: some View {
+        let day = DayKey.string(entry.date)
+        let chosen = entry.snapshot?.mood(on: day)
+        VStack(alignment: .leading, spacing: family == .accessoryRectangular ? 2 : 10) {
+            Text("How is today?")
+                .font(family == .accessoryRectangular ? .caption : .system(.headline, design: .serif))
+                .foregroundStyle(family == .accessoryRectangular ? Color.primary : Palette.ink)
+            HStack(spacing: family == .accessoryRectangular ? 6 : 8) {
+                ForEach(0..<3, id: \.self) { value in
+                    Button(intent: SetMoodIntent(value: value, day: day)) {
+                        WidgetFace(mouth: value)
+                            .frame(width: family == .accessoryRectangular ? 22 : 30, height: family == .accessoryRectangular ? 22 : 30)
+                            .padding(family == .accessoryRectangular ? 2 : 6)
+                            .background(
+                                Circle().fill(chosen == value ? Palette.moss.opacity(family == .accessoryRectangular ? 0.5 : 0.18) : .clear)
+                            )
+                    }
+                    .buttonStyle(.plain)
+                    .foregroundStyle(family == .accessoryRectangular ? Color.primary : (chosen == value ? Palette.moss : Palette.inkMuted))
+                    .accessibilityLabel(moodLabel(value))
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+        .containerBackground(for: .widget) { family == .accessoryRectangular ? Color.clear : Palette.paper }
+    }
+
+    private func moodLabel(_ value: Int) -> Text {
+        switch value {
+        case 0: Text("Hard")
+        case 1: Text("So-so")
+        default: Text("Good")
+        }
+    }
+}
+
+/// A face drawn in one colour: 0 mouth down, 1 flat, 2 up.
+private struct WidgetFace: View {
+    let mouth: Int
+
+    var body: some View {
+        Canvas { context, size in
+            let w = size.width, h = size.height
+            let stroke = StrokeStyle(lineWidth: max(1.5, w / 16), lineCap: .round)
+            context.stroke(Path(ellipseIn: CGRect(x: 1, y: 1, width: w - 2, height: h - 2)), with: .foreground, style: stroke)
+            let eye = w * 0.08
+            context.fill(Path(ellipseIn: CGRect(x: w * 0.34 - eye / 2, y: h * 0.38 - eye / 2, width: eye, height: eye)), with: .foreground)
+            context.fill(Path(ellipseIn: CGRect(x: w * 0.66 - eye / 2, y: h * 0.38 - eye / 2, width: eye, height: eye)), with: .foreground)
+            var path = Path()
+            let y = mouth == 0 ? h * 0.70 : h * 0.62
+            path.move(to: CGPoint(x: w * 0.32, y: y))
+            switch mouth {
+            case 2: path.addQuadCurve(to: CGPoint(x: w * 0.68, y: y), control: CGPoint(x: w * 0.5, y: y + h * 0.16))
+            case 1: path.addLine(to: CGPoint(x: w * 0.68, y: y))
+            default: path.addQuadCurve(to: CGPoint(x: w * 0.68, y: y), control: CGPoint(x: w * 0.5, y: y - h * 0.14))
+            }
+            context.stroke(path, with: .foreground, style: stroke)
+        }
+    }
+}
+
 /// "Two minutes" on the Lock Screen: one tap opens the breathing, no Face ID.
 struct PauseWidget: Widget {
     var body: some WidgetConfiguration {

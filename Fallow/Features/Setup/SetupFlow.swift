@@ -73,7 +73,9 @@ struct SetupFlow: View {
         }) {
             PassphraseSheet(mode: .open) { passphrase in
                 guard let data = pickedData else { return }
-                fromFile = try await Task.detached { try TransferFile.open(data, passphrase: passphrase) }.value
+                let opened = try await Task.detached { try TransferFile.openWithPhotos(data, passphrase: passphrase) }.value
+                for (id, sealed) in opened.photos { try? vault.photos.write(sealed, id: id) }
+                fromFile = opened.contents
                 pickedData = nil
             }
         }

@@ -37,6 +37,8 @@ struct MonthView: View {
                 NightsCard(month: month, before: before)
             }
 
+            MoodMonthCard(month: month)
+
             reflectionCard
 
             if showNextMonth {

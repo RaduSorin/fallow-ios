@@ -13,6 +13,7 @@ struct FallowWidgetsBundle: WidgetBundle {
         WriteNoteControl()
         TwoMinutesControl()
         PauseWidget()
+        MoodWidget()
     }
 }
 

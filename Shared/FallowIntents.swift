@@ -59,6 +59,48 @@ struct TwoMinutesIntent: AppIntent {
     }
 }
 
+/// Opens Fallow on the Claude tab (after Face ID).
+struct TalkToClaudeIntent: AppIntent {
+    static let title: LocalizedStringResource = "Talk to Claude"
+    static var description: IntentDescription { IntentDescription("Opens the conversation with Claude in Fallow.") }
+    static let openAppWhenRun = true
+
+    func perform() async throws -> some IntentResult {
+        PendingRoute.set("claude")
+        return .result()
+    }
+}
+
+/// The mood buttons in the widget: how today feels, without opening Fallow. Sealed in the inbox.
+struct SetMoodIntent: AppIntent {
+    static let title: LocalizedStringResource = "How today feels"
+    static let isDiscoverable = false
+
+    @Parameter(title: "Mood")
+    var value: Int
+
+    @Parameter(title: "Day")
+    var day: String
+
+    init() {}
+
+    init(value: Int, day: String) {
+        self.value = value
+        self.day = day
+    }
+
+    func perform() async throws -> some IntentResult {
+        try Inbox.post(.mood(value, day: day))
+        if var snapshot = SharedStore.readSnapshot() {
+            snapshot.mood = value
+            snapshot.moodDay = day
+            SharedStore.write(snapshot)
+        }
+        WidgetCenter.shared.reloadAllTimelines()
+        return .result()
+    }
+}
+
 /// The rhythm button in the widget: marks a rhythm kept (or not) without opening Fallow.
 /// The change goes into the sealed inbox; the vault takes it in at the next Face ID.
 struct ToggleRhythmIntent: AppIntent {
