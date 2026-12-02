@@ -10,6 +10,7 @@ struct SettingsView: View {
     @State private var confirmErase = false
     @AppStorage(SeasonalIcon.key) private var seasonalIcon = false
     @State private var hintsAgain = Hints.willShowAgain
+    @State private var showingWhatsNew: WhatsNew.Edition?
 
     var body: some View {
         Form {
@@ -165,9 +166,19 @@ struct SettingsView: View {
                 } label: {
                     Text("Version")
                 }
+                if WhatsNew.latest != nil {
+                    Button {
+                        showingWhatsNew = WhatsNew.latest
+                    } label: {
+                        Label { Text("What's new") } icon: { Image(systemName: "sparkles") }
+                    }
+                }
             }
         }
         .onAppear { claudeInMe = vault.contents?.coach?.consent != true }
+        .sheet(item: $showingWhatsNew) { edition in
+            WhatsNewView(edition: edition)
+        }
         .confirmationDialog(
             Text("Erase everything?"),
             isPresented: $confirmErase,

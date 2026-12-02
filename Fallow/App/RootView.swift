@@ -52,6 +52,7 @@ struct MainTabs: View {
     @State private var later: Set<String> = []
     /// A note that was being written when Fallow locked, opened again after Face ID.
     @State private var resumed: Note?
+    @State private var whatsNew: WhatsNew.Edition?
 
     /// The plant to show in the moment now, if any.
     private var coming: Herb? {
@@ -83,10 +84,17 @@ struct MainTabs: View {
             .sheet(item: $resumed) { note in
                 NoteEditor(note: note, isNew: !(vault.contents?.notes.contains(where: { $0.id == note.id }) ?? false))
             }
+            .sheet(item: $whatsNew) { edition in
+                WhatsNewView(edition: edition)
+            }
             .task {
                 SharedBridge.drain(into: vault)
                 vault.removeUnusedPhotos()
                 if run.session == nil, let draft = vault.contents?.draft { resumed = draft }
+                // Once after an update: what came in it.
+                if resumed == nil, run.session == nil, let created = vault.contents?.createdAt {
+                    whatsNew = WhatsNew.take(vaultCreated: created)
+                }
                 // Last nights from Apple Health, for a sleep rhythm.
                 await SleepSync.run(vault)
             }

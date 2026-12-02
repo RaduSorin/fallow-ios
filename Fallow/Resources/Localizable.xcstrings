@@ -332,6 +332,16 @@
         }
       }
     },
+    "A leaf covers Fallow when you switch apps.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O frunză acoperă Fallow când treci la altă aplicație."
+          }
+        }
+      }
+    },
     "A letter from Claude": {
       "localizations": {
         "ro": {
@@ -438,6 +448,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "O pauză liniștită, câte o lună pe rând."
+          }
+        }
+      }
+    },
+    "A rhythm can tick itself when you fell asleep in time. Fallow reads only when sleep began.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un ritm se poate bifa singur când ai adormit la timp. Fallow citește doar ora la care a început somnul."
           }
         }
       }
@@ -1502,6 +1522,16 @@
         }
       }
     },
+    "Every month on one page, with a letter from Claude if you want one, to keep or share as an image.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toate lunile pe o pagină, cu o scrisoare de la Claude dacă vrei, de păstrat sau de trimis ca imagine."
+          }
+        }
+      }
+    },
     "Everything from the file is here now.": {
       "localizations": {
         "ro": {
@@ -2432,6 +2462,16 @@
         }
       }
     },
+    "More with Claude": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mai mult cu Claude"
+          }
+        }
+      }
+    },
     "Morning": {
       "localizations": {
         "ro": {
@@ -2478,6 +2518,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Treci pe un iPhone nou"
+          }
+        }
+      }
+    },
+    "Moving to a new iPhone now brings the notes' photos too.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Când treci pe un iPhone nou, vin acum și fotografiile notelor."
           }
         }
       }
@@ -2792,6 +2842,16 @@
         }
       }
     },
+    "Notes from a month and a year ago show on Today.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notele de acum o lună și de acum un an apar în Azi."
+          }
+        }
+      }
+    },
     "Notes this month": {
       "localizations": {
         "ro": {
@@ -2862,6 +2922,16 @@
         }
       }
     },
+    "On Sundays Claude can write a few lines about your week, from counts only, never your notes.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duminica, Claude îți poate scrie câteva rânduri despre săptămâna ta, doar din cifre, niciodată din note."
+          }
+        }
+      }
+    },
     "On average the feeling stayed about the same after the exercise.": {
       "localizations": {
         "ro": {
@@ -2918,6 +2988,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Un pas mic"
+          }
+        }
+      }
+    },
+    "One tap on Today or in a widget. Month shows the days as small squares.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un singur tap în Azi sau într-un widget. Luna arată zilele ca pătrățele."
           }
         }
       }
@@ -3182,6 +3262,16 @@
         }
       }
     },
+    "Photos in the .fallow file": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotografiile în fișierul .fallow"
+          }
+        }
+      }
+    },
     "Photos stay locked": {
       "localizations": {
         "ro": {
@@ -3268,6 +3358,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Confidențialitate"
+          }
+        }
+      }
+    },
+    "Private in the App Switcher": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ascuns în comutatorul de aplicații"
           }
         }
       }
@@ -4692,6 +4792,16 @@
         }
       }
     },
+    "Touch and hold an answer to keep it in your journal or in what Claude knows. Say “Talk to Claude in Fallow” to Siri.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ține apăsat pe un răspuns ca să-l păstrezi în jurnal sau în ce știe Claude. Spune-i lui Siri „Talk to Claude in Fallow”."
+          }
+        }
+      }
+    },
     "Touch and hold an answer to keep it in your journal, add it to what Claude knows about you, or copy it.": {
       "localizations": {
         "ro": {
@@ -4728,6 +4838,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Două minute de oriunde"
+          }
+        }
+      }
+    },
+    "Two minutes of breathing for a hard moment, from Today, Control Center, the Lock Screen, Siri or the Apple Watch. It opens without Face ID.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Două minute de respirație pentru un moment greu, din Azi, Centrul de control, ecranul de blocare, Siri sau Apple Watch. Se deschide fără Face ID."
           }
         }
       }
@@ -4988,6 +5108,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ce a funcționat?"
+          }
+        }
+      }
+    },
+    "What's new": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce e nou"
+          }
+        }
+      }
+    },
+    "What's new in Fallow": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce e nou în Fallow"
           }
         }
       }

@@ -1,0 +1,101 @@
+import SwiftUI
+
+/// "What's new": shown once, the first time Fallow opens after an update that brings an edition
+/// of it. A new edition is added at the top of `editions`, with the day it ships. People who
+/// install Fallow after that day never see it: everything is new to them.
+enum WhatsNew {
+    struct Item: Identifiable, Sendable {
+        let symbol: String
+        let title: LocalizedStringResource
+        let text: LocalizedStringResource
+        var id: String { symbol }
+    }
+
+    struct Edition: Identifiable, Sendable {
+        let id: String
+        /// Vaults made on or after this day are new installs.
+        let shipped: String
+        let items: [Item]
+    }
+
+    static let editions: [Edition] = [
+        Edition(id: "2026-12-a", shipped: "2026-12-03", items: [
+            Item(symbol: "wind", title: "Two minutes", text: "Two minutes of breathing for a hard moment, from Today, Control Center, the Lock Screen, Siri or the Apple Watch. It opens without Face ID."),
+            Item(symbol: "face.smiling", title: "How today feels", text: "One tap on Today or in a widget. Month shows the days as small squares."),
+            Item(symbol: "moon.zzz", title: "Sleep from Apple Health", text: "A rhythm can tick itself when you fell asleep in time. Fallow reads only when sleep began."),
+            Item(symbol: "envelope.open", title: "Sunday letter", text: "On Sundays Claude can write a few lines about your week, from counts only, never your notes."),
+            Item(symbol: "book", title: "My year in Fallow", text: "Every month on one page, with a letter from Claude if you want one, to keep or share as an image."),
+            Item(symbol: "quote.bubble", title: "More with Claude", text: "Touch and hold an answer to keep it in your journal or in what Claude knows. Say “Talk to Claude in Fallow” to Siri."),
+            Item(symbol: "clock.arrow.circlepath", title: "On this day", text: "Notes from a month and a year ago show on Today."),
+            Item(symbol: "eye.slash", title: "Private in the App Switcher", text: "A leaf covers Fallow when you switch apps."),
+            Item(symbol: "photo.on.rectangle", title: "Photos in the .fallow file", text: "Moving to a new iPhone now brings the notes' photos too."),
+        ]),
+    ]
+
+    static var latest: Edition? { editions.first }
+
+    private static let seenKey = "whatsNew.seen"
+
+    /// The edition to show now, if any, and marks it as seen.
+    @MainActor
+    static func take(vaultCreated: Date) -> Edition? {
+        guard !UITesting.isOn, let latest else { return nil }
+        let defaults = UserDefaults.standard
+        guard defaults.string(forKey: seenKey) != latest.id else { return nil }
+        defaults.set(latest.id, forKey: seenKey)
+        // A fresh install: nothing here is new.
+        guard DayKey.string(vaultCreated) < latest.shipped else { return nil }
+        return latest
+    }
+}
+
+/// The sheet with what came in an update.
+struct WhatsNewView: View {
+    @Environment(\.dismiss) private var dismiss
+    let edition: WhatsNew.Edition
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 22) {
+                    Text("What's new in Fallow")
+                        .font(.notebookTitle(.largeTitle).italic())
+                        .foregroundStyle(Theme.moss)
+                        .padding(.bottom, 4)
+                    ForEach(edition.items) { item in
+                        HStack(alignment: .top, spacing: 14) {
+                            Image(systemName: item.symbol)
+                                .font(.title3)
+                                .foregroundStyle(Theme.moss)
+                                .frame(width: 30)
+                                .accessibilityHidden(true)
+                            VStack(alignment: .leading, spacing: 3) {
+                                Text(item.title)
+                                    .font(.headline)
+                                    .foregroundStyle(Theme.ink)
+                                Text(item.text)
+                                    .foregroundStyle(Theme.inkMuted)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+                        }
+                        .accessibilityElement(children: .combine)
+                    }
+                }
+                .padding(24)
+            }
+            .background(Theme.paper)
+            .safeAreaInset(edge: .bottom) {
+                Button {
+                    dismiss()
+                } label: {
+                    Text("Continue")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.fallowPrimary)
+                .padding(.horizontal, 24)
+                .padding(.bottom, 12)
+                .background(Theme.paper)
+            }
+        }
+    }
+}
