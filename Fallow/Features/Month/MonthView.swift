@@ -1,4 +1,5 @@
 import SwiftUI
+import TipKit
 
 /// The month: its intention, its Fridays, the reflection, and the next month when it is near.
 struct MonthView: View {
@@ -58,6 +59,7 @@ struct MonthView: View {
             }
 
             if YearSummary.featured() == nil, let year = contents?.months.map(\.id.year).max() {
+                HintView(YearHint())
                 NavigationLink {
                     YearView(year: year)
                 } label: {

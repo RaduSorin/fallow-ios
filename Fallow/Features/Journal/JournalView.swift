@@ -1,4 +1,5 @@
 import SwiftUI
+import TipKit
 
 /// Every note, newest first, grouped by month.
 struct JournalView: View {
@@ -25,6 +26,13 @@ struct JournalView: View {
 
     var body: some View {
         List {
+            if !groups.isEmpty, query.isEmpty {
+                if SearchHint().shouldDisplay {
+                    HintView(SearchHint())
+                        .listRowBackground(Color.clear)
+                        .listRowInsets(EdgeInsets())
+                }
+            }
             if groups.isEmpty {
                 Group {
                     if query.trimmingCharacters(in: .whitespaces).isEmpty {

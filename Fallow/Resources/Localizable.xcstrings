@@ -252,6 +252,16 @@
         }
       }
     },
+    "A .fallow file holds everything, photos included, locked with a passphrase you choose. Open it in Fallow on the other iPhone.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un fișier .fallow ține tot, inclusiv fotografiile, încuiat cu o frază de acces aleasă de tine. Deschide-l în Fallow pe celălalt iPhone."
+          }
+        }
+      }
+    },
     "A Friday left free. Rest is an exercise too.": {
       "localizations": {
         "ro": {
@@ -462,6 +472,16 @@
         }
       }
     },
+    "A widget for how the day feels": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un widget pentru cum e ziua"
+          }
+        }
+      }
+    },
     "A year ago": {
       "localizations": {
         "ro": {
@@ -498,6 +518,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Adaugă poze"
+          }
+        }
+      }
+    },
+    "Add the Fallow mood widget to the Home Screen or the Lock Screen and tap a face without opening the app.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adaugă widgetul de stare Fallow pe ecranul principal sau pe ecranul de blocare și atinge o față fără să deschizi aplicația."
+          }
+        }
+      }
+    },
+    "Add the button to Control Center or the Lock Screen, ask Siri for two minutes in Fallow, or double tap on the Apple Watch. It opens without Face ID.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adaugă butonul în Centrul de control sau pe ecranul de blocare, cere-i lui Siri două minute în Fallow sau atinge de două ori pe Apple Watch. Se deschide fără Face ID."
           }
         }
       }
@@ -1322,6 +1362,16 @@
         }
       }
     },
+    "Each month with its intention and plant, the Fridays and what helped most. From mid-December it waits at the top of Month, and you can share it as an image.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fiecare lună cu intenția și planta ei, vinerile și ce te-a ajutat cel mai mult. De la jumătatea lui decembrie te așteaptă sus în Lună și îl poți trimite ca imagine."
+          }
+        }
+      }
+    },
     "Each month with its intention, the herbarium, the Fridays and what helped most.": {
       "localizations": {
         "ro": {
@@ -1368,6 +1418,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Editează exercițiul"
+          }
+        }
+      }
+    },
+    "Edit your rhythms and turn on sleep for one of them. Fallow ticks it on the mornings you fell asleep in time, and reads nothing else.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Editează ritmurile și pornește somnul pentru unul dintre ele. Fallow îl bifează în diminețile în care ai adormit la timp și nu citește nimic altceva."
           }
         }
       }
@@ -1822,6 +1882,16 @@
         }
       }
     },
+    "Hints": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indicii"
+          }
+        }
+      }
+    },
     "How did today go? A line is enough.": {
       "localizations": {
         "ro": {
@@ -2098,6 +2168,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Păstrează scrisoarea în jurnal"
+          }
+        }
+      }
+    },
+    "Keep what Claude says": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Păstrează ce spune Claude"
           }
         }
       }
@@ -2388,6 +2468,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mută sus ce apasă cel mai tare. Apoi împarte-l pe cel mai mare în pași mici."
+          }
+        }
+      }
+    },
+    "Moving to a new iPhone": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Treci pe un iPhone nou"
           }
         }
       }
@@ -3092,6 +3182,16 @@
         }
       }
     },
+    "Photos stay locked": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotografiile rămân încuiate"
+          }
+        }
+      }
+    },
     "Plan %@": {
       "localizations": {
         "ro": {
@@ -3452,12 +3552,42 @@
         }
       }
     },
+    "Say “Talk to Claude in Fallow” to open this conversation. The keyboard's microphone lets you speak instead of typing.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spune „Talk to Claude in Fallow” ca să deschizi conversația asta. Cu microfonul de pe tastatură poți vorbi în loc să scrii."
+          }
+        }
+      }
+    },
     "Sealed on this iPhone; you see it in the journal after Face ID.": {
       "localizations": {
         "ro": {
           "stringUnit": {
             "state": "translated",
             "value": "Sigilat pe acest iPhone; îl vezi în jurnal după Face ID."
+          }
+        }
+      }
+    },
+    "Search every note": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caută în toate notele"
+          }
+        }
+      }
+    },
+    "Search in Journal finds any word in your notes, the Fridays and the letters included.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Căutarea din Jurnal găsește orice cuvânt din note, inclusiv din vineri și din scrisori."
           }
         }
       }
@@ -3552,6 +3682,16 @@
         }
       }
     },
+    "Short hints about what is not obvious at first sight, one at a time.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indicii scurte despre ce nu se vede din prima, câte unul pe rând."
+          }
+        }
+      }
+    },
     "Show and tick rhythms": {
       "localizations": {
         "ro": {
@@ -3568,6 +3708,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Arată pașii exercițiului pe ceas"
+          }
+        }
+      }
+    },
+    "Show hints again": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arată din nou indiciile"
           }
         }
       }
@@ -3638,6 +3788,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Somn"
+          }
+        }
+      }
+    },
+    "Sleep from Apple Health": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Somnul din Apple Health"
           }
         }
       }
@@ -3958,6 +4118,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vorbește cu Claude"
+          }
+        }
+      }
+    },
+    "Talk with Siri": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vorbește prin Siri"
           }
         }
       }
@@ -4312,6 +4482,16 @@
         }
       }
     },
+    "They show again the next time you open Fallow.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apar din nou data viitoare când deschizi Fallow."
+          }
+        }
+      }
+    },
     "This account still has its temporary password. Sign in to Kitchen Tales once to choose your own, then come back.": {
       "localizations": {
         "ro": {
@@ -4512,6 +4692,16 @@
         }
       }
     },
+    "Touch and hold an answer to keep it in your journal, add it to what Claude knows about you, or copy it.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ține apăsat pe un răspuns ca să-l păstrezi în jurnal, să-l adaugi la ce știe Claude despre tine sau să-l copiezi."
+          }
+        }
+      }
+    },
     "Try again": {
       "localizations": {
         "ro": {
@@ -4532,6 +4722,16 @@
         }
       }
     },
+    "Two minutes from anywhere": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Două minute de oriunde"
+          }
+        }
+      }
+    },
     "Two minutes of breathing for a hard moment. No Face ID needed.": {
       "localizations": {
         "ro": {
@@ -4548,6 +4748,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Deblochează"
+          }
+        }
+      }
+    },
+    "Up to four per note. They are encrypted with your journal and travel in the .fallow file.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Până la patru pe notă. Sunt criptate odată cu jurnalul și călătoresc în fișierul .fallow."
           }
         }
       }
@@ -5148,6 +5358,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reflecția pentru %@ e scrisă."
+          }
+        }
+      }
+    },
+    "Your year in one page": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anul tău pe o pagină"
           }
         }
       }

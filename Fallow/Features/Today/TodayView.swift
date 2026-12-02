@@ -1,4 +1,5 @@
 import SwiftUI
+import TipKit
 
 /// Today: the month intention on top, then what today holds.
 struct TodayView: View {
@@ -69,6 +70,8 @@ struct TodayView: View {
                 }
             }
 
+            todayHint
+
             MoodCard()
 
             if Calendar.current.component(.weekday, from: .now) == 1 {
@@ -136,6 +139,22 @@ struct TodayView: View {
     }
 
     /// "Two minutes" for a hard moment, and how many this week (no streak, no goal).
+    /// One hint at a time on Today, in this order.
+    @ViewBuilder
+    private var todayHint: some View {
+        let twoMinutes = TwoMinutesHint()
+        let mood = MoodHint()
+        let sleep = SleepHint()
+        let canSleep = vault.contents.map { !$0.rhythms.isEmpty && $0.sleepRhythm == nil && SleepHealth.isAvailable } ?? false
+        if twoMinutes.shouldDisplay {
+            HintView(twoMinutes)
+        } else if mood.shouldDisplay {
+            HintView(mood)
+        } else if canSleep, sleep.shouldDisplay {
+            HintView(sleep)
+        }
+    }
+
     private var pauseCard: some View {
         let week = vault.contents?.pausesThisWeek() ?? []
         return NotebookCard {
@@ -143,6 +162,7 @@ struct TodayView: View {
             Text("For a hard moment: two minutes of breathing, then one tap for how it went.")
                 .foregroundStyle(Theme.inkMuted)
             Button {
+                TwoMinutesHint().invalidate(reason: .actionPerformed)
                 PauseCenter.shared.isShowing = true
             } label: {
                 Label { Text("Breathe for two minutes") } icon: { Image(systemName: "wind") }

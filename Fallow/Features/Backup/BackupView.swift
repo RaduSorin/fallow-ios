@@ -1,4 +1,5 @@
 import SwiftUI
+import TipKit
 import UniformTypeIdentifiers
 
 extension UTType {
@@ -67,6 +68,11 @@ struct BackupView: View {
             }
 
             Section {
+                if TransferHint().shouldDisplay {
+                    HintView(TransferHint())
+                        .listRowBackground(Color.clear)
+                        .listRowInsets(EdgeInsets())
+                }
                 Button {
                     asking = .export
                 } label: {

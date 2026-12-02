@@ -1,4 +1,5 @@
 import SwiftUI
+import TipKit
 import UIKit
 
 /// Me → Claude: a gentle coach to talk to. The conversation and the note stay in the vault.
@@ -155,6 +156,7 @@ struct CoachView: View {
                     LazyVStack(alignment: .leading, spacing: 16) {
                         seesChip
                         if coach.messages.isEmpty {
+                            HintView(ClaudeSiriHint())
                             starters
                         }
                         ForEach(Array(coach.messages.enumerated()), id: \.element.id) { index, message in
@@ -164,8 +166,17 @@ struct CoachView: View {
                                     .frame(maxWidth: .infinity)
                                     .padding(.top, 4)
                             }
-                            LetterLine(message: message, onKeep: { keepInJournal($0) }, onRemember: { addToNote($0) })
+                            LetterLine(message: message, onKeep: { text in
+                                ClaudeHoldHint().invalidate(reason: .actionPerformed)
+                                keepInJournal(text)
+                            }, onRemember: { text in
+                                ClaudeHoldHint().invalidate(reason: .actionPerformed)
+                                addToNote(text)
+                            })
                                 .id(message.id)
+                        }
+                        if !sending, coach.messages.contains(where: { $0.role == .assistant }) {
+                            HintView(ClaudeHoldHint())
                         }
                         if let streaming, !streaming.isEmpty {
                             LetterLine(message: .init(role: .assistant, text: streaming))

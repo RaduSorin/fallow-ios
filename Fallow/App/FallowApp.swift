@@ -14,6 +14,7 @@ struct FallowApp: App {
     init() {
         Theme.applyBarAppearance()
         ExerciseRun.endLeftovers()
+        Hints.configure()
         let testing = UITesting.isOn
         let vault = testing ? UITesting.vault() : Vault.live()
         let backup = testing ? UITesting.backup() : Backup.live()
