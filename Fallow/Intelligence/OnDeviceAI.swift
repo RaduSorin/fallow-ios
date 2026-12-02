@@ -35,7 +35,7 @@ enum OnDeviceAI {
 
     /// The month in plain text: the intention, the sign, and the notes oldest first.
     /// A long month keeps the intention and the latest notes.
-    static func digest(plan: MonthPlan?, notes: [Note]) -> String {
+    static func digest(plan: MonthPlan?, notes: [Note], limit: Int = maxCharacters) -> String {
         var header: [String] = []
         if let plan, !plan.intention.isEmpty {
             header.append("Intention: \(String(plan.intention.prefix(500)))")
@@ -53,9 +53,9 @@ enum OnDeviceAI {
         }
         let top = header.joined(separator: "\n")
         let body = lines.joined(separator: "\n")
-        guard !top.isEmpty else { return String(body.suffix(maxCharacters)) }
+        guard !top.isEmpty else { return String(body.suffix(limit)) }
         guard !body.isEmpty else { return top }
-        let room = max(0, maxCharacters - top.count - 1)
+        let room = max(0, limit - top.count - 1)
         return top + "\n" + String(body.suffix(room))
     }
 

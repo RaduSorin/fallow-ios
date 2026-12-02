@@ -60,8 +60,8 @@ struct ReflectionView: View {
 
                 toolsSections
 
-                if OnDeviceAI.isAvailable {
-                    MonthSummarySection(plan: plan, notes: vault.contents?.notes(in: month) ?? []) { summary in
+                if let helper = MonthHelper.current(vault: vault, client: .live()) {
+                    MonthSummarySection(helper: helper, plan: plan, notes: vault.contents?.notes(in: month) ?? []) { summary in
                         let current = answers[ReflectionQuestion.changed.rawValue] ?? ""
                         answers[ReflectionQuestion.changed.rawValue] = current.isEmpty ? summary : current + "\n\n" + summary
                     }

@@ -113,5 +113,6 @@ struct OnDeviceAITests {
         let notes = (1...200).map { Note(date: String(format: "2026-11-%02d", ($0 % 28) + 1), month: month, kind: .free, text: String(repeating: "x", count: 100) + "#\($0)") }
         let digest = OnDeviceAI.digest(plan: nil, notes: notes)
         #expect(digest.count == OnDeviceAI.maxCharacters)
+        #expect(OnDeviceAI.digest(plan: nil, notes: notes, limit: MonthHelper.claudeCharacters).count == MonthHelper.claudeCharacters)
     }
 }
