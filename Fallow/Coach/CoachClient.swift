@@ -17,7 +17,7 @@ struct CoachConfig: Sendable, Equatable {
         region: "eu-central-1",
         clientID: "4eiiqrg9hfhm54ckehvnr2d86d",
         graphQLURL: URL(string: "https://vm7rxsikqndzva5cntsnnziqoq.appsync-api.eu-central-1.amazonaws.com/graphql")!,
-        streamURL: nil
+        streamURL: URL(string: "https://pq4ncbx6ur53s3rs6ile2jih4y0gpqpn.lambda-url.eu-central-1.on.aws/")
     )
 
     var cognitoURL: URL { URL(string: "https://cognito-idp.\(region).amazonaws.com/")! }
