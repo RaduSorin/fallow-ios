@@ -16,9 +16,14 @@ struct RhythmsCard: View {
                 Button {
                     editing = true
                 } label: {
-                    if rhythms.isEmpty { Text("Add") } else { Text("Edit") }
+                    if rhythms.isEmpty {
+                        Label { Text("Add") } icon: { Image(systemName: "plus") }
+                    } else {
+                        Label { Text("Edit") } icon: { Image(systemName: "pencil") }
+                    }
                 }
-                .font(.subheadline)
+                .buttonStyle(.fallowSecondary)
+                .controlSize(.small)
             }
             if rhythms.isEmpty {
                 Text("A few small things you want to do most days, like a walk without the phone. Missing a day costs nothing.")
@@ -42,7 +47,7 @@ struct RhythmsCard: View {
             HStack(spacing: 12) {
                 Image(systemName: done ? "checkmark.circle.fill" : "circle")
                     .font(.title3)
-                    .foregroundStyle(done ? Theme.moss : Theme.sage)
+                    .foregroundStyle(done ? Theme.moss : Theme.inkMuted)
                 Text(rhythm.title)
                     .foregroundStyle(Theme.ink)
                 Spacer(minLength: 8)

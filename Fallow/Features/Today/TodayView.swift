@@ -31,7 +31,7 @@ struct TodayView: View {
                     } label: {
                         Text("Plan the month")
                     }
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(.fallowPrimary)
                 }
             }
 
@@ -50,17 +50,21 @@ struct TodayView: View {
                         } label: {
                             Label { Text("Start the exercise") } icon: { Image(systemName: "play.fill") }
                         }
-                        .buttonStyle(.borderedProminent)
-                        NavigationLink {
-                            ExerciseDetail(exerciseID: exercise.id)
-                        } label: {
-                            Text("Read it first")
-                        }
+                        .buttonStyle(.fallowPrimary)
                     }
                     Button {
                         writeFridayNote(friday)
                     } label: {
-                        Text("Write after the exercise")
+                        Label { Text("Write after the exercise") } icon: { Image(systemName: "square.and.pencil") }
+                    }
+                    .buttonStyle(.fallowSecondary)
+                    if let exercise = vault.contents?.exercise(friday.exerciseId) {
+                        NavigationLink {
+                            ExerciseDetail(exerciseID: exercise.id)
+                        } label: {
+                            Label { Text("Read it first") } icon: { Image(systemName: "book") }
+                        }
+                        .buttonStyle(.fallowRow)
                     }
                 }
             }
@@ -133,38 +137,36 @@ struct TodayView: View {
             Button {
                 worrying = true
             } label: {
-                Text("Start the worry list")
+                Label { Text("Start the worry list") } icon: { Image(systemName: "list.bullet") }
             }
+            .buttonStyle(.fallowSecondary)
         }
     }
 
     private var notesToday: some View {
         let notes = vault.contents?.notes(on: todayKey) ?? []
         return NotebookCard {
-            HStack {
-                SpecimenLabel(text: "Notes")
-                Spacer()
-                NavigationLink {
-                    JournalView()
-                } label: {
-                    Text("Journal")
-                }
-                .font(.subheadline)
-            }
+            SpecimenLabel(text: "Notes")
             ForEach(notes) { note in
                 Button {
                     writing = note
                 } label: {
                     NoteRow(note: note)
                 }
-                .buttonStyle(.plain)
-                Divider().overlay(Theme.cardBorder)
+                .buttonStyle(.fallowRow)
             }
             Button {
                 writing = Note(date: todayKey, month: month, kind: .free)
             } label: {
                 Label { Text("Write a note") } icon: { Image(systemName: "square.and.pencil") }
             }
+            .buttonStyle(.fallowSecondary)
+            NavigationLink {
+                JournalView()
+            } label: {
+                Label { Text("Journal") } icon: { Image(systemName: "book.closed") }
+            }
+            .buttonStyle(.fallowRow)
         }
     }
 }

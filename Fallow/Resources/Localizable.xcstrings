@@ -3732,6 +3732,16 @@
         }
       }
     },
+    "Use as the intention": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folosește ca intenție"
+          }
+        }
+      }
+    },
     "Version": {
       "localizations": {
         "ro": {

@@ -65,7 +65,7 @@ private struct FridayRow: View {
         HStack(alignment: .center, spacing: 12) {
             Image(systemName: isDone ? "checkmark.circle.fill" : "circle")
                 .font(.title3)
-                .foregroundStyle(isDone ? Theme.moss : Theme.cardBorder)
+                .foregroundStyle(isDone ? Theme.moss : Theme.inkMuted)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Text(friday.dayName)
@@ -167,7 +167,7 @@ struct FridayView: View {
             } label: {
                 Label { Text("Start the exercise") } icon: { Image(systemName: "play.fill") }
             }
-            .buttonStyle(.borderedProminent)
+            .buttonStyle(.fallowPrimary)
         }
         ForEach(Array(exercise.stepList.enumerated()), id: \.offset) { _, paragraph in
             Text(paragraph)
@@ -227,6 +227,7 @@ struct FridayView: View {
                         Label { Text("Change the note") } icon: { Image(systemName: "square.and.pencil") }
                     }
                 }
+                .buttonStyle(.fallowSecondary)
             }
         }
     }

@@ -114,10 +114,14 @@ struct WorryListView: View {
                         HStack {
                             Text(item).fontWeight(index == 0 ? .semibold : .regular)
                             Spacer()
-                            Button { move(index, by: -1) } label: { Image(systemName: "chevron.up") }
+                            Button { move(index, by: -1) } label: {
+                                Image(systemName: "chevron.up").frame(width: 44, height: 44).contentShape(Rectangle())
+                            }
                                 .disabled(index == 0)
                                 .accessibilityLabel(Text("Move up"))
-                            Button { move(index, by: 1) } label: { Image(systemName: "chevron.down") }
+                            Button { move(index, by: 1) } label: {
+                                Image(systemName: "chevron.down").frame(width: 44, height: 44).contentShape(Rectangle())
+                            }
                                 .disabled(index == clay.count - 1)
                                 .accessibilityLabel(Text("Move down"))
                         }
@@ -182,15 +186,18 @@ struct WorryListView: View {
             if step != .list {
                 Button {
                     if let previous = Step(rawValue: step.rawValue - 1) { step = previous }
-                } label: { Text("Back") }
+                } label: {
+                    Label { Text("Back") } icon: { Image(systemName: "chevron.left") }
+                }
+                .buttonStyle(.fallowSecondary)
             }
             Spacer()
             if step == .parent {
                 Button { save() } label: { Text("Save to journal").padding(.horizontal, 8) }
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(.fallowPrimary)
             } else {
                 Button { advance() } label: { Text("Continue").padding(.horizontal, 8) }
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(.fallowPrimary)
                     .disabled(step == .list && items.isEmpty)
             }
         }

@@ -25,7 +25,7 @@ struct LockView: View {
                 Label { Text("Unlock") } icon: { Image(systemName: "faceid") }
                     .padding(.horizontal, 8)
             }
-            .buttonStyle(.borderedProminent)
+            .buttonStyle(.fallowPrimary)
             .disabled(vault.isUnlocking)
             Spacer()
         }

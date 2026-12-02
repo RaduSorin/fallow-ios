@@ -9,6 +9,8 @@ struct ExerciseSessionView: View {
     @Environment(ExerciseRun.self) private var run
     @State private var writing: Note?
     @State private var confirmStop = false
+    /// The timer ring grows with the text size, so the minutes inside it always fit.
+    @ScaledMetric(relativeTo: .title3) private var ringSize: CGFloat = 92
 
     private var session: ExerciseRun.Session? { run.session }
     private var exercise: Exercise? { vault.contents?.exercise(session?.exerciseID) }
@@ -131,7 +133,7 @@ struct ExerciseSessionView: View {
                         .font(.system(.title3, design: .monospaced))
                         .foregroundStyle(Theme.ink)
                 }
-                .frame(width: 92, height: 92)
+                .frame(width: ringSize, height: ringSize)
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(Text("Time left"))
                 .accessibilityValue(Text(Duration.seconds(Int(left.rounded(.up))), format: .units(allowed: [.minutes, .seconds], width: .wide)))
@@ -143,13 +145,13 @@ struct ExerciseSessionView: View {
                         Button { run.resume() } label: {
                             Label { Text("Resume") } icon: { Image(systemName: "play.fill") }
                         }
-                        .buttonStyle(.borderedProminent)
+                        .buttonStyle(.fallowPrimary)
                         Text("Paused").specimen()
                     } else {
                         Button { run.pause() } label: {
                             Label { Text("Pause") } icon: { Image(systemName: "pause.fill") }
                         }
-                        .buttonStyle(.bordered)
+                        .buttonStyle(.fallowSecondary)
                         Text("A bell rings at the end, even with the phone locked.")
                             .font(.footnote)
                             .foregroundStyle(Theme.inkMuted)
@@ -158,7 +160,7 @@ struct ExerciseSessionView: View {
                     Button { run.startClock() } label: {
                         Label { Text("Start the timer") } icon: { Image(systemName: "timer") }
                     }
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(.fallowPrimary)
                     Text("Or read the steps first, at your own pace.")
                         .font(.footnote)
                         .foregroundStyle(Theme.inkMuted)
@@ -180,6 +182,7 @@ struct ExerciseSessionView: View {
             } label: {
                 Label { Text("Back") } icon: { Image(systemName: "chevron.left") }
             }
+            .buttonStyle(.fallowSecondary)
             .disabled(step == 0)
             Spacer()
             if isLast {
@@ -188,7 +191,7 @@ struct ExerciseSessionView: View {
                 } label: {
                     Text("I'm done")
                 }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(.fallowPrimary)
             } else {
                 Button {
                     withAnimation { run.show(step: step + 1) }
@@ -196,7 +199,7 @@ struct ExerciseSessionView: View {
                     Label { Text("Next") } icon: { Image(systemName: "chevron.right") }
                         .labelStyle(TrailingIconLabelStyle())
                 }
-                .buttonStyle(.bordered)
+                .buttonStyle(.fallowSecondary)
             }
         }
     }
@@ -219,7 +222,7 @@ struct ExerciseSessionView: View {
             } label: {
                 Text("Write how it went").frame(maxWidth: .infinity)
             }
-            .buttonStyle(.borderedProminent)
+            .buttonStyle(.fallowPrimary)
             .controlSize(.large)
             .padding(.top, 8)
             Button {
@@ -227,7 +230,7 @@ struct ExerciseSessionView: View {
             } label: {
                 Text("Close")
             }
-            .foregroundStyle(Theme.inkMuted)
+            .buttonStyle(.fallowSecondary)
             Spacer()
         }
         .padding(24)
@@ -239,6 +242,7 @@ struct ExerciseSessionView: View {
             Text("This exercise is no longer in your bank.")
                 .foregroundStyle(Theme.inkMuted)
             Button { run.close() } label: { Text("Close") }
+                .buttonStyle(.fallowSecondary)
             Spacer()
         }
         .frame(maxWidth: .infinity)

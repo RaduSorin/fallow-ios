@@ -41,8 +41,9 @@ struct MonthView: View {
                     Button {
                         planning = contents?.plan(for: month.next) ?? .blank(month.next)
                     } label: {
-                        Text("Plan next month")
+                        Label { Text("Plan next month") } icon: { Image(systemName: "calendar.badge.plus") }
                     }
+                    .buttonStyle(.fallowSecondary)
                 }
             }
         }
@@ -69,9 +70,9 @@ struct MonthView: View {
                 Button {
                     planning = plan
                 } label: {
-                    Text("Change the plan")
+                    Label { Text("Change the plan") } icon: { Image(systemName: "calendar") }
                 }
-                .font(.subheadline)
+                .buttonStyle(.fallowSecondary)
             }
         } else {
             NotebookCard {
@@ -84,7 +85,7 @@ struct MonthView: View {
                 } label: {
                     Text("Plan the month")
                 }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(.fallowPrimary)
             }
         }
     }
@@ -118,11 +119,12 @@ struct MonthView: View {
                 reflecting = target
             } label: {
                 if done {
-                    Text("Read or change it")
+                    Label { Text("Read or change it") } icon: { Image(systemName: "doc.text") }
                 } else {
-                    Text("Start the reflection")
+                    Label { Text("Start the reflection") } icon: { Image(systemName: "square.and.pencil") }
                 }
             }
+            .buttonStyle(.fallowSecondary)
         }
     }
 

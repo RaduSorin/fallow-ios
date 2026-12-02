@@ -90,7 +90,7 @@ struct CoachView: View {
             } label: {
                 Text("Start").frame(maxWidth: .infinity)
             }
-            .buttonStyle(.borderedProminent)
+            .buttonStyle(.fallowPrimary)
             .controlSize(.large)
         }
     }
