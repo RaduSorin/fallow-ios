@@ -19,7 +19,12 @@ enum Theme {
         let ink = UIColor(named: "Ink") ?? .label
         let nav = UINavigationBarAppearance()
         nav.configureWithTransparentBackground()
-        nav.backgroundColor = UIColor(named: "Paper")
+        // On iOS 26 a bar background colour is drawn over the large title, which leaves an empty
+        // band at the top of every tab until you scroll. There the bar stays clear (the page
+        // behind it is already paper) and iOS fades content under it with its own edge effect.
+        if #unavailable(iOS 26.0) {
+            nav.backgroundColor = UIColor(named: "Paper")
+        }
         nav.largeTitleTextAttributes = [.font: serifFont(.largeTitle), .foregroundColor: ink]
         nav.titleTextAttributes = [.font: serifFont(.headline), .foregroundColor: ink]
         UINavigationBar.appearance().standardAppearance = nav
