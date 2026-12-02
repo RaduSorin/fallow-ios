@@ -1,4 +1,6 @@
 import SwiftUI
+import TipKit
+import UIKit
 
 /// Me → Claude: a gentle coach to talk to. The conversation and the note stay in the vault.
 struct CoachView: View {
@@ -16,6 +18,7 @@ struct CoachView: View {
     @State private var proposal: String?
     @State private var confirmClear = false
     @State private var showingHistory = false
+    @State private var saved: LocalizedStringResource?
 
     init(client: CoachClient = .live()) {
         self.client = client
@@ -84,6 +87,9 @@ struct CoachView: View {
                 }
             )
         }
+        .alert(Text(saved ?? ""), isPresented: Binding(get: { saved != nil }, set: { if !$0 { saved = nil } })) {
+            Button { saved = nil } label: { Text("OK") }
+        }
         .confirmationDialog(Text("Delete this conversation?"), isPresented: $confirmClear, titleVisibility: .visible) {
             Button(role: .destructive) { update { $0.messages = [] } } label: { Text("Delete") }
         } message: {
@@ -134,7 +140,7 @@ struct CoachView: View {
         Picker(selection: Binding(get: { coach.level }, set: { level in update { $0.level = level } })) {
             Text("Only the conversation").tag(CoachState.Level.chat)
             Text("The month's intention").tag(CoachState.Level.intention)
-            Text("The intention and the month's Fridays").tag(CoachState.Level.month)
+            Text("The intention and the month's numbers").tag(CoachState.Level.month)
         } label: {
             Text("Claude also sees")
         }
@@ -150,6 +156,7 @@ struct CoachView: View {
                     LazyVStack(alignment: .leading, spacing: 16) {
                         seesChip
                         if coach.messages.isEmpty {
+                            HintView(ClaudeSiriHint())
                             starters
                         }
                         ForEach(Array(coach.messages.enumerated()), id: \.element.id) { index, message in
@@ -159,7 +166,17 @@ struct CoachView: View {
                                     .frame(maxWidth: .infinity)
                                     .padding(.top, 4)
                             }
-                            LetterLine(message: message).id(message.id)
+                            LetterLine(message: message, onKeep: { text in
+                                ClaudeHoldHint().invalidate(reason: .actionPerformed)
+                                keepInJournal(text)
+                            }, onRemember: { text in
+                                ClaudeHoldHint().invalidate(reason: .actionPerformed)
+                                addToNote(text)
+                            })
+                                .id(message.id)
+                        }
+                        if !sending, coach.messages.contains(where: { $0.role == .assistant }) {
+                            HintView(ClaudeHoldHint())
                         }
                         if let streaming, !streaming.isEmpty {
                             LetterLine(message: .init(role: .assistant, text: streaming))
@@ -221,7 +238,7 @@ struct CoachView: View {
         switch coach.level {
         case .chat: Text("Sees only the conversation")
         case .intention: Text("Sees the month's intention")
-        case .month: Text("Sees the intention and the Fridays")
+        case .month: Text("Sees the intention and the month's numbers")
         }
     }
 
@@ -317,6 +334,20 @@ struct CoachView: View {
         }
     }
 
+    /// Keeps one of Claude's answers as a note of today.
+    private func keepInJournal(_ text: String) {
+        let day = DayKey.string(.now)
+        try? vault.update { contents in
+            contents.save(Note(date: day, month: .current(), kind: .free, title: "Claude", text: text))
+        }
+        saved = "Kept in your journal."
+    }
+
+    /// Opens the note "What Claude knows about me" with this answer added at the end, to edit first.
+    private func addToNote(_ text: String) {
+        proposal = text
+    }
+
     private func startNew() {
         guard !sending else { return }
         problem = nil
@@ -393,6 +424,8 @@ struct CoachView: View {
 /// right in a deeper green italic, with a rule on its right edge.
 private struct LetterLine: View {
     let message: CoachState.Message
+    var onKeep: ((String) -> Void)? = nil
+    var onRemember: ((String) -> Void)? = nil
 
     var body: some View {
         if message.role == .user {
@@ -418,11 +451,25 @@ private struct LetterLine: View {
                     .font(.notebookTitle(.body))
                     .foregroundStyle(Theme.ink)
                     .lineSpacing(3)
-                    .textSelection(.enabled)
                     .fixedSize(horizontal: false, vertical: true)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityElement(children: .combine)
+            .contextMenu {
+                if let onKeep {
+                    Button { onKeep(message.text) } label: {
+                        Label { Text("Keep in my journal") } icon: { Image(systemName: "book.closed") }
+                    }
+                }
+                if let onRemember {
+                    Button { onRemember(message.text) } label: {
+                        Label { Text("Add to what Claude knows about me") } icon: { Image(systemName: "note.text.badge.plus") }
+                    }
+                }
+                Button { UIPasteboard.general.string = message.text } label: {
+                    Label { Text("Copy") } icon: { Image(systemName: "doc.on.doc") }
+                }
+            }
         }
     }
 }

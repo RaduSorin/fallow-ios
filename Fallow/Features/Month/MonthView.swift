@@ -1,4 +1,5 @@
 import SwiftUI
+import TipKit
 
 /// The month: its intention, its Fridays, the reflection, and the next month when it is near.
 struct MonthView: View {
@@ -29,6 +30,16 @@ struct MonthView: View {
                 }
             }
 
+            if let featured = YearSummary.featured(), contents.map({ !YearSummary($0, year: featured).isEmpty }) == true {
+                yearCard(featured)
+            }
+
+            if let before = contents?.sleepRhythm?.sleepBefore {
+                NightsCard(month: month, before: before)
+            }
+
+            MoodMonthCard(month: month)
+
             reflectionCard
 
             if showNextMonth {
@@ -45,6 +56,16 @@ struct MonthView: View {
                     }
                     .buttonStyle(.fallowSecondary)
                 }
+            }
+
+            if YearSummary.featured() == nil, let year = contents?.months.map(\.id.year).max() {
+                HintView(YearHint())
+                NavigationLink {
+                    YearView(year: year)
+                } label: {
+                    Label { Text("My year in Fallow") } icon: { Image(systemName: "book") }
+                }
+                .buttonStyle(.fallowRow)
             }
         }
         .sheet(item: $planning) { plan in
@@ -87,6 +108,23 @@ struct MonthView: View {
                 }
                 .buttonStyle(.fallowPrimary)
             }
+        }
+    }
+
+    /// From 15 December (and through January): the year is ready to look back on.
+    private func yearCard(_ year: Int) -> some View {
+        NotebookCard {
+            SpecimenLabel(text: "My year in Fallow")
+            Text("Your \(String(year)) is ready")
+                .font(.notebookTitle(.title3))
+            Text("Each month with its intention, the herbarium, the Fridays and what helped most.")
+                .foregroundStyle(Theme.inkMuted)
+            NavigationLink {
+                YearView(year: year)
+            } label: {
+                Label { Text("Open my year") } icon: { Image(systemName: "book") }
+            }
+            .buttonStyle(.fallowPrimary)
         }
     }
 

@@ -1,5 +1,6 @@
 import PhotosUI
 import SwiftUI
+import TipKit
 
 /// The photos of a note being written: pick up to four, see them small, remove one, open one.
 struct NotePhotosSection: View {
@@ -44,6 +45,13 @@ struct NotePhotosSection: View {
                         }
                     }
                     .padding(.vertical, 4)
+                }
+            }
+            if ids.isEmpty {
+                if PhotosHint().shouldDisplay {
+                    HintView(PhotosHint())
+                        .listRowBackground(Color.clear)
+                        .listRowInsets(EdgeInsets())
                 }
             }
             if ids.count < Self.limit {

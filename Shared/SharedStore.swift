@@ -72,6 +72,25 @@ extension JSONDecoder {
     }
 }
 
+/// The screen a Siri, Spotlight or Control Center action asked for. The action may run in the
+/// widget extension or in the app, so the route waits in the App Group until the app takes it.
+enum PendingRoute {
+    static let didChange = Notification.Name("app.fallow.pendingRoute")
+    static var url: URL { SharedStore.folder.appending(path: "pending-route") }
+
+    static func set(_ route: String) {
+        try? Data(route.utf8).write(to: url, options: SharedStore.writeOptions)
+        NotificationCenter.default.post(name: didChange, object: nil)
+    }
+
+    /// The route, once; it is removed as it is read.
+    static func take() -> String? {
+        guard let data = try? Data(contentsOf: url) else { return nil }
+        try? FileManager.default.removeItem(at: url)
+        return String(data: data, encoding: .utf8)
+    }
+}
+
 /// Links into the app ("fallow://friday"), used by widgets, controls and Siri.
 enum FallowLink {
     static let scheme = "fallow"

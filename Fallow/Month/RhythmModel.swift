@@ -5,6 +5,9 @@ struct Rhythm: Codable, Equatable, Sendable, Identifiable {
     var id: String = UUID().uuidString
     var title: String
     var createdAt: Date = .now
+    /// A sleep rhythm: ticked from Apple Health when sleep began before this time, in minutes
+    /// after midnight (23:00 is 1380; 00:30 is 30 and means just after midnight).
+    var sleepBefore: Int? = nil
 }
 
 /// How well a Friday exercise fitted. Raw values match Răgaz ("da", "partial", "nu").

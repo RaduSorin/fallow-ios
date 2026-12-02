@@ -9,6 +9,7 @@ struct SettingsView: View {
     @State private var claudeInMe = true
     @State private var confirmErase = false
     @AppStorage(SeasonalIcon.key) private var seasonalIcon = false
+    @State private var hintsAgain = Hints.willShowAgain
 
     var body: some View {
         Form {
@@ -138,6 +139,24 @@ struct SettingsView: View {
                 Text("Privacy")
             } footer: {
                 Text("If you turn off the iPhone passcode, iOS removes this key and the journal on this iPhone can no longer be opened. The iCloud backup can bring it back.")
+            }
+
+            Section {
+                Button {
+                    Hints.showAgainOnNextLaunch()
+                    hintsAgain = true
+                } label: {
+                    Label { Text("Show hints again") } icon: { Image(systemName: "lightbulb") }
+                }
+                .disabled(hintsAgain)
+            } header: {
+                Text("Hints")
+            } footer: {
+                if hintsAgain {
+                    Text("They show again the next time you open Fallow.")
+                } else {
+                    Text("Short hints about what is not obvious at first sight, one at a time.")
+                }
             }
 
             Section {

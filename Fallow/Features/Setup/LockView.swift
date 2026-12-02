@@ -32,8 +32,12 @@ struct LockView: View {
         .frame(maxWidth: .infinity)
         .background(Theme.paper)
         .task(id: scenePhase) {
-            // Ask for Face ID only once the app is really on screen.
-            if scenePhase == .active { await unlock() }
+            // Ask for Face ID only once the app is really on screen, and not when it opened for
+            // "Two minutes", which needs none.
+            guard scenePhase == .active else { return }
+            try? await Task.sleep(for: .milliseconds(350))
+            guard !Task.isCancelled, !PauseCenter.shared.isShowing else { return }
+            await unlock()
         }
     }
 

@@ -4,7 +4,8 @@ import Foundation
 /// Something written outside the app (a widget button, Siri), waiting for the vault.
 struct InboxEntry: Codable, Equatable, Sendable {
     enum Kind: String, Codable, Sendable {
-        case rhythm, note
+        /// "pause": two minutes of breathing, and how it went. "mood": how the day feels (0–2).
+        case rhythm, note, pause, mood
     }
 
     var kind: Kind
@@ -14,6 +15,8 @@ struct InboxEntry: Codable, Equatable, Sendable {
     var rhythmID: String?
     var done: Bool?
     var text: String?
+    /// After "Two minutes": 0 still hard, 1 a little better, 2 calmer.
+    var feeling: Int?
 
     static func rhythm(_ id: String, done: Bool, day: String, at date: Date = .now) -> InboxEntry {
         InboxEntry(kind: .rhythm, day: day, createdAt: date, rhythmID: id, done: done)
@@ -21,6 +24,14 @@ struct InboxEntry: Codable, Equatable, Sendable {
 
     static func note(_ text: String, day: String, at date: Date = .now) -> InboxEntry {
         InboxEntry(kind: .note, day: day, createdAt: date, text: text)
+    }
+
+    static func mood(_ value: Int, day: String, at date: Date = .now) -> InboxEntry {
+        InboxEntry(kind: .mood, day: day, createdAt: date, feeling: value)
+    }
+
+    static func pause(feeling: Int?, text: String?, day: String, at date: Date = .now) -> InboxEntry {
+        InboxEntry(kind: .pause, day: day, createdAt: date, text: text, feeling: feeling)
     }
 }
 

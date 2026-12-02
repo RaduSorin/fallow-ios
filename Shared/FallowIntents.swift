@@ -7,8 +7,13 @@ struct StartExerciseIntent: AppIntent {
     static let title: LocalizedStringResource = "Start tonight's exercise"
     static var description: IntentDescription { IntentDescription("Opens Fallow on tonight's Friday exercise.") }
 
-    func perform() async throws -> some IntentResult & OpensIntent {
-        .result(opensIntent: OpenURLIntent(FallowLink.url("friday")))
+    // iOS refuses to open the app's own fallow:// link from Spotlight and Siri ("launch is
+    // prohibited"), so the intent opens Fallow itself and leaves the screen to show.
+    static let openAppWhenRun = true
+
+    func perform() async throws -> some IntentResult {
+        PendingRoute.set("friday")
+        return .result()
     }
 }
 
@@ -17,8 +22,13 @@ struct WriteNoteIntent: AppIntent {
     static let title: LocalizedStringResource = "Write in Fallow"
     static var description: IntentDescription { IntentDescription("Opens Fallow on a new note.") }
 
-    func perform() async throws -> some IntentResult & OpensIntent {
-        .result(opensIntent: OpenURLIntent(FallowLink.url("note")))
+    // iOS refuses to open the app's own fallow:// link from Spotlight and Siri ("launch is
+    // prohibited"), so the intent opens Fallow itself and leaves the screen to show.
+    static let openAppWhenRun = true
+
+    func perform() async throws -> some IntentResult {
+        PendingRoute.set("note")
+        return .result()
     }
 }
 
@@ -27,8 +37,67 @@ struct WorryListIntent: AppIntent {
     static let title: LocalizedStringResource = "Open the worry list"
     static var description: IntentDescription { IntentDescription("Opens Fallow on the worry list: stone and clay.") }
 
-    func perform() async throws -> some IntentResult & OpensIntent {
-        .result(opensIntent: OpenURLIntent(FallowLink.url("worry")))
+    // iOS refuses to open the app's own fallow:// link from Spotlight and Siri ("launch is
+    // prohibited"), so the intent opens Fallow itself and leaves the screen to show.
+    static let openAppWhenRun = true
+
+    func perform() async throws -> some IntentResult {
+        PendingRoute.set("worry")
+        return .result()
+    }
+}
+
+/// Opens "Two minutes" of breathing straight away, without Face ID.
+struct TwoMinutesIntent: AppIntent {
+    static let title: LocalizedStringResource = "Two minutes"
+    static var description: IntentDescription { IntentDescription("Two minutes of breathing for a hard moment. No Face ID needed.") }
+    static let openAppWhenRun = true
+
+    func perform() async throws -> some IntentResult {
+        PendingRoute.set("pause")
+        return .result()
+    }
+}
+
+/// Opens Fallow on the Claude tab (after Face ID).
+struct TalkToClaudeIntent: AppIntent {
+    static let title: LocalizedStringResource = "Talk to Claude"
+    static var description: IntentDescription { IntentDescription("Opens the conversation with Claude in Fallow.") }
+    static let openAppWhenRun = true
+
+    func perform() async throws -> some IntentResult {
+        PendingRoute.set("claude")
+        return .result()
+    }
+}
+
+/// The mood buttons in the widget: how today feels, without opening Fallow. Sealed in the inbox.
+struct SetMoodIntent: AppIntent {
+    static let title: LocalizedStringResource = "How today feels"
+    static let isDiscoverable = false
+
+    @Parameter(title: "Mood")
+    var value: Int
+
+    @Parameter(title: "Day")
+    var day: String
+
+    init() {}
+
+    init(value: Int, day: String) {
+        self.value = value
+        self.day = day
+    }
+
+    func perform() async throws -> some IntentResult {
+        try Inbox.post(.mood(value, day: day))
+        if var snapshot = SharedStore.readSnapshot() {
+            snapshot.mood = value
+            snapshot.moodDay = day
+            SharedStore.write(snapshot)
+        }
+        WidgetCenter.shared.reloadAllTimelines()
+        return .result()
     }
 }
 

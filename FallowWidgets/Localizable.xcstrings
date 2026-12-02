@@ -32,6 +32,16 @@
         }
       }
     },
+    "Breathe": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Respiră"
+          }
+        }
+      }
+    },
     "Day": {
       "localizations": {
         "ro": {
@@ -72,6 +82,46 @@
         }
       }
     },
+    "Good": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bună"
+          }
+        }
+      }
+    },
+    "Hard": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grea"
+          }
+        }
+      }
+    },
+    "How is today?": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cum e azi?"
+          }
+        }
+      }
+    },
+    "How today feels": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cum e ziua"
+          }
+        }
+      }
+    },
     "Look back on last month": {
       "localizations": {
         "ro": {
@@ -102,6 +152,16 @@
         }
       }
     },
+    "Mood": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stare"
+          }
+        }
+      }
+    },
     "New month": {
       "localizations": {
         "ro": {
@@ -128,6 +188,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Încă nu ai ritmuri."
+          }
+        }
+      }
+    },
+    "One tap for how the day feels. It goes sealed into your journal.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un singur tap pentru cum e ziua. Ajunge sigilat în jurnal."
           }
         }
       }
@@ -182,6 +252,16 @@
         }
       }
     },
+    "Opens the conversation with Claude in Fallow.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deschide conversația cu Claude în Fallow."
+          }
+        }
+      }
+    },
     "Rhythm": {
       "localizations": {
         "ro": {
@@ -202,6 +282,16 @@
         }
       }
     },
+    "So-so": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Așa și așa"
+          }
+        }
+      }
+    },
     "Sort the week's worries": {
       "localizations": {
         "ro": {
@@ -218,6 +308,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Începe exercițiul de diseară"
+          }
+        }
+      }
+    },
+    "Talk to Claude": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vorbește cu Claude"
           }
         }
       }
@@ -268,6 +368,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pornește „Arată și bifează ritmurile” în Fallow, la Eu."
+          }
+        }
+      }
+    },
+    "Two minutes": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Două minute"
+          }
+        }
+      }
+    },
+    "Two minutes of breathing for a hard moment.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Două minute de respirat pentru un moment greu."
+          }
+        }
+      }
+    },
+    "Two minutes of breathing for a hard moment. No Face ID needed.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Două minute de respirat pentru un moment greu. Fără Face ID."
           }
         }
       }

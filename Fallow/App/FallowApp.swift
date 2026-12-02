@@ -1,4 +1,5 @@
 import SwiftUI
+import Combine
 import UIKit
 import WidgetKit
 
@@ -13,6 +14,7 @@ struct FallowApp: App {
     init() {
         Theme.applyBarAppearance()
         ExerciseRun.endLeftovers()
+        Hints.configure()
         let testing = UITesting.isOn
         let vault = testing ? UITesting.vault() : Vault.live()
         let backup = testing ? UITesting.backup() : Backup.live()
@@ -49,6 +51,21 @@ struct FallowApp: App {
         _run = State(initialValue: run)
     }
 
+    /// A Siri, Spotlight or Control Center action that opened Fallow on a screen.
+    private func takePendingRoute() {
+        guard let raw = PendingRoute.take() else { return }
+        open(raw)
+    }
+
+    /// "pause" opens "Two minutes" at once, over the lock screen; the rest wait for Face ID.
+    private func open(_ route: String) {
+        if route == PauseCenter.route {
+            PauseCenter.shared.isShowing = true
+        } else if let route = AppRoute(rawValue: route) {
+            Router.shared.pending = route
+        }
+    }
+
     var body: some Scene {
         WindowGroup {
             RootView()
@@ -57,12 +74,24 @@ struct FallowApp: App {
                 .environment(run)
                 .environment(Router.shared)
                 .onOpenURL { url in
-                    if let route = AppRoute(url: url) { Router.shared.pending = route }
+                    guard url.scheme == FallowLink.scheme, let host = url.host() else { return }
+                    open(host)
+                }
+                .onReceive(NotificationCenter.default.publisher(for: PendingRoute.didChange).receive(on: RunLoop.main)) { _ in
+                    takePendingRoute()
                 }
                 .tint(Theme.moss)
                 .foregroundStyle(Theme.ink)
+                .fullScreenCover(isPresented: Bindable(PauseCenter.shared).isShowing) {
+                    PauseView()
+                        .environment(vault)
+                        .tint(Theme.moss)
+                        .foregroundStyle(Theme.ink)
+                }
         }
         .onChange(of: scenePhase) { _, phase in
+            // The App Switcher shows a leaf, not the journal.
+            if phase == .active { PrivacyShield.shared.hide() } else { PrivacyShield.shared.show() }
             // Lock as soon as the app leaves the screen.
             if phase == .background {
                 vault.lock()
@@ -74,7 +103,10 @@ struct FallowApp: App {
                     work.end()
                 }
             }
-            if phase == .active { SeasonalIcon.apply() }
+            if phase == .active {
+                SeasonalIcon.apply()
+                takePendingRoute()
+            }
         }
     }
 }

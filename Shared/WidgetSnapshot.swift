@@ -31,6 +31,14 @@ struct WidgetSnapshot: Codable, Equatable, Sendable {
     /// True when the person chose to save mindful minutes to Apple Health, so breathing on the
     /// watch is saved too. Nil when off.
     var healthMindful: Bool?
+    /// How `moodDay` feels (0 hard, 1 so-so, 2 good), as tapped in the app or on the widget.
+    var mood: Int?
+    var moodDay: String?
+
+    /// The mood of a day, as far as the widget knows.
+    func mood(on day: String) -> Int? {
+        day == moodDay ? mood : nil
+    }
 
     /// The rhythms kept on a day, as far as the widget knows.
     func done(on day: String) -> [String] {

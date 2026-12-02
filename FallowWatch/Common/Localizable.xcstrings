@@ -72,6 +72,16 @@
         }
       }
     },
+    "A little better": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puțin mai bine"
+          }
+        }
+      }
+    },
     "A quiet day": {
       "localizations": {
         "ro": {
@@ -118,6 +128,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Expiră"
+          }
+        }
+      }
+    },
+    "Calmer": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mai calm"
           }
         }
       }
@@ -201,6 +221,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cât de puternică e trăirea acum?"
+          }
+        }
+      }
+    },
+    "How was it?": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cum a fost?"
           }
         }
       }
@@ -465,6 +495,16 @@
         }
       }
     },
+    "Still hard": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tot greu"
+          }
+        }
+      }
+    },
     "The exercise has ended on your iPhone.": {
       "localizations": {
         "ro": {
@@ -541,6 +581,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Diseară"
+          }
+        }
+      }
+    },
+    "Two minutes": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Două minute"
           }
         }
       }
