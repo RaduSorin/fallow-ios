@@ -28,9 +28,11 @@ struct JournalView: View {
         List {
             if !groups.isEmpty, query.isEmpty {
                 if SearchHint().shouldDisplay {
-                    HintView(SearchHint())
-                        .listRowBackground(Color.clear)
-                        .listRowInsets(EdgeInsets())
+                    Section {
+                        HintView(SearchHint(), inList: true)
+                            .listRowBackground(Theme.card)
+                            .listRowInsets(EdgeInsets())
+                    }
                 }
             }
             if groups.isEmpty {
