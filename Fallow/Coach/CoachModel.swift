@@ -22,20 +22,72 @@ struct CoachState: Codable, Equatable, Sendable {
         var at: Date = .now
     }
 
+    /// An earlier conversation, kept on the phone until the person deletes it.
+    struct Conversation: Codable, Equatable, Sendable, Identifiable {
+        var id: String = UUID().uuidString
+        var messages: [Message]
+
+        var started: Date { messages.first?.at ?? .distantPast }
+        var lastAt: Date { messages.last?.at ?? started }
+        /// The first thing the person wrote, as the conversation's name.
+        var title: String {
+            let first = messages.first { $0.role == .user }?.text ?? messages.first?.text ?? ""
+            return first.split(whereSeparator: \.isNewline).first.map(String.init) ?? first
+        }
+    }
+
     /// The person said yes to what is sent, on the first visit.
     var consent = false
     var level: Level = .intention
     var note = ""
+    /// The conversation in progress.
     var messages: [Message] = []
+    /// Earlier conversations, newest first.
+    var past: [Conversation] = []
 
     /// Messages kept on the phone, and how many recent ones go with each message.
     static let keep = 300
     static let send = 24
     static let maxNote = 6000
+    static let keepPast = 100
 
     mutating func append(_ message: Message) {
         messages.append(message)
         if messages.count > Self.keep { messages.removeFirst(messages.count - Self.keep) }
+    }
+
+    /// Puts the conversation in progress with the earlier ones and starts an empty one.
+    mutating func startNew() {
+        guard !messages.isEmpty else { return }
+        past.insert(Conversation(messages: messages), at: 0)
+        if past.count > Self.keepPast { past.removeLast(past.count - Self.keepPast) }
+        messages = []
+    }
+
+    /// Continues an earlier conversation; the one in progress joins the earlier ones.
+    mutating func open(_ id: Conversation.ID) {
+        guard let index = past.firstIndex(where: { $0.id == id }) else { return }
+        let chosen = past.remove(at: index)
+        startNew()
+        messages = chosen.messages
+    }
+
+    mutating func deletePast(_ id: Conversation.ID) {
+        past.removeAll { $0.id == id }
+    }
+}
+
+extension CoachState {
+    enum CodingKeys: String, CodingKey { case consent, level, note, messages, past }
+
+    /// Vaults written before the conversation list have no `past`.
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        consent = try c.decodeIfPresent(Bool.self, forKey: .consent) ?? false
+        level = try c.decodeIfPresent(Level.self, forKey: .level) ?? .intention
+        note = try c.decodeIfPresent(String.self, forKey: .note) ?? ""
+        messages = try c.decodeIfPresent([Message].self, forKey: .messages) ?? []
+        past = try c.decodeIfPresent([Conversation].self, forKey: .past) ?? []
     }
 }
 
@@ -64,6 +116,7 @@ extension VaultContents {
     /// For the herbarium's "I asked": a message to Claude written after it started.
     var askedClaude: Bool {
         guard let since = herbarium?.since else { return false }
-        return coach?.messages.contains { $0.role == .user && $0.at >= since } ?? false
+        guard let coach else { return false }
+        return (coach.messages + coach.past.flatMap(\.messages)).contains { $0.role == .user && $0.at >= since }
     }
 }
