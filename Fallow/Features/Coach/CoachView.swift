@@ -9,6 +9,8 @@ struct CoachView: View {
     @State private var email: String?
     @State private var draft = ""
     @State private var sending = false
+    /// Claude's answer while it is being written; saved to the vault once it is complete.
+    @State private var streaming: String?
     @State private var problem: LocalizedStringResource?
     @State private var showingNote = false
     @State private var proposal: String?
@@ -126,7 +128,11 @@ struct CoachView: View {
                             }
                             LetterLine(message: message).id(message.id)
                         }
+                        if let streaming, !streaming.isEmpty {
+                            LetterLine(message: .init(role: .assistant, text: streaming))
+                        }
                         if sending {
+                            // Until the answer is complete, so it is clear when Claude has finished.
                             ThinkingDots().id("typing")
                         }
                         if let problem {
@@ -145,6 +151,10 @@ struct CoachView: View {
                 .onChange(of: sending) {
                     guard sending else { return }
                     withAnimation { proxy.scrollTo("typing", anchor: .bottom) }
+                }
+                .onChange(of: streaming) {
+                    guard streaming != nil else { return }
+                    proxy.scrollTo("typing", anchor: .bottom)
                 }
                 .onAppear {
                     if let last = coach.messages.last?.id { proxy.scrollTo(last, anchor: .bottom) }
@@ -282,12 +292,25 @@ struct CoachView: View {
         let state = vault.contents?.coach ?? CoachState()
         let context = contents.coachContext(state.level, english: english)
         sending = true
+        streaming = ""
         Task {
-            defer { sending = false }
+            var text = ""
+            defer {
+                sending = false
+                streaming = nil
+            }
             do {
-                let answer = try await client.chat(state.messages, note: state.note, context: context, english: english)
+                for try await piece in client.chatStream(state.messages, note: state.note, context: context, english: english) {
+                    text += piece
+                    streaming = text
+                }
+                let answer = text.trimmingCharacters(in: .whitespacesAndNewlines)
+                guard !answer.isEmpty else { throw CoachError.server("") }
                 update { $0.append(.init(role: .assistant, text: answer)) }
             } catch {
+                // What already arrived stays, so a dropped connection does not lose the answer.
+                let partial = text.trimmingCharacters(in: .whitespacesAndNewlines)
+                if !partial.isEmpty { update { $0.append(.init(role: .assistant, text: partial + " …")) } }
                 show(error)
             }
         }
