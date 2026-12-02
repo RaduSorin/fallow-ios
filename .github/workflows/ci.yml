@@ -75,7 +75,7 @@ jobs:
 
       # The key includes this file, so a change to the build flags saves a fresh cache.
       - name: Restore the build cache
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: build/DerivedData
           key: dd-${{ runner.os }}-${{ hashFiles('Fallow/**', 'FallowTests/**', 'FallowWidgets/**', 'FallowWatch/**', 'Shared/**', 'project.yml', '.github/workflows/ci.yml') }}
@@ -180,7 +180,7 @@ jobs:
 
       # The key includes this file, so a change to the build flags saves a fresh cache.
       - name: Restore the build cache
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: build/DerivedData
           key: dd-device-${{ runner.os }}-${{ hashFiles('Fallow/**', 'FallowTests/**', 'FallowWidgets/**', 'FallowWatch/**', 'Shared/**', 'project.yml', '.github/workflows/ci.yml') }}
