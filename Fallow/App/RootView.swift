@@ -87,6 +87,8 @@ struct MainTabs: View {
                 SharedBridge.drain(into: vault)
                 vault.removeUnusedPhotos()
                 if run.session == nil, let draft = vault.contents?.draft { resumed = draft }
+                // Last nights from Apple Health, for a sleep rhythm.
+                await SleepSync.run(vault)
             }
             .onChange(of: router.pending, initial: true) { _, route in
                 guard let route else { return }

@@ -11,6 +11,8 @@ struct FallowWidgetsBundle: WidgetBundle {
         ExerciseLiveActivity()
         StartExerciseControl()
         WriteNoteControl()
+        TwoMinutesControl()
+        PauseWidget()
     }
 }
 

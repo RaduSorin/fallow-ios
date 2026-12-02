@@ -32,6 +32,16 @@
         }
       }
     },
+    "Breathe": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Respiră"
+          }
+        }
+      }
+    },
     "Day": {
       "localizations": {
         "ro": {
@@ -268,6 +278,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pornește „Arată și bifează ritmurile” în Fallow, la Eu."
+          }
+        }
+      }
+    },
+    "Two minutes": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Două minute"
+          }
+        }
+      }
+    },
+    "Two minutes of breathing for a hard moment.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Două minute de respirat pentru un moment greu."
+          }
+        }
+      }
+    },
+    "Two minutes of breathing for a hard moment. No Face ID needed.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Două minute de respirat pentru un moment greu. Fără Face ID."
           }
         }
       }

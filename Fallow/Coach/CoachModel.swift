@@ -109,6 +109,20 @@ extension VaultContents {
             lines.append(english
                 ? "Fridays with the exercise done: \(summary.fridaysDone) of \(summary.fridays)."
                 : "Vineri cu exercițiul făcut: \(summary.fridaysDone) din \(summary.fridays).")
+            // Only counts: never the times, never what was written.
+            let pauses = pausesThisWeek(now: today, calendar: calendar)
+            if !pauses.isEmpty {
+                let better = pauses.filter { ($0.feeling?.rawValue ?? 0) > 0 }.count
+                lines.append(english
+                    ? "\"Two minutes\" breathing pauses in the last 7 days: \(pauses.count) (felt better after \(better))."
+                    : "Pauze „Două minute” în ultimele 7 zile: \(pauses.count) (mai bine după \(better)).")
+            }
+            if let nights = nightsInTime(in: month, now: today, calendar: calendar), nights.known > 0,
+               let before = sleepRhythm?.sleepBefore {
+                lines.append(english
+                    ? "Nights asleep before \(SleepNight.clock(before)) this month: \(nights.inTime) of \(nights.known)."
+                    : "Nopți cu somn început înainte de \(SleepNight.clock(before)) luna aceasta: \(nights.inTime) din \(nights.known).")
+            }
         }
         return lines.joined(separator: "\n")
     }

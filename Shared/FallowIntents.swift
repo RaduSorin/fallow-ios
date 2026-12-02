@@ -47,6 +47,18 @@ struct WorryListIntent: AppIntent {
     }
 }
 
+/// Opens "Two minutes" of breathing straight away, without Face ID.
+struct TwoMinutesIntent: AppIntent {
+    static let title: LocalizedStringResource = "Two minutes"
+    static var description: IntentDescription { IntentDescription("Two minutes of breathing for a hard moment. No Face ID needed.") }
+    static let openAppWhenRun = true
+
+    func perform() async throws -> some IntentResult {
+        PendingRoute.set("pause")
+        return .result()
+    }
+}
+
 /// The rhythm button in the widget: marks a rhythm kept (or not) without opening Fallow.
 /// The change goes into the sealed inbox; the vault takes it in at the next Face ID.
 struct ToggleRhythmIntent: AppIntent {

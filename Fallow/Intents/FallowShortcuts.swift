@@ -37,6 +37,16 @@ struct FallowShortcuts: AppShortcutsProvider {
             systemImageName: "leaf"
         )
         AppShortcut(
+            intent: TwoMinutesIntent(),
+            phrases: [
+                "I need a pause in \(.applicationName)",
+                "Two minutes in \(.applicationName)",
+                "Breathe with \(.applicationName)",
+            ],
+            shortTitle: "Two minutes",
+            systemImageName: "wind"
+        )
+        AppShortcut(
             intent: NoteInFallowIntent(),
             phrases: [
                 "Note in \(.applicationName)",

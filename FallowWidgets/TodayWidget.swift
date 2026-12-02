@@ -274,6 +274,72 @@ struct WriteNoteControl: ControlWidget {
     }
 }
 
+struct TwoMinutesControl: ControlWidget {
+    var body: some ControlWidgetConfiguration {
+        StaticControlConfiguration(kind: "app.fallow.ios.control.pause") {
+            ControlWidgetButton(action: TwoMinutesIntent()) {
+                Label { Text("Two minutes") } icon: { Image(systemName: "wind") }
+            }
+        }
+        .displayName("Two minutes")
+    }
+}
+
+/// "Two minutes" on the Lock Screen: one tap opens the breathing, no Face ID.
+struct PauseWidget: Widget {
+    var body: some WidgetConfiguration {
+        StaticConfiguration(kind: "app.fallow.ios.pause", provider: PauseProvider()) { _ in
+            PauseWidgetView()
+        }
+        .configurationDisplayName("Two minutes")
+        .description("Two minutes of breathing for a hard moment.")
+        .supportedFamilies([.accessoryCircular, .accessoryRectangular])
+    }
+}
+
+struct PauseEntry: TimelineEntry {
+    let date: Date
+}
+
+struct PauseProvider: TimelineProvider {
+    func placeholder(in context: Context) -> PauseEntry { PauseEntry(date: .now) }
+
+    func getSnapshot(in context: Context, completion: @escaping (PauseEntry) -> Void) {
+        completion(PauseEntry(date: .now))
+    }
+
+    func getTimeline(in context: Context, completion: @escaping (Timeline<PauseEntry>) -> Void) {
+        completion(Timeline(entries: [PauseEntry(date: .now)], policy: .never))
+    }
+}
+
+private struct PauseWidgetView: View {
+    @Environment(\.widgetFamily) private var family
+
+    var body: some View {
+        Group {
+            if family == .accessoryRectangular {
+                HStack(spacing: 8) {
+                    Image(systemName: "wind").font(.title3)
+                    VStack(alignment: .leading, spacing: 0) {
+                        Text("Two minutes").font(.headline)
+                        Text("Breathe").font(.caption)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            } else {
+                ZStack {
+                    AccessoryWidgetBackground()
+                    Image(systemName: "wind").font(.title2)
+                }
+            }
+        }
+        .widgetURL(FallowLink.url("pause"))
+        .containerBackground(for: .widget) { Color.clear }
+        .accessibilityLabel(Text("Two minutes"))
+    }
+}
+
 private extension WidgetFocus {
     var isIntention: Bool {
         if case .intention = self { return true }

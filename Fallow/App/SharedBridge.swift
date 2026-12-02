@@ -103,6 +103,8 @@ extension VaultContents {
             let text = (entry.text ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
             guard !text.isEmpty, let date = DayKey.date(entry.day) else { return }
             save(Note(date: entry.day, month: MonthID(date), kind: .free, text: text, createdAt: entry.createdAt))
+        case .pause:
+            addPause(feeling: entry.feeling.flatMap(PauseFeeling.init(rawValue:)), trigger: entry.text, day: entry.day, at: entry.createdAt)
         }
     }
 }

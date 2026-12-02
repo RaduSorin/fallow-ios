@@ -71,6 +71,8 @@ struct TodayView: View {
 
             RhythmsCard()
 
+            pauseCard
+
             worryCard
 
             notesToday
@@ -122,6 +124,27 @@ struct TodayView: View {
             writing = Note(date: todayKey, month: month, kind: .free)
         default:
             break
+        }
+    }
+
+    /// "Two minutes" for a hard moment, and how many this week (no streak, no goal).
+    private var pauseCard: some View {
+        let week = vault.contents?.pausesThisWeek() ?? []
+        return NotebookCard {
+            SpecimenLabel(text: "Two minutes")
+            Text("For a hard moment: two minutes of breathing, then one tap for how it went.")
+                .foregroundStyle(Theme.inkMuted)
+            Button {
+                PauseCenter.shared.isShowing = true
+            } label: {
+                Label { Text("Breathe for two minutes") } icon: { Image(systemName: "wind") }
+            }
+            .buttonStyle(.fallowSecondary)
+            if !week.isEmpty {
+                Text("This week: \(week.count)")
+                    .font(.footnote)
+                    .foregroundStyle(Theme.inkMuted)
+            }
         }
     }
 

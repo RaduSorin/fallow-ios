@@ -134,7 +134,7 @@ struct CoachView: View {
         Picker(selection: Binding(get: { coach.level }, set: { level in update { $0.level = level } })) {
             Text("Only the conversation").tag(CoachState.Level.chat)
             Text("The month's intention").tag(CoachState.Level.intention)
-            Text("The intention and the month's Fridays").tag(CoachState.Level.month)
+            Text("The intention and the month's numbers").tag(CoachState.Level.month)
         } label: {
             Text("Claude also sees")
         }
@@ -221,7 +221,7 @@ struct CoachView: View {
         switch coach.level {
         case .chat: Text("Sees only the conversation")
         case .intention: Text("Sees the month's intention")
-        case .month: Text("Sees the intention and the Fridays")
+        case .month: Text("Sees the intention and the month's numbers")
         }
     }
 

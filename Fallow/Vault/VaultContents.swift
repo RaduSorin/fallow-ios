@@ -22,6 +22,13 @@ struct VaultContents: Codable, Equatable, Sendable {
     var photoKey: Data?
     /// A note that was being written when Fallow locked. It opens again after Face ID.
     var draft: Note?
+    /// "Two minutes" of breathing, and how each went.
+    var pauses: [PauseLog] = []
+    /// Night (the evening's day, "2026-12-01") to when sleep began, in minutes after that
+    /// evening's midnight (past midnight goes over 1440). Read from Apple Health.
+    var sleepLog: [String: Int] = [:]
+    /// The letter Claude wrote about a year, by year ("2026").
+    var yearLetters: [String: String] = [:]
 
     init(createdAt: Date, settings: VaultSettings) {
         self.createdAt = createdAt
@@ -43,6 +50,9 @@ struct VaultContents: Codable, Equatable, Sendable {
         inboxKey = try c.decodeIfPresent(Data.self, forKey: .inboxKey)
         photoKey = try c.decodeIfPresent(Data.self, forKey: .photoKey)
         draft = try c.decodeIfPresent(Note.self, forKey: .draft)
+        pauses = try c.decodeIfPresent([PauseLog].self, forKey: .pauses) ?? []
+        sleepLog = try c.decodeIfPresent([String: Int].self, forKey: .sleepLog) ?? [:]
+        yearLetters = try c.decodeIfPresent([String: String].self, forKey: .yearLetters) ?? [:]
     }
 
     func plan(for month: MonthID) -> MonthPlan? {
@@ -95,6 +105,8 @@ struct VaultSettings: Codable, Equatable, Sendable {
     var healthMindful = false
     /// Send the exercise's step text to the Apple Watch while it runs. Off by default.
     var watchExerciseSteps = false
+    /// Read sleep times from Apple Health to tick a sleep rhythm. Off until a rhythm asks for it.
+    var healthSleep = false
 
     init() {}
 
@@ -110,6 +122,7 @@ struct VaultSettings: Codable, Equatable, Sendable {
         widgetRhythms = try c.decodeIfPresent(Bool.self, forKey: .widgetRhythms) ?? false
         healthMindful = try c.decodeIfPresent(Bool.self, forKey: .healthMindful) ?? false
         watchExerciseSteps = try c.decodeIfPresent(Bool.self, forKey: .watchExerciseSteps) ?? false
+        healthSleep = try c.decodeIfPresent(Bool.self, forKey: .healthSleep) ?? false
     }
 
     static func minutes(from date: Date, calendar: Calendar = .current) -> Int {

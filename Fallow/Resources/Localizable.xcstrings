@@ -12,6 +12,16 @@
         }
       }
     },
+    "%lld Fridays done": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld vineri făcute"
+          }
+        }
+      }
+    },
     "%lld min": {
       "localizations": {
         "ro": {
@@ -28,6 +38,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$lld din %2$lld"
+          }
+        }
+      }
+    },
+    "%lld of %lld before %@": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld din %2$lld înainte de %3$@"
+          }
+        }
+      }
+    },
+    "%lld of %lld nights asleep in time": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld din %2$lld nopți cu somn la timp"
           }
         }
       }
@@ -52,12 +82,32 @@
         }
       }
     },
+    "%lld times two minutes of breathing": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De %lld ori câte două minute de respirat"
+          }
+        }
+      }
+    },
     "%lld → %lld": {
       "localizations": {
         "ro": {
           "stringUnit": {
             "state": "translated",
             "value": "%1$lld → %2$lld"
+          }
+        }
+      }
+    },
+    "%lld× it fitted": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld× „s-a potrivit”"
           }
         }
       }
@@ -262,12 +312,32 @@
         }
       }
     },
+    "A letter from Claude": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O scrisoare de la Claude"
+          }
+        }
+      }
+    },
     "A line is enough": {
       "localizations": {
         "ro": {
           "stringUnit": {
             "state": "translated",
             "value": "Un rând e de ajuns"
+          }
+        }
+      }
+    },
+    "A little better": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puțin mai bine"
           }
         }
       }
@@ -542,6 +612,36 @@
         }
       }
     },
+    "Ask Claude for a letter": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cere-i lui Claude o scrisoare"
+          }
+        }
+      }
+    },
+    "Ask Claude for a letter about your year?": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Îi ceri lui Claude o scrisoare despre anul tău?"
+          }
+        }
+      }
+    },
+    "Asleep before": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Somn înainte de"
+          }
+        }
+      }
+    },
     "At least 8 characters. A short sentence is easy to remember and hard to guess. There is no way to recover it.": {
       "localizations": {
         "ro": {
@@ -622,12 +722,52 @@
         }
       }
     },
+    "Breathe for two minutes": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Respiră două minute"
+          }
+        }
+      }
+    },
+    "Breathe in": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inspiră"
+          }
+        }
+      }
+    },
+    "Breathe out": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expiră"
+          }
+        }
+      }
+    },
     "By default widgets and the Apple Watch show only dates and counts. What you turn on here is kept unencrypted outside the vault, so it can show on the Home Screen, the Lock Screen and the watch face.": {
       "localizations": {
         "ro": {
           "stringUnit": {
             "state": "translated",
             "value": "Implicit, widgeturile și Apple Watch arată doar date și numere. Ce pornești aici e păstrat necriptat în afara seifului, ca să poată apărea pe ecranul principal, pe cel blocat și pe cadranul ceasului."
+          }
+        }
+      }
+    },
+    "Calmer": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mai calm"
           }
         }
       }
@@ -772,6 +912,16 @@
         }
       }
     },
+    "Claude can write you a short letter about your year, from your intentions and these numbers only.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude îți poate scrie o scrisoare scurtă despre anul tău, doar din intențiile tale și din aceste cifre."
+          }
+        }
+      }
+    },
     "Claude cannot answer right now. Try again in a moment.": {
       "localizations": {
         "ro": {
@@ -798,6 +948,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ultimele rânduri le-a propus Claude. Schimbă sau șterge orice înainte să salvezi."
+          }
+        }
+      }
+    },
+    "Claude reads only each month's intention and the numbers on this page, never your journal. Nothing is kept on the server.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude citește doar intenția fiecărei luni și cifrele de pe această pagină, niciodată jurnalul. Nimic nu rămâne pe server."
           }
         }
       }
@@ -1062,6 +1222,16 @@
         }
       }
     },
+    "Each month with its intention, the herbarium, the Fridays and what helped most.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fiecare lună cu intenția ei, ierbarul, vinerile și ce te-a ajutat cel mai mult."
+          }
+        }
+      }
+    },
     "Earlier": {
       "localizations": {
         "ro": {
@@ -1272,6 +1442,16 @@
         }
       }
     },
+    "Fallow reads only when you fell asleep, from Apple Health (your Apple Watch or iPhone), and ticks this rhythm for that night. Nothing else is read, and nothing leaves this iPhone. A tick you take off stays off.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fallow citește doar ora la care ai adormit, din Apple Health (de la Apple Watch sau iPhone), și bifează ritmul pentru noaptea aceea. Nu citește nimic altceva și nimic nu pleacă de pe acest iPhone. O bifă pe care o scoți rămâne scoasă."
+          }
+        }
+      }
+    },
     "Feeling: %lld → %lld": {
       "localizations": {
         "ro": {
@@ -1288,6 +1468,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fișier"
+          }
+        }
+      }
+    },
+    "Finish": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Termină"
           }
         }
       }
@@ -1328,6 +1518,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Primii pași"
+          }
+        }
+      }
+    },
+    "For a hard moment: two minutes of breathing, then one tap for how it went.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pentru un moment greu: două minute de respirat, apoi un singur tap pentru cum a fost."
           }
         }
       }
@@ -1542,6 +1742,16 @@
         }
       }
     },
+    "How was it?": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cum a fost?"
+          }
+        }
+      }
+    },
     "How well did it fit you?": {
       "localizations": {
         "ro": {
@@ -1652,6 +1862,16 @@
         }
       }
     },
+    "In time": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La timp"
+          }
+        }
+      }
+    },
     "Intention": {
       "localizations": {
         "ro": {
@@ -1712,12 +1932,22 @@
         }
       }
     },
-    "Keep it to two or three. Swipe left to remove one.": {
+    "Keep it to two or three. Swipe left to remove one. Tap one to tick it from your sleep in Apple Health.": {
       "localizations": {
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ține-le la două sau trei. Glisează la stânga ca să ștergi unul."
+            "value": "Ține-le la două sau trei. Glisează la stânga ca să ștergi unul. Atinge unul ca să-l bifezi din somnul din Apple Health."
+          }
+        }
+      }
+    },
+    "Keep the letter in my journal": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Păstrează scrisoarea în jurnal"
           }
         }
       }
@@ -1728,6 +1958,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Păstrate criptat cu jurnalul tău, fără locație sau detalii despre cameră."
+          }
+        }
+      }
+    },
+    "Kept in your journal": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Păstrată în jurnal"
           }
         }
       }
@@ -1748,6 +1988,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ultimul backup"
+          }
+        }
+      }
+    },
+    "Last night: asleep at %@, from Health": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Azi-noapte: somn de la %@, din Health"
           }
         }
       }
@@ -2032,6 +2282,26 @@
         }
       }
     },
+    "My year in Fallow": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anul meu în Fallow"
+          }
+        }
+      }
+    },
+    "My year, %@": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anul meu, %@"
+          }
+        }
+      }
+    },
     "New conversation": {
       "localizations": {
         "ro": {
@@ -2058,6 +2328,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mai departe"
+          }
+        }
+      }
+    },
+    "Nights": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nopțile"
           }
         }
       }
@@ -2102,6 +2382,16 @@
         }
       }
     },
+    "No data": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fără date"
+          }
+        }
+      }
+    },
     "No duration": {
       "localizations": {
         "ro": {
@@ -2118,6 +2408,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Încă n-ai ales intenția pentru %@."
+          }
+        }
+      }
+    },
+    "No month was planned this year yet.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicio lună nu a fost planificată încă anul acesta."
           }
         }
       }
@@ -2422,6 +2722,16 @@
         }
       }
     },
+    "Open my year": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deschide anul meu"
+          }
+        }
+      }
+    },
     "Open the exercise": {
       "localizations": {
         "ro": {
@@ -2478,6 +2788,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Deschide Fallow la exercițiul de vineri de diseară."
+          }
+        }
+      }
+    },
+    "Optional, a few words": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opțional, câteva cuvinte"
           }
         }
       }
@@ -2872,6 +3192,16 @@
         }
       }
     },
+    "Save or share as an image": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salvează sau trimite ca imagine"
+          }
+        }
+      }
+    },
     "Save to a file": {
       "localizations": {
         "ro": {
@@ -2932,6 +3262,16 @@
         }
       }
     },
+    "Sealed on this iPhone; you see it in the journal after Face ID.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sigilat pe acest iPhone; îl vezi în jurnal după Face ID."
+          }
+        }
+      }
+    },
     "Search your notes": {
       "localizations": {
         "ro": {
@@ -2952,12 +3292,12 @@
         }
       }
     },
-    "Sees the intention and the Fridays": {
+    "Sees the intention and the month's numbers": {
       "localizations": {
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vede intenția și vinerile"
+            "value": "Vede intenția și cifrele lunii"
           }
         }
       }
@@ -3008,6 +3348,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Trimite la Claude"
+          }
+        }
+      }
+    },
+    "Set up Claude in Me to get a letter about your year.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pornește Claude din Eu ca să primești o scrisoare despre anul tău."
           }
         }
       }
@@ -3088,6 +3438,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Conectarea n-a mers. Încearcă din nou peste puțin."
+          }
+        }
+      }
+    },
+    "Sleep": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Somn"
           }
         }
       }
@@ -3238,6 +3598,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pași"
+          }
+        }
+      }
+    },
+    "Still hard": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tot greu"
           }
         }
       }
@@ -3512,6 +3882,26 @@
         }
       }
     },
+    "The first night shows here tomorrow.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prima noapte apare aici de mâine."
+          }
+        }
+      }
+    },
+    "The fullest month": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna cea mai plină"
+          }
+        }
+      }
+    },
     "The good parent": {
       "localizations": {
         "ro": {
@@ -3542,12 +3932,12 @@
         }
       }
     },
-    "The intention and the month's Fridays": {
+    "The intention and the month's numbers": {
       "localizations": {
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Intenția și vinerile lunii"
+            "value": "Intenția și cifrele lunii"
           }
         }
       }
@@ -3772,12 +4162,42 @@
         }
       }
     },
+    "This week: %lld": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Săptămâna aceasta: %lld"
+          }
+        }
+      }
+    },
     "Three seasons": {
       "localizations": {
         "ro": {
           "stringUnit": {
             "state": "translated",
             "value": "Trei anotimpuri"
+          }
+        }
+      }
+    },
+    "Tick from my sleep": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bifează din somnul meu"
+          }
+        }
+      }
+    },
+    "Ticked from Health: asleep before %@": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bifat din Health: somn înainte de %@"
           }
         }
       }
@@ -3878,6 +4298,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Încearcă din nou"
+          }
+        }
+      }
+    },
+    "Two minutes": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Două minute"
+          }
+        }
+      }
+    },
+    "Two minutes of breathing for a hard moment. No Face ID needed.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Două minute de respirat pentru un moment greu. Fără Face ID."
           }
         }
       }
@@ -4092,6 +4532,16 @@
         }
       }
     },
+    "What set it off": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce a declanșat"
+          }
+        }
+      }
+    },
     "What to do. Leave an empty line between steps.": {
       "localizations": {
         "ro": {
@@ -4272,6 +4722,16 @@
         }
       }
     },
+    "You do not have to fix everything now. Only the next breath.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nu trebuie să rezolvi totul acum. Doar următoarea respirație."
+          }
+        }
+      }
+    },
     "You made time for yourself.": {
       "localizations": {
         "ro": {
@@ -4318,6 +4778,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tu: %@"
+          }
+        }
+      }
+    },
+    "Your %@ is ready": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anul tău %@ e gata"
           }
         }
       }
@@ -4692,12 +5162,32 @@
         }
       }
     },
+    "notes": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "note"
+          }
+        }
+      }
+    },
     "oak": {
       "localizations": {
         "ro": {
           "stringUnit": {
             "state": "translated",
             "value": "stejar"
+          }
+        }
+      }
+    },
+    "plants": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "plante"
           }
         }
       }

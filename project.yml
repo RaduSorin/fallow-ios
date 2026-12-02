@@ -40,7 +40,7 @@ targets:
         INFOPLIST_KEY_NSFaceIDUsageDescription: Fallow uses Face ID to open your private journal.
         INFOPLIST_KEY_NSSupportsLiveActivities: YES
         INFOPLIST_KEY_NSHealthUpdateUsageDescription: Fallow can save the length of your guided exercises to Health as mindful minutes. Nothing you write goes to Health.
-        INFOPLIST_KEY_NSHealthShareUsageDescription: Fallow does not read anything from Health.
+        INFOPLIST_KEY_NSHealthShareUsageDescription: Fallow reads only when you fell asleep, to tick your sleep rhythm. Nothing else is read.
         TARGETED_DEVICE_FAMILY: "1"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS: YES

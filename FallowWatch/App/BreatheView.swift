@@ -8,10 +8,24 @@ struct BreatheView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 8) {
+                // "Two minutes" for a hard moment, on double tap; it asks how it went at the end.
+                Button {
+                    minutes = BreathingLength.pause
+                } label: {
+                    Label("Two minutes", systemImage: "wind")
+                        .frame(maxWidth: .infinity)
+                }
+                .tint(WatchPalette.mossDeep)
+                .handGestureShortcut(.primaryAction)
                 Text("How long?")
                     .font(.system(.headline, design: .serif))
+                    .padding(.top, 4)
                 ForEach([1, 3, 5], id: \.self) { length in
-                    LengthButton(length: length) { minutes = length }
+                    Button {
+                        minutes = length
+                    } label: {
+                        Text("\(length) min").frame(maxWidth: .infinity)
+                    }
                 }
                 BreathingTotals()
             }
@@ -21,29 +35,19 @@ struct BreatheView: View {
             get: { minutes.map(BreathingLength.init) },
             set: { minutes = $0?.minutes }
         )) { length in
-            BreatheSessionView(minutes: length.minutes)
-        }
-    }
-}
-
-/// Double tap starts the middle length, three minutes.
-private struct LengthButton: View {
-    let length: Int
-    let pick: () -> Void
-
-    var body: some View {
-        let button = Button(action: pick) {
-            Text("\(length) min").frame(maxWidth: .infinity)
-        }
-        if length == 3 {
-            button.handGestureShortcut(.primaryAction)
-        } else {
-            button
+            if length.minutes == BreathingLength.pause {
+                BreatheSessionView(minutes: 2, asksHowItWent: true)
+            } else {
+                BreatheSessionView(minutes: length.minutes)
+            }
         }
     }
 }
 
 private struct BreathingLength: Identifiable {
+    /// "Two minutes": the same two minutes, then one tap for how it went.
+    static let pause = -2
+
     let minutes: Int
     var id: Int { minutes }
 }
@@ -77,6 +81,7 @@ struct BreatheSessionView: View {
     static let exhale: TimeInterval = 6
 
     let minutes: Int
+    var asksHowItWent = false
     @Environment(\.dismiss) private var dismiss
     @Environment(WatchModel.self) private var model
     @State private var start = Date.now
@@ -85,7 +90,12 @@ struct BreatheSessionView: View {
 
     var body: some View {
         Group {
-            if let seconds = finishedSeconds {
+            if finishedSeconds != nil, asksHowItWent {
+                PauseDone { feeling in
+                    sendPause(feeling)
+                    dismiss()
+                }
+            } else if let seconds = finishedSeconds {
                 BreatheDone(minutes: Int(seconds / 60), savedToHealth: model.snapshot?.healthMindful == true) {
                     dismiss()
                 }
@@ -114,6 +124,12 @@ struct BreatheSessionView: View {
         let seconds = min(Date.now.timeIntervalSince(start), total)
         finish(seconds: seconds, end: .now)
         if !Task.isCancelled { device.play(.success) }
+    }
+
+    /// "Two minutes": how it went, sealed for the vault like a note.
+    private func sendPause(_ feeling: Int?) {
+        let entry = InboxEntry.pause(feeling: feeling, text: nil, day: DayKey.string(start))
+        try? PhoneLink.shared.send(entry)
     }
 
     /// Counts the minutes (a minute or more) and, if allowed, sends the interval for Health.
@@ -193,6 +209,28 @@ private struct BreatheDone: View {
             }
             Button("Done", action: close)
                 .handGestureShortcut(.primaryAction)
+        }
+    }
+}
+
+/// After "Two minutes": one tap for how it went. Each choice is sealed and sent to the iPhone.
+private struct PauseDone: View {
+    let pick: (Int?) -> Void
+
+    var body: some View {
+        ScrollView {
+            VStack(spacing: 6) {
+                Text("How was it?")
+                    .font(.system(.headline, design: .serif))
+                Button { pick(2) } label: { Text("Calmer").frame(maxWidth: .infinity) }
+                    .tint(WatchPalette.mossDeep)
+                    .handGestureShortcut(.primaryAction)
+                Button { pick(1) } label: { Text("A little better").frame(maxWidth: .infinity) }
+                Button { pick(0) } label: { Text("Still hard").frame(maxWidth: .infinity) }
+                Button { pick(nil) } label: { Text("Skip").foregroundStyle(WatchPalette.inkMuted) }
+                    .buttonStyle(.plain)
+                    .padding(.top, 4)
+            }
         }
     }
 }
