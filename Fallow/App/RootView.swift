@@ -1,8 +1,9 @@
 import SwiftUI
 
-/// The four main sections of the app, shown as tabs at the bottom.
+/// The main sections of the app, shown as tabs at the bottom. Claude is a tab only once it is set
+/// up (signed in and agreed to what is sent); until then it is a row in Me.
 enum AppTab: String, CaseIterable, Identifiable {
-    case today, month, herbarium, me
+    case today, month, herbarium, claude, me
 
     var id: String { rawValue }
 
@@ -11,6 +12,7 @@ enum AppTab: String, CaseIterable, Identifiable {
         case .today: "Today"
         case .month: "Month"
         case .herbarium: "Herbarium"
+        case .claude: "Claude"
         case .me: "Me"
         }
     }
@@ -20,6 +22,7 @@ enum AppTab: String, CaseIterable, Identifiable {
         case .today: "sun.horizon"
         case .month: "moon"
         case .herbarium: "leaf"
+        case .claude: "quote.bubble"
         case .me: "person.crop.circle"
         }
     }
@@ -94,7 +97,7 @@ struct MainTabs: View {
 
     private var tabs: some View {
         TabView(selection: $selection) {
-            ForEach(AppTab.allCases) { tab in
+            ForEach(visibleTabs) { tab in
                 NavigationStack {
                     screen(for: tab)
                         .navigationTitle(Text(tab.title))
@@ -105,12 +108,18 @@ struct MainTabs: View {
         }
     }
 
+    private var visibleTabs: [AppTab] {
+        let claudeReady = vault.contents?.coach?.consent == true
+        return AppTab.allCases.filter { $0 != .claude || claudeReady }
+    }
+
     @ViewBuilder
     private func screen(for tab: AppTab) -> some View {
         switch tab {
         case .today: TodayView()
         case .month: MonthView()
         case .herbarium: HerbariumView(landing: $landing)
+        case .claude: CoachView()
         case .me: SettingsView()
         }
     }
