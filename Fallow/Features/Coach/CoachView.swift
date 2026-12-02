@@ -127,7 +127,7 @@ struct CoachView: View {
                             LetterLine(message: message).id(message.id)
                         }
                         if sending {
-                            TypingDots().id("typing")
+                            ThinkingDots().id("typing")
                         }
                         if let problem {
                             Text(problem)
@@ -361,23 +361,29 @@ private struct LetterLine: View {
     }
 }
 
-/// Three dots that take turns while Claude writes. With Reduce Motion they stay still.
-private struct TypingDots: View {
+/// Shown for as long as Claude is answering, so its end is clear: four dots in the app's greens
+/// that rise and swell one after another, like a small wave. With Reduce Motion they stay still.
+struct ThinkingDots: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
+    private let shades: [Color] = [Theme.moss, Theme.sage, Theme.moss.opacity(0.55), Theme.sage.opacity(0.65)]
+
     var body: some View {
-        TimelineView(.periodic(from: .now, by: 0.4)) { context in
-            let step = Int(context.date.timeIntervalSinceReferenceDate / 0.4) % 3
-            HStack(spacing: 5) {
-                ForEach(0..<3, id: \.self) { index in
+        TimelineView(.animation(minimumInterval: 1.0 / 30, paused: reduceMotion)) { context in
+            let time = context.date.timeIntervalSinceReferenceDate
+            HStack(spacing: 6) {
+                ForEach(shades.indices, id: \.self) { index in
+                    let wave = sin(time * 2.6 - Double(index) * 0.7)
                     Circle()
-                        .fill(Theme.sage)
-                        .frame(width: 7, height: 7)
-                        .opacity(reduceMotion ? 0.7 : (index == step ? 1 : 0.35))
+                        .fill(shades[index])
+                        .frame(width: 8, height: 8)
+                        .scaleEffect(reduceMotion ? 1 : 0.75 + 0.3 * (wave + 1) / 2)
+                        .offset(y: reduceMotion ? 0 : -5 * max(0, wave))
                 }
             }
-            .padding(.vertical, 6)
+            .frame(height: 20, alignment: .bottom)
         }
+        .padding(.vertical, 4)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text("Claude is writing"))
     }
