@@ -872,36 +872,6 @@
         }
       }
     },
-    "Clear": {
-      "localizations": {
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Șterge"
-          }
-        }
-      }
-    },
-    "Clear the conversation": {
-      "localizations": {
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Șterge conversația"
-          }
-        }
-      }
-    },
-    "Clear the conversation?": {
-      "localizations": {
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ștergi conversația?"
-          }
-        }
-      }
-    },
     "Clear water": {
       "localizations": {
         "ro": {
@@ -952,12 +922,52 @@
         }
       }
     },
+    "Conversations": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conversații"
+          }
+        }
+      }
+    },
     "Day": {
       "localizations": {
         "ro": {
           "stringUnit": {
             "state": "translated",
             "value": "Zi"
+          }
+        }
+      }
+    },
+    "Delete": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Șterge"
+          }
+        }
+      }
+    },
+    "Delete earlier conversations": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Șterge conversațiile mai vechi"
+          }
+        }
+      }
+    },
+    "Delete earlier conversations?": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ștergi conversațiile mai vechi?"
           }
         }
       }
@@ -978,6 +988,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Șterge nota"
+          }
+        }
+      }
+    },
+    "Delete this conversation": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Șterge conversația aceasta"
+          }
+        }
+      }
+    },
+    "Delete this conversation?": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ștergi conversația aceasta?"
           }
         }
       }
@@ -1028,6 +1058,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Făcut azi"
+          }
+        }
+      }
+    },
+    "Earlier": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mai devreme"
+          }
+        }
+      }
+    },
+    "Earlier conversations will be kept here when you start a new one.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Când începi o conversație nouă, cea de acum rămâne aici."
           }
         }
       }
@@ -1982,6 +2032,16 @@
         }
       }
     },
+    "New conversation": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conversație nouă"
+          }
+        }
+      }
+    },
     "New exercise": {
       "localizations": {
         "ro": {
@@ -2218,6 +2278,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nu e nimic de salvat."
+          }
+        }
+      }
+    },
+    "Now": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acum"
           }
         }
       }

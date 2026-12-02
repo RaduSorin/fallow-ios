@@ -215,4 +215,31 @@ struct CoachStateTests {
         c.coach = coach
         #expect(c.checkHerbarium(now: .now.addingTimeInterval(10)).contains("claude"))
     }
+
+    @Test func newConversationKeepsTheEarlierOne() {
+        var state = CoachState()
+        state.startNew()
+        #expect(state.past.isEmpty)
+        state.append(.init(role: .user, text: "Mornings are hard\nwith the kid"))
+        state.append(.init(role: .assistant, text: "I hear you"))
+        state.startNew()
+        #expect(state.messages.isEmpty)
+        #expect(state.past.count == 1)
+        #expect(state.past[0].title == "Mornings are hard")
+        state.append(.init(role: .user, text: "Second"))
+        let first = state.past[0].id
+        state.open(first)
+        #expect(state.messages.first?.text == "Mornings are hard\nwith the kid")
+        #expect(state.past.map(\.title) == ["Second"])
+        state.deletePast(state.past[0].id)
+        #expect(state.past.isEmpty)
+    }
+
+    @Test func oldVaultsWithoutPastStillOpen() throws {
+        let json = #"{"consent":true,"level":"month","note":"n","messages":[]}"#
+        let state = try JSONDecoder().decode(CoachState.self, from: Data(json.utf8))
+        #expect(state.consent && state.level == .month && state.past.isEmpty)
+        let again = try JSONDecoder().decode(CoachState.self, from: JSONEncoder().encode(state))
+        #expect(again == state)
+    }
 }

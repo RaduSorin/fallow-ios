@@ -15,6 +15,7 @@ struct CoachView: View {
     @State private var showingNote = false
     @State private var proposal: String?
     @State private var confirmClear = false
+    @State private var showingHistory = false
 
     init(client: CoachClient = .live()) {
         self.client = client
@@ -40,7 +41,20 @@ struct CoachView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             if email != nil && coach.consent {
-                ToolbarItem(placement: .primaryAction) { menu }
+                ToolbarItem(placement: .topBarLeading) {
+                    Button { showingHistory = true } label: {
+                        Image(systemName: "clock.arrow.circlepath")
+                    }
+                    .accessibilityLabel(Text("Conversations"))
+                }
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button(action: startNew) {
+                        Image(systemName: "square.and.pencil")
+                    }
+                    .disabled(coach.messages.isEmpty || sending)
+                    .accessibilityLabel(Text("New conversation"))
+                }
+                ToolbarItem(placement: .topBarTrailing) { menu }
             }
         }
         .sheet(isPresented: $showingNote) {
@@ -51,8 +65,27 @@ struct CoachView: View {
                 update { $0.note = text }
             }
         }
-        .confirmationDialog(Text("Clear the conversation?"), isPresented: $confirmClear, titleVisibility: .visible) {
-            Button(role: .destructive) { update { $0.messages = [] } } label: { Text("Clear") }
+        .sheet(isPresented: $showingHistory) {
+            CoachHistory(
+                current: coach.messages.isEmpty ? nil : CoachState.Conversation(id: "current", messages: coach.messages),
+                past: coach.past,
+                onOpen: { id in
+                    guard !sending else { return }
+                    problem = nil
+                    update { $0.open(id) }
+                },
+                onNew: startNew,
+                onDelete: { id in
+                    if id == "current" {
+                        update { $0.messages = [] }
+                    } else {
+                        update { $0.deletePast(id) }
+                    }
+                }
+            )
+        }
+        .confirmationDialog(Text("Delete this conversation?"), isPresented: $confirmClear, titleVisibility: .visible) {
+            Button(role: .destructive) { update { $0.messages = [] } } label: { Text("Delete") }
         } message: {
             Text("The note stays. Only the messages on this iPhone are deleted.")
         }
@@ -271,7 +304,8 @@ struct CoachView: View {
                 Label { Text("What Claude sees") } icon: { Image(systemName: "eye") }
             }
             Divider()
-            Button(role: .destructive) { confirmClear = true } label: { Label { Text("Clear the conversation") } icon: { Image(systemName: "trash") } }
+            Button(role: .destructive) { confirmClear = true } label: { Label { Text("Delete this conversation") } icon: { Image(systemName: "trash") } }
+                .disabled(coach.messages.isEmpty || sending)
             Button {
                 client.signOut()
                 email = nil
@@ -281,6 +315,13 @@ struct CoachView: View {
         } label: {
             Image(systemName: "ellipsis.circle")
         }
+    }
+
+    private func startNew() {
+        guard !sending else { return }
+        problem = nil
+        draft = ""
+        update { $0.startNew() }
     }
 
     private func send() {
@@ -348,24 +389,26 @@ struct CoachView: View {
     }
 }
 
-/// One message, set like a letter: Claude's answer in serif on the page, what you wrote in moss
-/// italic with a sage rule beside it, like the month's intention.
+/// One message, set like a letter: Claude's answer in serif on the page, what you wrote on the
+/// right in a deeper green italic, with a rule on its right edge.
 private struct LetterLine: View {
     let message: CoachState.Message
 
     var body: some View {
         if message.role == .user {
             Text(message.text)
-                .font(.notebookTitle(.body).italic())
-                .foregroundStyle(Theme.moss)
+                .font(.notebookTitle(.body).italic().weight(.medium))
+                .foregroundStyle(Theme.letter)
+                .multilineTextAlignment(.trailing)
                 .lineSpacing(2)
                 .textSelection(.enabled)
                 .fixedSize(horizontal: false, vertical: true)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.leading, 12)
-                .overlay(alignment: .leading) {
-                    Rectangle().fill(Theme.sage).frame(width: 2)
+                .padding(.trailing, 12)
+                .overlay(alignment: .trailing) {
+                    Rectangle().fill(Theme.letter.opacity(0.7)).frame(width: 2)
                 }
+                .padding(.leading, 40)
+                .frame(maxWidth: .infinity, alignment: .trailing)
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(Text("You: \(message.text)"))
         } else {
@@ -380,6 +423,102 @@ private struct LetterLine: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityElement(children: .combine)
+        }
+    }
+}
+
+/// Earlier conversations: open one to continue it, swipe to delete, or start a new one.
+private struct CoachHistory: View {
+    @Environment(\.dismiss) private var dismiss
+    let current: CoachState.Conversation?
+    let past: [CoachState.Conversation]
+    let onOpen: (CoachState.Conversation.ID) -> Void
+    let onNew: () -> Void
+    let onDelete: (CoachState.Conversation.ID) -> Void
+
+    @State private var confirmAll = false
+
+    var body: some View {
+        NavigationStack {
+            List {
+                if let current {
+                    Section {
+                        row(current)
+                            .swipeActions { deleteButton(current.id) }
+                    } header: {
+                        Text("Now")
+                    }
+                }
+                Section {
+                    if past.isEmpty {
+                        Text("Earlier conversations will be kept here when you start a new one.")
+                            .font(.subheadline)
+                            .foregroundStyle(Theme.inkMuted)
+                    }
+                    ForEach(past) { conversation in
+                        Button {
+                            onOpen(conversation.id)
+                            dismiss()
+                        } label: {
+                            row(conversation)
+                        }
+                        .swipeActions { deleteButton(conversation.id) }
+                        .contextMenu { deleteButton(conversation.id) }
+                    }
+                } header: {
+                    Text("Earlier")
+                }
+                if !past.isEmpty {
+                    Section {
+                        Button(role: .destructive) { confirmAll = true } label: {
+                            Label { Text("Delete earlier conversations") } icon: { Image(systemName: "trash") }
+                        }
+                    }
+                }
+            }
+            .scrollContentBackground(.hidden)
+            .background(Theme.paper)
+            .navigationTitle(Text("Conversations"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button { dismiss() } label: { Text("Close") } }
+                ToolbarItem(placement: .primaryAction) {
+                    Button {
+                        onNew()
+                        dismiss()
+                    } label: {
+                        Label { Text("New conversation") } icon: { Image(systemName: "square.and.pencil") }
+                    }
+                    .disabled(current == nil)
+                }
+            }
+            .confirmationDialog(Text("Delete earlier conversations?"), isPresented: $confirmAll, titleVisibility: .visible) {
+                Button(role: .destructive) {
+                    for conversation in past { onDelete(conversation.id) }
+                } label: { Text("Delete") }
+            } message: {
+                Text("The note stays. Only the messages on this iPhone are deleted.")
+            }
+        }
+    }
+
+    private func row(_ conversation: CoachState.Conversation) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(verbatim: conversation.title)
+                .font(.notebookTitle(.body))
+                .foregroundStyle(Theme.ink)
+                .lineLimit(2)
+            Text(conversation.lastAt, format: .dateTime.day().month(.abbreviated).hour().minute())
+                .font(.caption)
+                .foregroundStyle(Theme.inkMuted)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .contentShape(Rectangle())
+    }
+
+    private func deleteButton(_ id: CoachState.Conversation.ID) -> some View {
+        Button(role: .destructive) { onDelete(id) } label: {
+            Label { Text("Delete") } icon: { Image(systemName: "trash") }
         }
     }
 }

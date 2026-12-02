@@ -132,6 +132,8 @@ extension Theme {
     /// Text and icons on a filled moss button: white in light mode, dark paper in dark mode
     /// (white on the light dark-mode moss is too faint).
     static let onMoss = Color("OnMoss")
+    /// What the person wrote to Claude: a deeper, fuller green than moss, easy to follow.
+    static let letter = Color("Letter")
 }
 
 struct FallowPrimaryButtonStyle: ButtonStyle {
