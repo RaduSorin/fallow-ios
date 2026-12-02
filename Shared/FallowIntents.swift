@@ -7,8 +7,13 @@ struct StartExerciseIntent: AppIntent {
     static let title: LocalizedStringResource = "Start tonight's exercise"
     static var description: IntentDescription { IntentDescription("Opens Fallow on tonight's Friday exercise.") }
 
-    func perform() async throws -> some IntentResult & OpensIntent {
-        .result(opensIntent: OpenURLIntent(FallowLink.url("friday")))
+    // iOS refuses to open the app's own fallow:// link from Spotlight and Siri ("launch is
+    // prohibited"), so the intent opens Fallow itself and leaves the screen to show.
+    static let openAppWhenRun = true
+
+    func perform() async throws -> some IntentResult {
+        PendingRoute.set("friday")
+        return .result()
     }
 }
 
@@ -17,8 +22,13 @@ struct WriteNoteIntent: AppIntent {
     static let title: LocalizedStringResource = "Write in Fallow"
     static var description: IntentDescription { IntentDescription("Opens Fallow on a new note.") }
 
-    func perform() async throws -> some IntentResult & OpensIntent {
-        .result(opensIntent: OpenURLIntent(FallowLink.url("note")))
+    // iOS refuses to open the app's own fallow:// link from Spotlight and Siri ("launch is
+    // prohibited"), so the intent opens Fallow itself and leaves the screen to show.
+    static let openAppWhenRun = true
+
+    func perform() async throws -> some IntentResult {
+        PendingRoute.set("note")
+        return .result()
     }
 }
 
@@ -27,8 +37,13 @@ struct WorryListIntent: AppIntent {
     static let title: LocalizedStringResource = "Open the worry list"
     static var description: IntentDescription { IntentDescription("Opens Fallow on the worry list: stone and clay.") }
 
-    func perform() async throws -> some IntentResult & OpensIntent {
-        .result(opensIntent: OpenURLIntent(FallowLink.url("worry")))
+    // iOS refuses to open the app's own fallow:// link from Spotlight and Siri ("launch is
+    // prohibited"), so the intent opens Fallow itself and leaves the screen to show.
+    static let openAppWhenRun = true
+
+    func perform() async throws -> some IntentResult {
+        PendingRoute.set("worry")
+        return .result()
     }
 }
 

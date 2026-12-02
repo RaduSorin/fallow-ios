@@ -1,4 +1,5 @@
 import SwiftUI
+import Combine
 import UIKit
 import WidgetKit
 
@@ -49,6 +50,12 @@ struct FallowApp: App {
         _run = State(initialValue: run)
     }
 
+    /// A Siri, Spotlight or Control Center action that opened Fallow on a screen.
+    private func takePendingRoute() {
+        guard let raw = PendingRoute.take(), let route = AppRoute(rawValue: raw) else { return }
+        Router.shared.pending = route
+    }
+
     var body: some Scene {
         WindowGroup {
             RootView()
@@ -58,6 +65,9 @@ struct FallowApp: App {
                 .environment(Router.shared)
                 .onOpenURL { url in
                     if let route = AppRoute(url: url) { Router.shared.pending = route }
+                }
+                .onReceive(NotificationCenter.default.publisher(for: PendingRoute.didChange).receive(on: RunLoop.main)) { _ in
+                    takePendingRoute()
                 }
                 .tint(Theme.moss)
                 .foregroundStyle(Theme.ink)
@@ -74,7 +84,10 @@ struct FallowApp: App {
                     work.end()
                 }
             }
-            if phase == .active { SeasonalIcon.apply() }
+            if phase == .active {
+                SeasonalIcon.apply()
+                takePendingRoute()
+            }
         }
     }
 }

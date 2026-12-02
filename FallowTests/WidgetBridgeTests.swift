@@ -155,4 +155,10 @@ struct InboxTests {
         #expect(await vault.contents?.notes.map(\.text) == ["From Siri"])
         #expect(Inbox.waiting(in: folder).isEmpty)
     }
+
+    @Test func siriActionsLeaveTheirScreenOnce() {
+        PendingRoute.set("friday")
+        #expect(PendingRoute.take().flatMap(AppRoute.init(rawValue:)) == .friday)
+        #expect(PendingRoute.take() == nil)
+    }
 }
