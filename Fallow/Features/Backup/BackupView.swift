@@ -69,8 +69,7 @@ struct BackupView: View {
 
             Section {
                 if TransferHint().shouldDisplay {
-                    HintView(TransferHint())
-                        .listRowBackground(Color.clear)
+                    HintView(TransferHint(), inList: true)
                         .listRowInsets(EdgeInsets())
                 }
                 Button {

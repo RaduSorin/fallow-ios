@@ -49,8 +49,7 @@ struct NotePhotosSection: View {
             }
             if ids.isEmpty {
                 if PhotosHint().shouldDisplay {
-                    HintView(PhotosHint())
-                        .listRowBackground(Color.clear)
+                    HintView(PhotosHint(), inList: true)
                         .listRowInsets(EdgeInsets())
                 }
             }

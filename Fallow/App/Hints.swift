@@ -27,17 +27,20 @@ enum Hints {
     static var willShowAgain: Bool { UserDefaults.standard.bool(forKey: resetKey) }
 }
 
-/// A hint in Fallow's colours, as a card of its own.
+/// A hint in Fallow's colours: a card of its own on a notebook page, or, in a list or form
+/// (`inList`), a plain row of the section it sits in, so it never draws a card over its rows.
 struct HintView<Hint: Tip>: View {
     let hint: Hint
+    var inList = false
 
-    init(_ hint: Hint) {
+    init(_ hint: Hint, inList: Bool = false) {
         self.hint = hint
+        self.inList = inList
     }
 
     var body: some View {
         TipView(hint)
-            .tipBackground(Theme.card)
+            .tipBackground(inList ? Color.clear : Theme.card)
             .tint(Theme.moss)
     }
 }
