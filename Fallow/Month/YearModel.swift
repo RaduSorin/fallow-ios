@@ -58,6 +58,7 @@ struct YearSummary: Equatable, Sendable {
         pauses = contents.pauses.filter { $0.day.hasPrefix(prefix) }.count
         let book = contents.needsBook
         giftsGiven = book.given.filter { $0.day.hasPrefix(prefix) }.count
+            + book.yearly.filter { $0.kept[String(year)] != nil }.count
         promisesKept = book.promises.flatMap { $0.kept.values }.filter { $0.hasPrefix(prefix) }.count
         let fed = book.map(since: "\(prefix)01-01", until: "\(prefix)12-31").filter { $0.fed > 0 }
         mostFed = fed.max { ($0.fed, $1.need.title) < ($1.fed, $0.need.title) }?.need.title

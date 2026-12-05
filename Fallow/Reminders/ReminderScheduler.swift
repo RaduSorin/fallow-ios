@@ -14,11 +14,15 @@ enum ReminderScheduler {
     /// Replaces every Fallow reminder with the ones the plan wants now.
     static func reschedule(_ contents: VaultContents, now: Date = .now) async {
         let center = UNUserNotificationCenter.current()
+        let planned = ReminderPlan.reminders(for: contents, now: now)
+        // Only the ones no longer wanted go; the rest are replaced in place (same identifier),
+        // so there is no moment with no reminders at all.
+        let wanted = Set(planned.map { prefix + $0.id })
         let pending = await center.pendingNotificationRequests()
-        let ours = pending.map(\.identifier).filter { $0.hasPrefix(prefix) }
-        center.removePendingNotificationRequests(withIdentifiers: ours)
+        let stale = pending.map(\.identifier).filter { $0.hasPrefix(prefix) && !wanted.contains($0) }
+        center.removePendingNotificationRequests(withIdentifiers: stale)
 
-        for reminder in ReminderPlan.reminders(for: contents, now: now) {
+        for reminder in planned {
             let content = UNMutableNotificationContent()
             content.title = String(localized: title(for: reminder.kind))
             content.body = String(localized: body(for: reminder.kind))
@@ -48,7 +52,7 @@ enum ReminderScheduler {
     static func category(for kind: PlannedReminder.Kind) -> ReminderActions.Category? {
         switch kind {
         case .evening: .line
-        case .morning, .worry, .reflection, .gift, .promise: .later
+        case .morning, .worry, .reflection, .gift, .promise, .yearly, .yearlyAhead: .later
         case .friday: .friday
         case .freeFriday: nil
         }
@@ -63,6 +67,7 @@ enum ReminderScheduler {
         case .reflection: "A new month"
         case .gift: "A gift for you"
         case .promise: "A promise to yourself"
+        case .yearly, .yearlyAhead: "Once a year"
         }
     }
 
@@ -76,6 +81,48 @@ enum ReminderScheduler {
         case .reflection: "Look back on last month and choose the next intention."
         case .gift: "Today's gift is ready in Fallow."
         case .promise: "This month's promise is waiting for a day."
+        case .yearly: "Today is the day you keep for yourself every year."
+        case .yearlyAhead: "Your yearly gift to yourself is coming soon. Make room for it."
         }
+    }
+}
+
+/// Puts reminders on the phone one plan at a time. Every change to the vault asks for a new plan;
+/// changes close together (typing, several taps) wait a moment and only the newest plan is
+/// applied, so two runs never overlap and leave an old reminder behind.
+actor ReminderQueue {
+    static let shared = ReminderQueue()
+
+    private var latest: VaultContents?
+    private var running = false
+    private var asked = false
+    private let pause: Duration
+
+    init(pause: Duration = .milliseconds(500)) {
+        self.pause = pause
+    }
+
+    func submit(_ contents: VaultContents) async {
+        latest = contents
+        guard !running else { return }
+        running = true
+        defer { running = false }
+        if !asked {
+            asked = true
+            // The permission prompt shows only the first time.
+            await ReminderScheduler.requestPermission()
+        }
+        try? await Task.sleep(for: pause)
+        while let next = latest {
+            latest = nil
+            await ReminderScheduler.reschedule(next)
+        }
+    }
+
+    /// "Erase everything": waits for a run in progress, then takes every reminder off.
+    func removeAll() async {
+        latest = nil
+        while running { try? await Task.sleep(for: .milliseconds(100)) }
+        await ReminderScheduler.removeAll()
     }
 }

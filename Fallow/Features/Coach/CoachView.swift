@@ -6,6 +6,7 @@ import UIKit
 struct CoachView: View {
     @Environment(Vault.self) private var vault
     @Environment(\.locale) private var locale
+    @Environment(\.scenePhase) private var scenePhase
     let client: CoachClient
 
     @State private var email: String?
@@ -95,6 +96,13 @@ struct CoachView: View {
         } message: {
             Text("The note stays. Only the messages on this iPhone are deleted.")
         }
+        .onChange(of: scenePhase) { _, phase in
+            if phase != .active { keepDraft() }
+        }
+        .onAppear {
+            // What was being written when Fallow locked.
+            if draft.isEmpty, let kept = coach.draft { draft = kept }
+        }
     }
 
     private struct Proposal: Identifiable {
@@ -108,6 +116,24 @@ struct CoachView: View {
             change(&state)
             contents.coach = state
         }
+    }
+
+    /// Like `update`, but also when Fallow locked meanwhile: saved at the next unlock.
+    private func updateWhenOpen(_ change: @escaping (inout CoachState) -> Void) {
+        vault.updateWhenOpen { contents in
+            var state = contents.coach ?? CoachState()
+            change(&state)
+            contents.coach = state
+        }
+    }
+
+    /// Fallow locks when it leaves the screen: what is written to Claude so far stays in the
+    /// vault (encrypted) and comes back after Face ID.
+    private func keepDraft() {
+        guard vault.state == .unlocked else { return }
+        let text = draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : draft
+        guard text != coach.draft else { return }
+        update { $0.draft = text }
     }
 
     // MARK: Consent
@@ -360,16 +386,22 @@ struct CoachView: View {
         guard !text.isEmpty, let contents = vault.contents else { return }
         draft = ""
         problem = nil
-        update { $0.append(.init(role: .user, text: text)) }
+        update {
+            $0.append(.init(role: .user, text: text))
+            $0.draft = nil
+        }
         let state = vault.contents?.coach ?? CoachState()
         let context = contents.coachContext(state.level, english: english)
         sending = true
         streaming = ""
+        // A little time if Fallow leaves the screen while Claude writes, so the answer can finish.
+        let work = BackgroundWork.begin("Claude answer")
         Task {
             var text = ""
             defer {
                 sending = false
                 streaming = nil
+                work.end()
             }
             do {
                 for try await piece in client.chatStream(state.messages, note: state.note, context: context, english: english) {
@@ -378,11 +410,12 @@ struct CoachView: View {
                 }
                 let answer = text.trimmingCharacters(in: .whitespacesAndNewlines)
                 guard !answer.isEmpty else { throw CoachError.server("") }
-                update { $0.append(.init(role: .assistant, text: answer)) }
+                // Fallow may have locked meanwhile: then the answer is saved after Face ID.
+                updateWhenOpen { $0.append(.init(role: .assistant, text: answer)) }
             } catch {
                 // What already arrived stays, so a dropped connection does not lose the answer.
                 let partial = text.trimmingCharacters(in: .whitespacesAndNewlines)
-                if !partial.isEmpty { update { $0.append(.init(role: .assistant, text: partial + " …")) } }
+                if !partial.isEmpty { updateWhenOpen { $0.append(.init(role: .assistant, text: partial + " …")) } }
                 show(error)
             }
         }

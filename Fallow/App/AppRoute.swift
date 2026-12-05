@@ -27,7 +27,7 @@ enum AppRoute: String, Sendable, CaseIterable {
         case .friday, .freeFriday: self = .friday
         case .worry: self = .worry
         case .reflection: self = .reflection
-        case .gift: self = .today
+        case .gift, .yearly, .yearlyAhead: self = .today
         case .promise: self = .promise
         }
     }
