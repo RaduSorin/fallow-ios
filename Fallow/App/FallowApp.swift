@@ -57,10 +57,13 @@ struct FallowApp: App {
         open(raw)
     }
 
-    /// "pause" opens "Two minutes" at once, over the lock screen; the rest wait for Face ID.
+    /// "pause" opens "Two minutes" and "wheel" the anger wheel at once, over the lock screen;
+    /// the rest wait for Face ID.
     private func open(_ route: String) {
         if route == PauseCenter.route {
             PauseCenter.shared.isShowing = true
+        } else if route == AngerWheel.route {
+            WheelCenter.shared.isShowing = true
         } else if let route = AppRoute(rawValue: route) {
             Router.shared.pending = route
         }
@@ -82,6 +85,12 @@ struct FallowApp: App {
                 }
                 .tint(Theme.moss)
                 .foregroundStyle(Theme.ink)
+                .fullScreenCover(isPresented: Bindable(WheelCenter.shared).isShowing) {
+                    WheelView()
+                        .environment(vault)
+                        .tint(Theme.moss)
+                        .foregroundStyle(Theme.ink)
+                }
                 .fullScreenCover(isPresented: Bindable(PauseCenter.shared).isShowing) {
                     PauseView()
                         .environment(vault)

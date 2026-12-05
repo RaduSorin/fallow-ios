@@ -19,6 +19,14 @@ enum WhatsNew {
     }
 
     static let editions: [Edition] = [
+        Edition(id: "2026-12-b", shipped: "2026-12-05", items: [
+            Item(symbol: "leaf", title: "My needs", text: "Gifts you give yourself for the needs that matter to you, and a map of which ones went hungry. Find it in Me."),
+            Item(symbol: "calendar", title: "Need of the month", text: "Next to the intention, a need to take care of, with its gifts and your promises to yourself."),
+            Item(symbol: "questionmark.bubble", title: "The Sunday question", text: "On Sundays, one tap on Today: which need went hungry this week?"),
+            Item(symbol: "doc.on.clipboard", title: "Paste a day from an email", text: "Fallow keeps only the parts about you, read on this iPhone, and shows them before saving."),
+            Item(symbol: "shippingbox", title: "A box for a hard day", text: "Prepare it on a good day. When you tap Hard on Today, Fallow offers it."),
+            Item(symbol: "circle.circle", title: "Anger wheel", text: "When it is all too much: spin and do one small thing. It opens without Face ID, from Today and on the Apple Watch."),
+        ]),
         Edition(id: "2026-12-a", shipped: "2026-12-03", items: [
             Item(symbol: "wind", title: "Two minutes", text: "Two minutes of breathing for a hard moment, from Today, Control Center, the Lock Screen, Siri or the Apple Watch. It opens without Face ID."),
             Item(symbol: "face.smiling", title: "How today feels", text: "One tap on Today or in a widget. Month shows the days as small squares."),

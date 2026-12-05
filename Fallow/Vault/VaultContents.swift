@@ -33,6 +33,11 @@ struct VaultContents: Codable, Equatable, Sendable {
     var moods: [String: Int] = [:]
     /// Claude's Sunday letter about the week, by that Sunday ("2026-12-06").
     var weekLetters: [String: String] = [:]
+    /// Needs, gifts to yourself, series, promises and the box for a hard day (nil until first used).
+    var needs: NeedsBook?
+    /// The anger wheel's slices, in order. Nil: the starter ones in the app's language.
+    /// Mirrored to the widget snapshot, because the wheel opens without Face ID and on the watch.
+    var wheel: [String]?
 
     init(createdAt: Date, settings: VaultSettings) {
         self.createdAt = createdAt
@@ -59,6 +64,8 @@ struct VaultContents: Codable, Equatable, Sendable {
         yearLetters = try c.decodeIfPresent([String: String].self, forKey: .yearLetters) ?? [:]
         moods = try c.decodeIfPresent([String: Int].self, forKey: .moods) ?? [:]
         weekLetters = try c.decodeIfPresent([String: String].self, forKey: .weekLetters) ?? [:]
+        needs = try c.decodeIfPresent(NeedsBook.self, forKey: .needs)
+        wheel = try c.decodeIfPresent([String].self, forKey: .wheel)
     }
 
     func plan(for month: MonthID) -> MonthPlan? {
@@ -113,6 +120,8 @@ struct VaultSettings: Codable, Equatable, Sendable {
     var watchExerciseSteps = false
     /// Read sleep times from Apple Health to tick a sleep rhythm. Off until a rhythm asks for it.
     var healthSleep = false
+    /// The first Saturday of a month, 10:00, while a promise to yourself is not kept that month.
+    var promiseReminder = true
 
     init() {}
 
@@ -129,6 +138,7 @@ struct VaultSettings: Codable, Equatable, Sendable {
         healthMindful = try c.decodeIfPresent(Bool.self, forKey: .healthMindful) ?? false
         watchExerciseSteps = try c.decodeIfPresent(Bool.self, forKey: .watchExerciseSteps) ?? false
         healthSleep = try c.decodeIfPresent(Bool.self, forKey: .healthSleep) ?? false
+        promiseReminder = try c.decodeIfPresent(Bool.self, forKey: .promiseReminder) ?? true
     }
 
     static func minutes(from date: Date, calendar: Calendar = .current) -> Int {

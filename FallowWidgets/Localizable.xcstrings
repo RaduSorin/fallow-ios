@@ -431,6 +431,26 @@
           }
         }
       }
+    },
+    "Anger wheel": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Roata furiei"
+          }
+        }
+      }
+    },
+    "Spin for one small thing that helps when everything is too much. No Face ID needed.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Învârte pentru un lucru mic care ajută când totul e prea mult. Fără Face ID."
+          }
+        }
+      }
     }
   }
 }

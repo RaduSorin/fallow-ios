@@ -47,6 +47,15 @@ struct FallowShortcuts: AppShortcutsProvider {
             systemImageName: "wind"
         )
         AppShortcut(
+            intent: AngerWheelIntent(),
+            phrases: [
+                "Spin the anger wheel in \(.applicationName)",
+                "Anger wheel in \(.applicationName)",
+            ],
+            shortTitle: "Anger wheel",
+            systemImageName: "circle.circle"
+        )
+        AppShortcut(
             intent: TalkToClaudeIntent(),
             phrases: [
                 "Talk to Claude in \(.applicationName)",

@@ -99,7 +99,8 @@ struct MonthPlan: Codable, Equatable, Sendable, Identifiable {
 }
 
 enum NoteKind: String, Codable, Sendable {
-    case friday, free, worry, reflection
+    /// `gift`: the answer to a gift's question (`exerciseId` holds the gift, `title` the question).
+    case friday, free, worry, reflection, gift
 }
 
 /// A note in the journal: after a Friday exercise, a free note, a worry list or the monthly reflection.

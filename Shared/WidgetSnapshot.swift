@@ -34,6 +34,9 @@ struct WidgetSnapshot: Codable, Equatable, Sendable {
     /// How `moodDay` feels (0 hard, 1 so-so, 2 good), as tapped in the app or on the widget.
     var mood: Int?
     var moodDay: String?
+    /// The anger wheel's slices when the person changed them (nil: the starter ones). Kept here
+    /// because the wheel opens without Face ID and on the watch.
+    var wheel: [String]?
 
     /// The mood of a day, as far as the widget knows.
     func mood(on day: String) -> Int? {

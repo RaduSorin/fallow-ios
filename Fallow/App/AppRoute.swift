@@ -5,7 +5,7 @@ import UserNotifications
 
 /// Where a tapped notification should take the person, once Face ID has opened the vault.
 enum AppRoute: String, Sendable, CaseIterable {
-    case today, friday, worry, reflection, exercise, note, claude
+    case today, friday, worry, reflection, exercise, note, claude, promise
 
     /// The key in a notification's userInfo.
     static let key = "route"
@@ -27,13 +27,15 @@ enum AppRoute: String, Sendable, CaseIterable {
         case .friday, .freeFriday: self = .friday
         case .worry: self = .worry
         case .reflection: self = .reflection
+        case .gift: self = .today
+        case .promise: self = .promise
         }
     }
 
     /// The tab that holds the screen.
     var tab: AppTab {
         switch self {
-        case .reflection: .month
+        case .reflection, .promise: .month
         case .claude: .claude
         case .today, .friday, .worry, .exercise, .note: .today
         }

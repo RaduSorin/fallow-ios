@@ -43,6 +43,8 @@ enum SharedBridge {
             snapshot.moodDay = today
         }
 
+        snapshot.wheel = contents.wheel
+
         if contents.settings.widgetIntention, let intention = contents.plan(for: month)?.intention, !intention.isEmpty {
             snapshot.intention = intention
         }

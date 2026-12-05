@@ -5871,6 +5871,2546 @@
           }
         }
       }
+    },
+    "Safety in relationships": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siguranță în relații"
+          }
+        }
+      }
+    },
+    "Care and comfort": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grijă și alinare"
+          }
+        }
+      }
+    },
+    "Competence": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Competență"
+          }
+        }
+      }
+    },
+    "Autonomy": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autonomie"
+          }
+        }
+      }
+    },
+    "Belonging": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apartenență"
+          }
+        }
+      }
+    },
+    "Being seen": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recunoaștere"
+          }
+        }
+      }
+    },
+    "Play": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Joacă"
+          }
+        }
+      }
+    },
+    "Rest": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odihnă"
+          }
+        }
+      }
+    },
+    "Meaning": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sens"
+          }
+        }
+      }
+    },
+    "I know there are people I can count on, today and later.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Știu că am oameni pe care pot conta, azi și mai târziu."
+          }
+        }
+      }
+    },
+    "For a while, I can put down what I carry.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pentru o vreme, pot să las jos ce car."
+          }
+        }
+      }
+    },
+    "I can learn, even when it doesn't work the first time.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pot să învăț, chiar dacă nu-mi iese din prima."
+          }
+        }
+      }
+    },
+    "I have a say in what I do with my time.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Am un cuvânt de spus în ce fac cu timpul meu."
+          }
+        }
+      }
+    },
+    "I have my place among people.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Am locul meu printre oameni."
+          }
+        }
+      }
+    },
+    "Someone notices what I do and who I am.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cineva observă ce fac și cine sunt."
+          }
+        }
+      }
+    },
+    "I do something just for the joy of it.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fac ceva doar de dragul bucuriei."
+          }
+        }
+      }
+    },
+    "I can stop without having to earn it.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pot să mă opresc fără să trebuiască să merit asta."
+          }
+        }
+      }
+    },
+    "What I do matters to me.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce fac contează pentru mine."
+          }
+        }
+      }
+    },
+    "A list of my people": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lista oamenilor mei"
+          }
+        }
+      }
+    },
+    "Write down three people you can call on a hard day, and what each one is good at: listening, practical help, making you laugh.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scrie trei oameni pe care îi poți suna într-o zi grea și la ce e bun fiecare: să asculte, să ajute concret, să te facă să râzi."
+          }
+        }
+      }
+    },
+    "I have someone to call.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Am pe cine să sun."
+          }
+        }
+      }
+    },
+    "Whom haven't you called in a while, though you would like to?": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pe cine n-ai mai sunat de mult, deși ți-ar plăcea?"
+          }
+        }
+      }
+    },
+    "A steady morning": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O dimineață așezată"
+          }
+        }
+      }
+    },
+    "Choose one small thing to do the same way every morning this month: a tea at the window, three slow breaths, the bed made.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alege un lucru mic pe care să-l faci la fel în fiecare dimineață luna aceasta: un ceai la fereastră, trei respirații lente, patul făcut."
+          }
+        }
+      }
+    },
+    "Some things stay the same, and I can lean on them.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unele lucruri rămân la fel și mă pot sprijini pe ele."
+          }
+        }
+      }
+    },
+    "What in your days already gives you a sense of steadiness?": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce îți dă deja, în zilele tale, un sentiment de stabilitate?"
+          }
+        }
+      }
+    },
+    "Ask for one thing": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cere un lucru"
+          }
+        }
+      }
+    },
+    "Think of one thing that would make this week easier and ask someone for it, plainly: a meal, an hour, a lift.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gândește-te la un lucru care ți-ar face săptămâna mai ușoară și cere-l cuiva, simplu: o masă, o oră, un drum cu mașina."
+          }
+        }
+      }
+    },
+    "I am allowed to receive care.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Am voie să primesc grijă."
+          }
+        }
+      }
+    },
+    "What is hard for you to ask for?": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce îți e greu să ceri?"
+          }
+        }
+      }
+    },
+    "A slow evening": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O seară încetinită"
+          }
+        }
+      }
+    },
+    "One evening with nothing to fix: a warm shower, soft clothes, something good to eat, the phone in another room.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O seară fără nimic de reparat: un duș cald, haine moi, ceva bun de mâncare, telefonul în altă cameră."
+          }
+        }
+      }
+    },
+    "I deserve the care I give others.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merit grija pe care le-o dau altora."
+          }
+        }
+      }
+    },
+    "What are the first signs that you need rest, before you are worn out?": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Care sunt primele semne că ai nevoie de odihnă, înainte să te epuizezi?"
+          }
+        }
+      }
+    },
+    "Twenty minutes for something new": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Douăzeci de minute pentru ceva nou"
+          }
+        }
+      }
+    },
+    "Pick something you have wanted to try. Get the smallest set of things to start with and give it twenty minutes this week, without judging the result.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alege ceva ce ți-ai dorit să încerci. Ia cel mai mic set de lucruri cu care să începi și dă-i douăzeci de minute săptămâna aceasta, fără să judeci rezultatul."
+          }
+        }
+      }
+    },
+    "I can grow at any age.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pot să cresc la orice vârstă."
+          }
+        }
+      }
+    },
+    "What did you learn this year that brings you joy?": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce ai învățat anul acesta și îți aduce bucurie?"
+          }
+        }
+      }
+    },
+    "A done list": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lista cu ce am făcut"
+          }
+        }
+      }
+    },
+    "Tonight, write down what you did today, small things included. Read it before you sleep.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diseară, scrie ce ai făcut azi, inclusiv lucrurile mici. Citește lista înainte de culcare."
+          }
+        }
+      }
+    },
+    "I did enough today.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Am făcut destul azi."
+          }
+        }
+      }
+    },
+    "What do you do well without noticing?": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce faci bine fără să observi?"
+          }
+        }
+      }
+    },
+    "An hour that is only mine": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O oră doar a mea"
+          }
+        }
+      }
+    },
+    "Keep one hour this week in which you decide on the spot what to do. No plan, nothing useful required.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Păstrează o oră săptămâna aceasta în care hotărăști pe loc ce faci. Fără plan, fără să fie nevoie de ceva util."
+          }
+        }
+      }
+    },
+    "I am allowed to choose what I do with my time.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Am voie să aleg ce fac cu timpul meu."
+          }
+        }
+      }
+    },
+    "What would you do with a free afternoon if no one asked anything of you?": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce ai face cu o după-amiază liberă dacă nimeni nu ți-ar cere nimic?"
+          }
+        }
+      }
+    },
+    "One kind no": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un „nu” blând"
+          }
+        }
+      }
+    },
+    "Notice one request this week that does not fit you, and answer it with a short, kind no.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Observă săptămâna aceasta o cerere care nu ți se potrivește și răspunde-i cu un „nu” scurt și blând."
+          }
+        }
+      }
+    },
+    "I can care for others without losing myself.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pot avea grijă de alții fără să mă pierd pe mine."
+          }
+        }
+      }
+    },
+    "Where do you say yes when you mean no?": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unde spui da când, de fapt, vrei să spui nu?"
+          }
+        }
+      }
+    },
+    "Back to a dear place": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Înapoi într-un loc drag"
+          }
+        }
+      }
+    },
+    "Go back to a place where you once felt at home: a street, a park, a café. Stay a while.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Întoarce-te într-un loc unde te-ai simțit cândva acasă: o stradă, un parc, o cafenea. Rămâi un pic."
+          }
+        }
+      }
+    },
+    "I come from somewhere, and I carry it with me.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vin de undeva și port asta cu mine."
+          }
+        }
+      }
+    },
+    "Where do you feel most at home?": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unde te simți cel mai acasă?"
+          }
+        }
+      }
+    },
+    "Try a small group": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Încearcă un grup mic"
+          }
+        }
+      }
+    },
+    "Find one group to try: a choir, a walking group, a class. Go once, just to see.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Găsește un grup de încercat: un cor, un grup de plimbări, un curs. Mergi o dată, doar ca să vezi."
+          }
+        }
+      }
+    },
+    "There is room for me among people.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E loc și pentru mine printre oameni."
+          }
+        }
+      }
+    },
+    "With whom do you feel you can simply be?": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lângă cine simți că poți pur și simplu să fii?"
+          }
+        }
+      }
+    },
+    "A letter from me": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O scrisoare de la mine"
+          }
+        }
+      }
+    },
+    "Write yourself a short letter about something you did this year that nobody noticed.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scrie-ți o scrisoare scurtă despre ceva ce ai făcut anul acesta și n-a observat nimeni."
+          }
+        }
+      }
+    },
+    "I see what I do.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Văd ce fac."
+          }
+        }
+      }
+    },
+    "What would you like someone to notice about you?": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce ți-ar plăcea să observe cineva la tine?"
+          }
+        }
+      }
+    },
+    "Keep the kind words": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Păstrează cuvintele bune"
+          }
+        }
+      }
+    },
+    "Gather the messages and words that touched you in one place you can read again.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adună mesajele și cuvintele care te-au atins într-un singur loc, unde le poți reciti."
+          }
+        }
+      }
+    },
+    "I am allowed to take in appreciation.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Am voie să primesc aprecierea."
+          }
+        }
+      }
+    },
+    "Which kind word from the past do you still remember?": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce cuvânt bun din trecut îți amintești și acum?"
+          }
+        }
+      }
+    },
+    "An afternoon without a purpose": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O după-amiază fără scop"
+          }
+        }
+      }
+    },
+    "Do something only because it is fun: a puzzle, drawing, dancing in the kitchen, a game.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fă ceva doar pentru că e distractiv: un puzzle, un desen, dans în bucătărie, un joc."
+          }
+        }
+      }
+    },
+    "Joy does not have to be useful.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bucuria nu trebuie să fie utilă."
+          }
+        }
+      }
+    },
+    "What did you love to play as a child?": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cu ce îți plăcea să te joci în copilărie?"
+          }
+        }
+      }
+    },
+    "Say yes to something silly": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spune da unui lucru caraghios"
+          }
+        }
+      }
+    },
+    "This week, say yes to one small silly thing: singing in the car, a snowball, dessert first.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Săptămâna aceasta, spune da unui lucru mic și caraghios: cântat în mașină, un bulgăre de zăpadă, desertul la început."
+          }
+        }
+      }
+    },
+    "I am allowed to enjoy things for no reason.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Am voie să mă bucur fără motiv."
+          }
+        }
+      }
+    },
+    "When did you last laugh until you cried?": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Când ai râs ultima dată cu lacrimi?"
+          }
+        }
+      }
+    },
+    "A morning with no alarm": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O dimineață fără alarmă"
+          }
+        }
+      }
+    },
+    "Choose one morning this month with no alarm and nothing planned before noon.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alege o dimineață luna aceasta fără alarmă și fără nimic planificat înainte de prânz."
+          }
+        }
+      }
+    },
+    "Rest is not a reward. It is a need.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odihna nu e o recompensă. E o nevoie."
+          }
+        }
+      }
+    },
+    "What does real rest look like for you?": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cum arată, pentru tine, odihna adevărată?"
+          }
+        }
+      }
+    },
+    "Ten quiet minutes": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zece minute de liniște"
+          }
+        }
+      }
+    },
+    "Every day this week, ten minutes with nothing to do: no phone, no book, only sitting or looking out.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "În fiecare zi a săptămânii acesteia, zece minute fără nimic de făcut: fără telefon, fără carte, doar stai sau te uiți afară."
+          }
+        }
+      }
+    },
+    "I can stop.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pot să mă opresc."
+          }
+        }
+      }
+    },
+    "What keeps you from stopping?": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce te împiedică să te oprești?"
+          }
+        }
+      }
+    },
+    "Where my days go": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Încotro merg zilele mele"
+          }
+        }
+      }
+    },
+    "Write three things you would like more of next year, and one small step toward each.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scrie trei lucruri pe care ți le-ai dori mai mult anul viitor și câte un pas mic spre fiecare."
+          }
+        }
+      }
+    },
+    "My life goes in a direction I choose.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Viața mea merge într-o direcție pe care o aleg eu."
+          }
+        }
+      }
+    },
+    "What would you like your days to be about?": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Despre ce ți-ar plăcea să fie zilele tale?"
+          }
+        }
+      }
+    },
+    "An hour for what I care about": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O oră pentru ce contează pentru mine"
+          }
+        }
+      }
+    },
+    "Give an hour to something you care about: a cause, a neighbour, a place.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dă o oră unui lucru la care ții: o cauză, un vecin, un loc."
+          }
+        }
+      }
+    },
+    "What I do can matter beyond me.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce fac poate conta și dincolo de mine."
+          }
+        }
+      }
+    },
+    "When did you last feel that what you did really mattered?": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Când ai simțit ultima dată că ce faci contează cu adevărat?"
+          }
+        }
+      }
+    },
+    "A glass of water": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un pahar cu apă"
+          }
+        }
+      }
+    },
+    "A breath of fresh air": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O gură de aer"
+          }
+        }
+      }
+    },
+    "A short walk": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O plimbare scurtă"
+          }
+        }
+      }
+    },
+    "A square of chocolate": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O pătrățică de ciocolată"
+          }
+        }
+      }
+    },
+    "Cold water on your wrists": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apă rece pe încheieturi"
+          }
+        }
+      }
+    },
+    "Name five things you can see": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Numește cinci lucruri pe care le vezi"
+          }
+        }
+      }
+    },
+    "Ten slow breaths": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zece respirații lente"
+          }
+        }
+      }
+    },
+    "Stretch your shoulders": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Întinde-ți umerii"
+          }
+        }
+      }
+    },
+    "Put on one song": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pune o melodie"
+          }
+        }
+      }
+    },
+    "Leave the room for five minutes": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ieși din cameră cinci minute"
+          }
+        }
+      }
+    },
+    "Anger wheel": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Roata furiei"
+          }
+        }
+      }
+    },
+    "Spin": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Învârte"
+          }
+        }
+      }
+    },
+    "Spin the anger wheel": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Învârte roata furiei"
+          }
+        }
+      }
+    },
+    "When it is all too much, you do not have to solve it. Do one small thing first.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Când totul e prea mult, nu trebuie să rezolvi totul. Fă întâi un lucru mic."
+          }
+        }
+      }
+    },
+    "Then see how you feel. You can spin again.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apoi vezi cum te simți. Poți învârti din nou."
+          }
+        }
+      }
+    },
+    "Or choose one": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sau alege unul"
+          }
+        }
+      }
+    },
+    "A small thing": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un lucru mic"
+          }
+        }
+      }
+    },
+    "Add a slice": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adaugă o felie"
+          }
+        }
+      }
+    },
+    "Slices": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Felii"
+          }
+        }
+      }
+    },
+    "The wheel opens without Face ID and on the Apple Watch, so its slices are kept unencrypted outside the vault. Keep them general.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Roata se deschide fără Face ID și pe Apple Watch, așa că feliile ei sunt păstrate necriptat, în afara seifului. Păstrează-le generale."
+          }
+        }
+      }
+    },
+    "Back to the starter slices": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Înapoi la feliile de început"
+          }
+        }
+      }
+    },
+    "Open the wheel": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deschide roata"
+          }
+        }
+      }
+    },
+    "Spin for one small thing that helps when everything is too much. No Face ID needed.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Învârte pentru un lucru mic care ajută când totul e prea mult. Fără Face ID."
+          }
+        }
+      }
+    },
+    "For a hard moment: two minutes of breathing, or the anger wheel for one small thing that helps.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pentru un moment greu: două minute de respirație sau roata furiei, pentru un lucru mic care ajută."
+          }
+        }
+      }
+    },
+    "Gifts you give yourself, for the needs that matter to you. The map fills from the Sunday question on Today and from the gifts you give.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daruri pe care ți le faci, pentru nevoile care contează pentru tine. Harta se umple din întrebarea de duminică de pe Azi și din darurile pe care ți le faci."
+          }
+        }
+      }
+    },
+    "Needs": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nevoi"
+          }
+        }
+      }
+    },
+    "%lld gifts": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld daruri"
+          }
+        }
+      }
+    },
+    "Add a need": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adaugă o nevoie"
+          }
+        }
+      }
+    },
+    "A box for a hard day": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cutia pentru o zi grea"
+          }
+        }
+      }
+    },
+    "Things that help, gathered on a good day. When you tap Hard on Today, Fallow offers it.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lucruri care ajută, adunate într-o zi bună. Când apeși Grea pe Azi, Fallow ți-o oferă."
+          }
+        }
+      }
+    },
+    "Open and change the box": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deschide și schimbă cutia"
+          }
+        }
+      }
+    },
+    "Prepare the box": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pregătește cutia"
+          }
+        }
+      }
+    },
+    "Bring back the needs and gifts Fallow started with": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adu înapoi nevoile și darurile cu care a început Fallow"
+          }
+        }
+      }
+    },
+    "My needs": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nevoile mele"
+          }
+        }
+      }
+    },
+    "Write a gift": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scrie un dar"
+          }
+        }
+      }
+    },
+    "Paste a day from an email": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lipește o zi dintr-un email"
+          }
+        }
+      }
+    },
+    "Import a gift file": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importă un fișier cu daruri"
+          }
+        }
+      }
+    },
+    "New series": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serie nouă"
+          }
+        }
+      }
+    },
+    "New promise to myself": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Promisiune nouă față de mine"
+          }
+        }
+      }
+    },
+    "Series": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serii"
+          }
+        }
+      }
+    },
+    "Untitled series": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serie fără nume"
+          }
+        }
+      }
+    },
+    "A series brings one gift a day, a week or a month, like twelve days in December.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O serie aduce câte un dar pe zi, pe săptămână sau pe lună, ca douăsprezece zile în decembrie."
+          }
+        }
+      }
+    },
+    "%lld gifts · from %@": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld daruri · din %2$@"
+          }
+        }
+      }
+    },
+    "%lld gifts · not started": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld daruri · neîncepută"
+          }
+        }
+      }
+    },
+    "Promises to myself": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Promisiuni față de mine"
+          }
+        }
+      }
+    },
+    "Something you promise yourself every month, like a day that is only yours.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ceva ce îți promiți în fiecare lună, ca o zi doar a ta."
+          }
+        }
+      }
+    },
+    "Imported %@: %lld new gifts. Start the series when you are ready.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Am importat %1$@: %2$lld daruri noi. Pornește seria când ești gata."
+          }
+        }
+      }
+    },
+    "This file has no gifts.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fișierul nu are daruri."
+          }
+        }
+      }
+    },
+    "This file is not a gift file.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fișierul nu e un fișier cu daruri."
+          }
+        }
+      }
+    },
+    "The map of my needs": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Harta nevoilor mele"
+          }
+        }
+      }
+    },
+    "The last three months": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ultimele trei luni"
+          }
+        }
+      }
+    },
+    "fed %lld · hungry %lld": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "hrănită %1$lld · flămândă %2$lld"
+          }
+        }
+      }
+    },
+    "Hungriest lately: %@": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cea mai flămândă în ultima vreme: %@"
+          }
+        }
+      }
+    },
+    "Make it next month's need": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fă-o nevoia lunii viitoare"
+          }
+        }
+      }
+    },
+    "It is %@'s need.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E nevoia lunii %@."
+          }
+        }
+      }
+    },
+    "Kept %lld of %lld months": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ținută %1$lld din %2$lld luni"
+          }
+        }
+      }
+    },
+    "Last three months: fed %lld · hungry %lld": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ultimele trei luni: hrănită %1$lld · flămândă %2$lld"
+          }
+        }
+      }
+    },
+    "Gifts": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daruri"
+          }
+        }
+      }
+    },
+    "Write a gift for this need": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scrie un dar pentru această nevoie"
+          }
+        }
+      }
+    },
+    "This need is no longer in your list.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nevoia nu mai e în lista ta."
+          }
+        }
+      }
+    },
+    "Need of %@": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nevoia lunii %@"
+          }
+        }
+      }
+    },
+    "e.g. Rest": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ex. Odihnă"
+          }
+        }
+      }
+    },
+    "Need": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nevoie"
+          }
+        }
+      }
+    },
+    "e.g. I can stop without having to earn it.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ex. Pot să mă opresc fără să trebuiască să merit asta."
+          }
+        }
+      }
+    },
+    "How it feels when it is met": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cum se simte când e împlinită"
+          }
+        }
+      }
+    },
+    "Delete need": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Șterge nevoia"
+          }
+        }
+      }
+    },
+    "New need": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nevoie nouă"
+          }
+        }
+      }
+    },
+    "Edit need": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Editează nevoia"
+          }
+        }
+      }
+    },
+    "Delete this need?": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ștergi această nevoie?"
+          }
+        }
+      }
+    },
+    "Its gifts and promises stay, without a need.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Darurile și promisiunile ei rămân, fără nevoie."
+          }
+        }
+      }
+    },
+    "Given to myself today": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dăruit mie azi"
+          }
+        }
+      }
+    },
+    "I gave this to myself": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mi l-am dăruit"
+          }
+        }
+      }
+    },
+    "The question": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Întrebarea"
+          }
+        }
+      }
+    },
+    "Answer in the journal": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Răspunde în jurnal"
+          }
+        }
+      }
+    },
+    "Make it a monthly promise": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fă-l promisiune lunară"
+          }
+        }
+      }
+    },
+    "This gift is no longer in your list.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Darul nu mai e în lista ta."
+          }
+        }
+      }
+    },
+    "No need": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fără nevoie"
+          }
+        }
+      }
+    },
+    "New: %@": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nouă: %@"
+          }
+        }
+      }
+    },
+    "What you give yourself. Leave an empty line between paragraphs.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce îți dăruiești. Lasă un rând liber între paragrafe."
+          }
+        }
+      }
+    },
+    "The gift": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Darul"
+          }
+        }
+      }
+    },
+    "e.g. My needs count too.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ex. Și nevoile mele contează."
+          }
+        }
+      }
+    },
+    "What you really give yourself": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce îți dăruiești de fapt"
+          }
+        }
+      }
+    },
+    "A question to answer in the journal": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O întrebare la care să răspunzi în jurnal"
+          }
+        }
+      }
+    },
+    "None": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niciuna"
+          }
+        }
+      }
+    },
+    "Add to a series": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adaugă într-o serie"
+          }
+        }
+      }
+    },
+    "Series name": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Numele seriei"
+          }
+        }
+      }
+    },
+    "A series shows its gift on Today, one a day, a week or a month.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O serie își arată darul pe Azi, câte unul pe zi, pe săptămână sau pe lună."
+          }
+        }
+      }
+    },
+    "Delete gift": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Șterge darul"
+          }
+        }
+      }
+    },
+    "New gift": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dar nou"
+          }
+        }
+      }
+    },
+    "Edit gift": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Editează darul"
+          }
+        }
+      }
+    },
+    "Delete this gift?": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ștergi acest dar?"
+          }
+        }
+      }
+    },
+    "Paste the whole email here": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lipește aici tot emailul"
+          }
+        }
+      }
+    },
+    "Fallow reads it here, on this iPhone. It keeps the need, how it feels, the version for you, what you really give yourself and the question. The rest of the email is not saved.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fallow îl citește aici, pe acest iPhone. Păstrează nevoia, cum se simte, varianta pentru tine, ce îți dăruiești de fapt și întrebarea. Restul emailului nu se salvează."
+          }
+        }
+      }
+    },
+    "e.g. Twelve days of gifts": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ex. Douăsprezece zile de daruri"
+          }
+        }
+      }
+    },
+    "Keep links": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Păstrează linkurile"
+          }
+        }
+      }
+    },
+    "Which series": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "În ce serie"
+          }
+        }
+      }
+    },
+    "Days pasted with the same series name join the same series.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zilele lipite cu același nume de serie intră în aceeași serie."
+          }
+        }
+      }
+    },
+    "“%@” is already in your gifts.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@” e deja printre darurile tale."
+          }
+        }
+      }
+    },
+    "Paste a day": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lipește o zi"
+          }
+        }
+      }
+    },
+    "Read it": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Citește"
+          }
+        }
+      }
+    },
+    "One a day": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unul pe zi"
+          }
+        }
+      }
+    },
+    "One a week": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unul pe săptămână"
+          }
+        }
+      }
+    },
+    "One a month": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unul pe lună"
+          }
+        }
+      }
+    },
+    "Started": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pornită"
+          }
+        }
+      }
+    },
+    "First gift": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Primul dar"
+          }
+        }
+      }
+    },
+    "Reminder on each gift's day": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Memento în ziua fiecărui dar"
+          }
+        }
+      }
+    },
+    "A deleted gift": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un dar șters"
+          }
+        }
+      }
+    },
+    "Add a gift": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adaugă un dar"
+          }
+        }
+      }
+    },
+    "Gifts, in order": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Darurile, în ordine"
+          }
+        }
+      }
+    },
+    "Delete series": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Șterge seria"
+          }
+        }
+      }
+    },
+    "Edit series": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Editează seria"
+          }
+        }
+      }
+    },
+    "Delete this series?": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ștergi această serie?"
+          }
+        }
+      }
+    },
+    "Its gifts stay in your list.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Darurile ei rămân în lista ta."
+          }
+        }
+      }
+    },
+    "e.g. A day that is only mine": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ex. O zi doar a mea"
+          }
+        }
+      }
+    },
+    "From": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De la"
+          }
+        }
+      }
+    },
+    "For %lld months": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Timp de %lld luni"
+          }
+        }
+      }
+    },
+    "On the first Saturday of each month, a reminder that does not show what you wrote.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "În prima sâmbătă a fiecărei luni, un memento care nu arată ce ai scris."
+          }
+        }
+      }
+    },
+    "Kept": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ținută"
+          }
+        }
+      }
+    },
+    "Delete promise": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Șterge promisiunea"
+          }
+        }
+      }
+    },
+    "Edit promise": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Editează promisiunea"
+          }
+        }
+      }
+    },
+    "New promise": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Promisiune nouă"
+          }
+        }
+      }
+    },
+    "Delete this promise?": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ștergi această promisiune?"
+          }
+        }
+      }
+    },
+    "Something that helps": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ceva care ajută"
+          }
+        }
+      }
+    },
+    "e.g. Linden tea with honey": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ex. Ceai de tei cu miere"
+          }
+        }
+      }
+    },
+    "In the box": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "În cutie"
+          }
+        }
+      }
+    },
+    "A tea, a song, a place, a person to call, a film. Whatever helps you on a hard day.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un ceai, o melodie, un loc, un om de sunat, un film. Orice te ajută într-o zi grea."
+          }
+        }
+      }
+    },
+    "Link": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Link"
+          }
+        }
+      }
+    },
+    "A playlist or a photo album link": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un link spre un playlist sau un album foto"
+          }
+        }
+      }
+    },
+    "A few lines from you today, for you on a hard day": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Câteva rânduri scrise azi, pentru tine într-o zi grea"
+          }
+        }
+      }
+    },
+    "A letter to yourself": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O scrisoare pentru tine"
+          }
+        }
+      }
+    },
+    "You prepared this for a day like today.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ai pregătit asta pentru o zi ca azi."
+          }
+        }
+      }
+    },
+    "From you": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De la tine"
+          }
+        }
+      }
+    },
+    "Written %@": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scrisă pe %@"
+          }
+        }
+      }
+    },
+    "Open the link": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deschide linkul"
+          }
+        }
+      }
+    },
+    "%@ · day %lld of %lld": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · ziua %2$lld din %3$lld"
+          }
+        }
+      }
+    },
+    "%@ · this week": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · săptămâna aceasta"
+          }
+        }
+      }
+    },
+    "%@ · this month": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · luna aceasta"
+          }
+        }
+      }
+    },
+    "Open the gift": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deschide darul"
+          }
+        }
+      }
+    },
+    "You prepared something for a day like this.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ai pregătit ceva pentru o zi ca asta."
+          }
+        }
+      }
+    },
+    "Open the box": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deschide cutia"
+          }
+        }
+      }
+    },
+    "This week": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Săptămâna aceasta"
+          }
+        }
+      }
+    },
+    "Which need went hungry this week?": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce nevoie a fost flămândă săptămâna aceasta?"
+          }
+        }
+      }
+    },
+    "A gift for it: %@": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un dar pentru ea: %@"
+          }
+        }
+      }
+    },
+    "Need of the month": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nevoia lunii"
+          }
+        }
+      }
+    },
+    "Choose": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alege"
+          }
+        }
+      }
+    },
+    "Choose the need of the month": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alege nevoia lunii"
+          }
+        }
+      }
+    },
+    "Choose a need to take care of this month. Its gifts show here.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alege o nevoie de care să ai grijă luna aceasta. Darurile ei apar aici."
+          }
+        }
+      }
+    },
+    "A need to take care of this month, with gifts you give yourself. Fallow proposes the one that went hungry most lately.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O nevoie de care să ai grijă luna aceasta, cu daruri pe care ți le faci. Fallow o propune pe cea mai flămândă în ultima vreme."
+          }
+        }
+      }
+    },
+    "Promises to myself, first Saturday, 10:00": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Promisiuni față de mine, prima sâmbătă, 10:00"
+          }
+        }
+      }
+    },
+    "A gift for you": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un dar pentru tine"
+          }
+        }
+      }
+    },
+    "Today's gift is ready in Fallow.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Darul de azi te așteaptă în Fallow."
+          }
+        }
+      }
+    },
+    "A promise to yourself": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O promisiune față de tine"
+          }
+        }
+      }
+    },
+    "This month's promise is waiting for a day.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Promisiunea lunii își așteaptă ziua."
+          }
+        }
+      }
+    },
+    "Gift": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dar"
+          }
+        }
+      }
+    },
+    "%lld gifts given to yourself": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld daruri făcute ție"
+          }
+        }
+      }
+    },
+    "%lld promises to yourself kept": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld promisiuni față de tine ținute"
+          }
+        }
+      }
+    },
+    "The need fed most: %@": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nevoia cea mai hrănită: %@"
+          }
+        }
+      }
+    },
+    "Gifts you give yourself for the needs that matter to you, and a map of which ones went hungry. Find it in Me.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daruri pe care ți le faci pentru nevoile care contează pentru tine și o hartă a celor care au rămas flămânde. O găsești în Eu."
+          }
+        }
+      }
+    },
+    "Next to the intention, a need to take care of, with its gifts and your promises to yourself.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lângă intenție, o nevoie de care să ai grijă, cu darurile ei și promisiunile tale față de tine."
+          }
+        }
+      }
+    },
+    "The Sunday question": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Întrebarea de duminică"
+          }
+        }
+      }
+    },
+    "On Sundays, one tap on Today: which need went hungry this week?": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duminica, o atingere pe Azi: ce nevoie a fost flămândă săptămâna aceasta?"
+          }
+        }
+      }
+    },
+    "Fallow keeps only the parts about you, read on this iPhone, and shows them before saving.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fallow păstrează doar părțile despre tine, citite pe acest iPhone, și ți le arată înainte să le salveze."
+          }
+        }
+      }
+    },
+    "Prepare it on a good day. When you tap Hard on Today, Fallow offers it.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O pregătești într-o zi bună. Când apeși Grea pe Azi, Fallow ți-o oferă."
+          }
+        }
+      }
+    },
+    "When it is all too much: spin and do one small thing. It opens without Face ID, from Today and on the Apple Watch.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Când totul e prea mult: învârte și fă un lucru mic. Se deschide fără Face ID, de pe Azi și pe Apple Watch."
+          }
+        }
+      }
     }
   }
 }

@@ -48,7 +48,7 @@ enum ReminderScheduler {
     static func category(for kind: PlannedReminder.Kind) -> ReminderActions.Category? {
         switch kind {
         case .evening: .line
-        case .morning, .worry, .reflection: .later
+        case .morning, .worry, .reflection, .gift, .promise: .later
         case .friday: .friday
         case .freeFriday: nil
         }
@@ -61,6 +61,8 @@ enum ReminderScheduler {
         case .friday, .freeFriday: "Friday evening"
         case .worry: "Monday worry list"
         case .reflection: "A new month"
+        case .gift: "A gift for you"
+        case .promise: "A promise to yourself"
         }
     }
 
@@ -72,6 +74,8 @@ enum ReminderScheduler {
         case .freeFriday: "Tonight is free. Rest counts too."
         case .worry: "Sort what weighs on you into stone and clay."
         case .reflection: "Look back on last month and choose the next intention."
+        case .gift: "Today's gift is ready in Fallow."
+        case .promise: "This month's promise is waiting for a day."
         }
     }
 }

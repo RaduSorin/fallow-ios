@@ -30,6 +30,10 @@ struct YearSummary: Equatable, Sendable {
     /// Nights in time for the sleep rhythm, and nights read from Health.
     var nightsInTime: Int
     var nightsKnown: Int
+    /// Gifts given to yourself and promises to yourself kept, and the need fed most.
+    var giftsGiven: Int
+    var promisesKept: Int
+    var mostFed: String?
 
     init(_ contents: VaultContents, year: Int, calendar: Calendar = .current) {
         self.year = year
@@ -52,6 +56,11 @@ struct YearSummary: Equatable, Sendable {
         notes = yearNotes.filter { $0.kind != .reflection }.count
         self.plants = plants.values.filter { calendar.component(.year, from: $0) == year }.count
         pauses = contents.pauses.filter { $0.day.hasPrefix(prefix) }.count
+        let book = contents.needsBook
+        giftsGiven = book.given.filter { $0.day.hasPrefix(prefix) }.count
+        promisesKept = book.promises.flatMap { $0.kept.values }.filter { $0.hasPrefix(prefix) }.count
+        let fed = book.map(since: "\(prefix)01-01", until: "\(prefix)12-31").filter { $0.fed > 0 }
+        mostFed = fed.max { ($0.fed, $1.need.title) < ($1.fed, $0.need.title) }?.need.title
 
         var counts: [String: Int] = [:]
         for note in yearNotes where note.kind == .friday && note.fit == .yes {
@@ -90,6 +99,8 @@ struct YearSummary: Equatable, Sendable {
         lines.append("Notes written: \(notes)")
         lines.append("Herbarium plants earned: \(plants)")
         if pauses > 0 { lines.append("Two-minute breathing pauses taken: \(pauses)") }
+        if giftsGiven > 0 { lines.append("Gifts given to oneself: \(giftsGiven)") }
+        if promisesKept > 0 { lines.append("Monthly promises to oneself kept: \(promisesKept)") }
         if !helped.isEmpty {
             lines.append("Exercises that fitted most often: " + helped.map { "\($0.title) (\($0.yes)×)" }.joined(separator: ", "))
         }
