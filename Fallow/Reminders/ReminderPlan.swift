@@ -5,7 +5,8 @@ import Foundation
 struct PlannedReminder: Equatable, Sendable {
     enum Kind: String, Sendable {
         /// `freeFriday`: a planned month's Friday left free (no exercise, no theme).
-        case morning, evening, friday, freeFriday, worry, reflection
+        /// `gift`: a series' gift day. `promise`: a month whose promise to yourself is not kept yet.
+        case morning, evening, friday, freeFriday, worry, reflection, gift, promise
     }
 
     var id: String
@@ -21,6 +22,10 @@ enum ReminderPlan {
     /// The month's reflection: the evening of the first Monday, so it does not arrive together
     /// with the worry list at 8:30.
     static let reflectionMinutes = 20 * 60
+    /// Promises to yourself: the first Saturday of the month, in the morning.
+    static let promiseMinutes = 10 * 60
+    /// At most this many series reminders wait at once (iOS keeps 64 of all kinds).
+    static let giftReminderLimit = 14
 
     static func reminders(for contents: VaultContents, now: Date, calendar: Calendar = .current) -> [PlannedReminder] {
         let settings = contents.settings
@@ -69,7 +74,42 @@ enum ReminderPlan {
                 out.append(.init(id: "reflection-\(month)", kind: .reflection, components: components, repeats: false))
             }
         }
+        // A series' gift days still ahead, the nearest first.
+        var gifts: [(day: String, reminder: PlannedReminder)] = []
+        for series in contents.needs?.series ?? [] {
+            guard let minutes = series.reminder else { continue }
+            for day in series.days(calendar: calendar) {
+                guard day > todayKey || (day == todayKey && nowMinutes < minutes), var components = dayParts(day) else { continue }
+                components.hour = minutes / 60
+                components.minute = minutes % 60
+                gifts.append((day, .init(id: "gift-\(series.id)-\(day)", kind: .gift, components: components, repeats: false)))
+            }
+        }
+        out += gifts.sorted { $0.day < $1.day }.prefix(giftReminderLimit).map { $0.reminder }
+
+        if settings.promiseReminder, let promises = contents.needs?.promises, !promises.isEmpty {
+            for month in [thisMonth, thisMonth.next, thisMonth.next.next] {
+                let open = promises.filter { $0.covers(month) && $0.kept[month.description] == nil }
+                guard !open.isEmpty, let saturday = firstWeekday(7, of: month, calendar: calendar) else { continue }
+                let key = DayKey.string(saturday, calendar: calendar)
+                guard key > todayKey || (key == todayKey && nowMinutes < promiseMinutes),
+                      var components = dayParts(key) else { continue }
+                components.hour = promiseMinutes / 60
+                components.minute = promiseMinutes % 60
+                out.append(.init(id: "promise-\(month)", kind: .promise, components: components, repeats: false))
+            }
+        }
         return out
+    }
+
+    /// The first day of a month that falls on a weekday (1 Sunday … 7 Saturday).
+    static func firstWeekday(_ weekday: Int, of month: MonthID, calendar: Calendar = .current) -> Date? {
+        let start = month.firstDay(calendar: calendar)
+        for offset in 0..<7 {
+            guard let day = calendar.date(byAdding: .day, value: offset, to: start) else { continue }
+            if calendar.component(.weekday, from: day) == weekday { return day }
+        }
+        return nil
     }
 
     static func firstMonday(of month: MonthID, calendar: Calendar = .current) -> Date? {

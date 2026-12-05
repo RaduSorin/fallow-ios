@@ -102,7 +102,7 @@ struct MainTabs: View {
                 guard let route else { return }
                 // Claude is a tab only once it is set up; until then it lives in Me.
                 selection = visibleTabs.contains(route.tab) ? route.tab : .me
-                if route == .today || route == .exercise || route == .claude { router.pending = nil }
+                if route == .today || route == .exercise || route == .claude || route == .promise { router.pending = nil }
             }
     }
 

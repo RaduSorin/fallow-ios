@@ -74,6 +74,7 @@ targets:
     sources:
       - FallowWatch/App
       - FallowWatch/Common
+      - Shared/AngerWheel.swift
       - Shared/DayKey.swift
       - Shared/Inbox.swift
       - Shared/ReminderActions.swift

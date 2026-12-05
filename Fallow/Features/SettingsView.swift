@@ -38,6 +38,16 @@ struct SettingsView: View {
                     Label { Text("My exercises") } icon: { Image(systemName: "books.vertical") }
                 }
                 NavigationLink {
+                    NeedsView()
+                } label: {
+                    Label { Text("My needs") } icon: { Image(systemName: "leaf") }
+                }
+                NavigationLink {
+                    WheelEditor()
+                } label: {
+                    Label { Text("Anger wheel") } icon: { Image(systemName: "circle.circle") }
+                }
+                NavigationLink {
                     JournalView()
                 } label: {
                     Label { Text("Journal") } icon: { Image(systemName: "book.closed") }
@@ -63,6 +73,7 @@ struct SettingsView: View {
                 Toggle(isOn: settingBinding(\.fridayReminder)) { Text("Friday evening, 20:00") }
                 Toggle(isOn: settingBinding(\.worryReminder)) { Text("Monday worry list, 8:30") }
                 Toggle(isOn: settingBinding(\.reflectionReminder)) { Text("Monthly reflection, first Monday, 20:00") }
+                Toggle(isOn: settingBinding(\.promiseReminder)) { Text("Promises to myself, first Saturday, 10:00") }
             } header: {
                 Text("Reminders")
             } footer: {

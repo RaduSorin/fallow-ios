@@ -213,10 +213,19 @@ private struct YearCover: View {
                 stat(summary.notes, Text("notes"))
                 stat(summary.plants, Text("plants"))
             }
-            if summary.pauses > 0 || summary.nightsKnown > 0 {
+            if summary.pauses > 0 || summary.nightsKnown > 0 || summary.giftsGiven > 0 || summary.promisesKept > 0 {
                 VStack(alignment: .leading, spacing: 4) {
                     if summary.pauses > 0 {
                         Text("\(summary.pauses) times two minutes of breathing")
+                    }
+                    if summary.giftsGiven > 0 {
+                        Text("\(summary.giftsGiven) gifts given to yourself")
+                    }
+                    if summary.promisesKept > 0 {
+                        Text("\(summary.promisesKept) promises to yourself kept")
+                    }
+                    if let need = summary.mostFed {
+                        Text("The need fed most: \(need)")
                     }
                     if summary.nightsKnown > 0 {
                         Text("\(summary.nightsInTime) of \(summary.nightsKnown) nights asleep in time")

@@ -634,6 +634,126 @@
           }
         }
       }
+    },
+    "A glass of water": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un pahar cu apă"
+          }
+        }
+      }
+    },
+    "A breath of fresh air": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O gură de aer"
+          }
+        }
+      }
+    },
+    "A short walk": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O plimbare scurtă"
+          }
+        }
+      }
+    },
+    "A square of chocolate": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O pătrățică de ciocolată"
+          }
+        }
+      }
+    },
+    "Cold water on your wrists": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apă rece pe încheieturi"
+          }
+        }
+      }
+    },
+    "Name five things you can see": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Numește cinci lucruri pe care le vezi"
+          }
+        }
+      }
+    },
+    "Ten slow breaths": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zece respirații lente"
+          }
+        }
+      }
+    },
+    "Stretch your shoulders": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Întinde-ți umerii"
+          }
+        }
+      }
+    },
+    "Put on one song": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pune o melodie"
+          }
+        }
+      }
+    },
+    "Leave the room for five minutes": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ieși din cameră cinci minute"
+          }
+        }
+      }
+    },
+    "Anger wheel": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Roata furiei"
+          }
+        }
+      }
+    },
+    "Spin": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Învârte"
+          }
+        }
+      }
     }
   }
 }

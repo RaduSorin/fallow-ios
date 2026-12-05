@@ -59,6 +59,18 @@ struct TwoMinutesIntent: AppIntent {
     }
 }
 
+/// Opens the anger wheel straight away, without Face ID.
+struct AngerWheelIntent: AppIntent {
+    static let title: LocalizedStringResource = "Anger wheel"
+    static var description: IntentDescription { IntentDescription("Spin for one small thing that helps when everything is too much. No Face ID needed.") }
+    static let openAppWhenRun = true
+
+    func perform() async throws -> some IntentResult {
+        PendingRoute.set(AngerWheel.route)
+        return .result()
+    }
+}
+
 /// Opens Fallow on the Claude tab (after Face ID).
 struct TalkToClaudeIntent: AppIntent {
     static let title: LocalizedStringResource = "Talk to Claude"

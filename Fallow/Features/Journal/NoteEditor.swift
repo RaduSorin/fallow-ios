@@ -21,6 +21,14 @@ struct NoteEditor: View {
     var body: some View {
         NavigationStack {
             Form {
+                if draft.kind == .gift, let question = draft.title, !question.isEmpty {
+                    Section {
+                        Text(question).font(.notebookTitle(.title3))
+                    } header: {
+                        Text("The question")
+                    }
+                }
+
                 if draft.kind == .friday {
                     if let title = draft.title, !title.isEmpty {
                         Section {
@@ -205,6 +213,7 @@ struct NoteRow: View {
                     case .free: Text("Note")
                     case .worry: Text("Worry list")
                     case .reflection: Text("Reflection")
+                    case .gift: Text("Gift")
                     }
                 }
                 .font(.specimenLabel)
@@ -228,7 +237,7 @@ struct NoteRow: View {
                         .foregroundStyle(fit == .no ? Theme.inkMuted : Theme.moss)
                 }
             }
-            if let title = note.title, !title.isEmpty, note.kind == .friday {
+            if let title = note.title, !title.isEmpty, note.kind == .friday || note.kind == .gift {
                 Text(title).font(.notebookTitle(.headline))
             }
             if !note.text.isEmpty {

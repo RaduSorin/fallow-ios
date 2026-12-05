@@ -33,10 +33,10 @@ struct LockView: View {
         .background(Theme.paper)
         .task(id: scenePhase) {
             // Ask for Face ID only once the app is really on screen, and not when it opened for
-            // "Two minutes", which needs none.
+            // "Two minutes" or the anger wheel, which need none.
             guard scenePhase == .active else { return }
             try? await Task.sleep(for: .milliseconds(350))
-            guard !Task.isCancelled, !PauseCenter.shared.isShowing else { return }
+            guard !Task.isCancelled, !PauseCenter.shared.isShowing, !WheelCenter.shared.isShowing else { return }
             await unlock()
         }
     }

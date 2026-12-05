@@ -87,6 +87,14 @@ private struct TodayContent: View {
                         .frame(maxWidth: .infinity)
                 }
                 .accessibilityLabel(Text("Breathe"))
+                NavigationLink {
+                    WatchWheelView()
+                } label: {
+                    Label("Anger wheel", systemImage: "circle.circle")
+                        .labelStyle(.iconOnly)
+                        .frame(maxWidth: .infinity)
+                }
+                .accessibilityLabel(Text("Anger wheel"))
             }
             .tint(WatchPalette.mossDeep)
 

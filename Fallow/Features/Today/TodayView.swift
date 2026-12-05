@@ -70,12 +70,17 @@ struct TodayView: View {
                 }
             }
 
+            SeriesTodayCards()
+
             todayHint
 
             MoodCard()
 
+            CareBoxOffer()
+
             if Calendar.current.component(.weekday, from: .now) == 1 {
                 SundayLetterCard()
+                HungryNeedCard()
             }
 
             RhythmsCard()
@@ -159,13 +164,19 @@ struct TodayView: View {
         let week = vault.contents?.pausesThisWeek() ?? []
         return NotebookCard {
             SpecimenLabel(text: "Two minutes")
-            Text("For a hard moment: two minutes of breathing, then one tap for how it went.")
+            Text("For a hard moment: two minutes of breathing, or the anger wheel for one small thing that helps.")
                 .foregroundStyle(Theme.inkMuted)
             Button {
                 TwoMinutesHint().invalidate(reason: .actionPerformed)
                 PauseCenter.shared.isShowing = true
             } label: {
                 Label { Text("Breathe for two minutes") } icon: { Image(systemName: "wind") }
+            }
+            .buttonStyle(.fallowSecondary)
+            Button {
+                WheelCenter.shared.isShowing = true
+            } label: {
+                Label { Text("Spin the anger wheel") } icon: { Image(systemName: "circle.circle") }
             }
             .buttonStyle(.fallowSecondary)
             if !week.isEmpty {

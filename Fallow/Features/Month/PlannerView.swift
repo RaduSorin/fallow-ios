@@ -7,6 +7,8 @@ struct PlannerView: View {
     @State private var draft: MonthPlan
     @State private var failed = false
     @State private var proposedOnce = false
+    /// The month's need ("" for none), saved with the plan.
+    @State private var needChoice = ""
 
     private var bank: [Exercise] { vault.contents?.sortedExercises ?? [] }
 
@@ -35,6 +37,19 @@ struct PlannerView: View {
                     Text("Intention")
                 } footer: {
                     Text("One sentence you will see every day this month.")
+                }
+
+                Section {
+                    Picker(selection: $needChoice) {
+                        Text("None").tag("")
+                        ForEach(vault.contents?.needsBook.allNeeds ?? []) { need in
+                            Text(need.title).tag(need.id)
+                        }
+                    } label: {
+                        Text("Need of the month")
+                    }
+                } footer: {
+                    Text("A need to take care of this month, with gifts you give yourself. Fallow proposes the one that went hungry most lately.")
                 }
 
                 Section {
@@ -138,6 +153,13 @@ struct PlannerView: View {
             }
         }
         .onAppear {
+            if let book = vault.contents?.needsBook, needChoice.isEmpty {
+                needChoice = book.monthNeeds[draft.id.description]
+                    ?? (vault.contents?.plan(for: draft.id) == nil ? book.proposedNeed()?.id : nil)
+                    ?? ""
+            }
+        }
+        .onAppear {
             // A month planned for the first time starts with its Fridays filled from the bank,
             // like Răgaz did. Each one can still be changed or cleared.
             guard !proposedOnce, vault.contents?.plan(for: draft.id) == nil,
@@ -164,7 +186,11 @@ struct PlannerView: View {
         plan.savedAt = .now
         if plan.plannedAt == nil { plan.plannedAt = plan.savedAt }
         do {
-            try vault.update { $0.save(plan) }
+            let need = needChoice.isEmpty ? nil : needChoice
+            try vault.update {
+                $0.save(plan)
+                $0.updateNeeds { $0.setMonthNeed(need, for: plan.id) }
+            }
             dismiss()
         } catch {
             failed = true

@@ -19,6 +19,8 @@ struct MonthView: View {
 
             intention
 
+            MonthNeedCard(month: month)
+
             if let plan, !plan.fridays.isEmpty {
                 fridays(plan)
             }
