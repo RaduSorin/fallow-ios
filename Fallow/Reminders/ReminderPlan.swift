@@ -6,7 +6,8 @@ struct PlannedReminder: Equatable, Sendable {
     enum Kind: String, Sendable {
         /// `freeFriday`: a planned month's Friday left free (no exercise, no theme).
         /// `gift`: a series' gift day. `promise`: a month whose promise to yourself is not kept yet.
-        case morning, evening, friday, freeFriday, worry, reflection, gift, promise
+        /// `yearly`: the day of a gift that comes every year; `yearlyAhead`: a few days before it.
+        case morning, evening, friday, freeFriday, worry, reflection, gift, promise, yearly, yearlyAhead
     }
 
     var id: String
@@ -97,6 +98,26 @@ enum ReminderPlan {
                 components.hour = promiseMinutes / 60
                 components.minute = promiseMinutes % 60
                 out.append(.init(id: "promise-\(month)", kind: .promise, components: components, repeats: false))
+            }
+        }
+
+        // Gifts that come every year: on the day, and the chosen days before, while not given yet.
+        for gift in contents.needs?.yearly ?? [] {
+            guard let minutes = gift.reminder else { continue }
+            for year in [thisMonth.year, thisMonth.year + 1] {
+                guard !gift.wasKept(in: year), let key = gift.dayKey(in: year, calendar: calendar),
+                      let date = gift.date(in: year, calendar: calendar) else { continue }
+                var days: [(id: String, kind: PlannedReminder.Kind, key: String)] = [("yearly-\(gift.id)-\(year)", .yearly, key)]
+                if gift.ahead > 0, let before = calendar.date(byAdding: .day, value: -gift.ahead, to: date) {
+                    days.append(("yearly-ahead-\(gift.id)-\(year)", .yearlyAhead, DayKey.string(before, calendar: calendar)))
+                }
+                for day in days {
+                    guard day.key > todayKey || (day.key == todayKey && nowMinutes < minutes),
+                          var components = dayParts(day.key) else { continue }
+                    components.hour = minutes / 60
+                    components.minute = minutes % 60
+                    out.append(.init(id: day.id, kind: day.kind, components: components, repeats: false))
+                }
             }
         }
         return out

@@ -19,6 +19,13 @@ enum WhatsNew {
     }
 
     static let editions: [Edition] = [
+        Edition(id: "2026-12-c", shipped: "2026-12-05", items: [
+            Item(symbol: "calendar.badge.clock", title: "Every year", text: "In My needs: a gift you give yourself once a year, on the same day, with a reminder on the day and, if you want, a few days before."),
+            Item(symbol: "slider.horizontal.3", title: "A calmer Today", text: "Two minutes, the anger wheel and the worry list share one card. Choose which cards Today shows, at the bottom of Today or in Me."),
+            Item(symbol: "timer", title: "Lock after a while", text: "In Me you can let Fallow stay open for 1 or 5 minutes after you leave it, so a quick switch does not ask for Face ID again."),
+            Item(symbol: "quote.bubble", title: "Claude keeps the thread", text: "If you leave Fallow while Claude is answering, the answer is saved after Face ID. What you were writing to Claude waits for you too."),
+            Item(symbol: "textformat.size", title: "Larger text on the wheel", text: "The anger wheel's words follow the iPhone's text size."),
+        ]),
         Edition(id: "2026-12-b", shipped: "2026-12-05", items: [
             Item(symbol: "leaf", title: "My needs", text: "Gifts you give yourself for the needs that matter to you, and a map of which ones went hungry. Find it in Me."),
             Item(symbol: "calendar", title: "Need of the month", text: "Next to the intention, a need to take care of, with its gifts and your promises to yourself."),

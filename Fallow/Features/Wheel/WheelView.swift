@@ -15,6 +15,8 @@ struct WheelView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(Vault.self) private var vault
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    /// The wheel grows with larger text, as far as the screen allows.
+    @ScaledMetric(relativeTo: .body) private var discSize: CGFloat = 300
 
     @State private var angle: Double = 0
     @State private var chosen: Int?
@@ -38,7 +40,7 @@ struct WheelView: View {
                     ZStack(alignment: .top) {
                         WheelDisc(slices: slices, highlighted: spinning ? nil : chosen)
                             .rotationEffect(.degrees(angle))
-                            .frame(width: 300, height: 300)
+                            .frame(width: min(discSize, 350), height: min(discSize, 350))
                             .padding(.top, 14)
                         Image(systemName: "arrowtriangle.down.fill")
                             .font(.title2)
@@ -132,8 +134,11 @@ struct WheelView: View {
 struct WheelDisc: View {
     let slices: [String]
     var highlighted: Int?
+    /// The words follow the iPhone's text size, up to what still fits in a slice.
+    @ScaledMetric(relativeTo: .caption) private var labelSize: CGFloat = 11.5
 
     var body: some View {
+        let fontSize = min(labelSize * (slices.count > 10 ? 0.87 : 1), slices.count > 10 ? 14 : 16)
         Canvas { context, size in
             let count = max(slices.count, 1)
             let radius = min(size.width, size.height) / 2
@@ -155,10 +160,11 @@ struct WheelDisc: View {
                 label.translateBy(x: center.x, y: center.y)
                 label.rotate(by: .radians(start + step / 2))
                 let text = Text(slices[index])
-                    .font(.system(size: count > 10 ? 10 : 11.5, weight: .semibold))
+                    .font(.system(size: fontSize, weight: .semibold))
                     .foregroundStyle(index == highlighted ? Theme.onMoss : Theme.ink)
                 let resolved = label.resolve(text)
-                label.draw(resolved, in: CGRect(x: radius * 0.24, y: -9, width: radius * 0.72, height: 18))
+                let height = fontSize * 1.6
+                label.draw(resolved, in: CGRect(x: radius * 0.24, y: -height / 2, width: radius * 0.72, height: height))
             }
             context.fill(Path(ellipseIn: CGRect(x: center.x - 14, y: center.y - 14, width: 28, height: 28)), with: .color(Theme.card))
             context.stroke(Path(ellipseIn: CGRect(x: center.x - 14, y: center.y - 14, width: 28, height: 28)), with: .color(Theme.cardBorder), lineWidth: 1)

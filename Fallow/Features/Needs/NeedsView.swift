@@ -16,6 +16,7 @@ struct NeedsView: View {
     @State private var editingNeed: Need?
     @State private var editingSeries: GiftSeries?
     @State private var editingPromise: GiftPromise?
+    @State private var editingYearly: YearlyGift?
     @State private var pasting = false
     @State private var importing = false
     @State private var importMessage: LocalizedStringResource?
@@ -59,6 +60,8 @@ struct NeedsView: View {
             seriesCard
 
             promisesCard
+
+            YearlyCard(editing: $editingYearly)
 
             NotebookCard {
                 SpecimenLabel(text: "A box for a hard day")
@@ -114,6 +117,11 @@ struct NeedsView: View {
                     } label: {
                         Label { Text("New promise to myself") } icon: { Image(systemName: "envelope") }
                     }
+                    Button {
+                        editingYearly = YearlyEditor.blank()
+                    } label: {
+                        Label { Text("New yearly gift") } icon: { Image(systemName: "calendar.badge.clock") }
+                    }
                 } label: {
                     Image(systemName: "plus")
                 }
@@ -131,6 +139,9 @@ struct NeedsView: View {
         }
         .sheet(item: $editingPromise) { promise in
             PromiseEditor(promise: promise)
+        }
+        .sheet(item: $editingYearly) { gift in
+            YearlyEditor(gift: gift)
         }
         .sheet(isPresented: $pasting) {
             PasteGiftView()

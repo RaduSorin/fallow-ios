@@ -122,6 +122,8 @@ struct VaultSettings: Codable, Equatable, Sendable {
     var healthSleep = false
     /// The first Saturday of a month, 10:00, while a promise to yourself is not kept that month.
     var promiseReminder = true
+    /// Cards the person took off Today (`TodayCard` raw values). Empty: all of them show.
+    var todayHidden: [String] = []
 
     init() {}
 
@@ -139,6 +141,7 @@ struct VaultSettings: Codable, Equatable, Sendable {
         watchExerciseSteps = try c.decodeIfPresent(Bool.self, forKey: .watchExerciseSteps) ?? false
         healthSleep = try c.decodeIfPresent(Bool.self, forKey: .healthSleep) ?? false
         promiseReminder = try c.decodeIfPresent(Bool.self, forKey: .promiseReminder) ?? true
+        todayHidden = try c.decodeIfPresent([String].self, forKey: .todayHidden) ?? []
     }
 
     static func minutes(from date: Date, calendar: Calendar = .current) -> Int {

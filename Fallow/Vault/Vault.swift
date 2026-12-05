@@ -26,6 +26,9 @@ final class Vault {
     @ObservationIgnored var onChange: ((VaultContents) -> Void)?
     /// Called after "Erase everything" (the app removes reminders, widgets and the Claude sign-in).
     @ObservationIgnored var onErase: (() -> Void)?
+    /// Changes that arrived while the vault was locked (Claude's answer finishing after Fallow
+    /// left the screen). They are kept in memory and saved at the next unlock.
+    @ObservationIgnored private var waiting: [(inout VaultContents) -> Void] = []
 
     init(keyStore: any VaultKeyStore, fileURL: URL, photos: PhotoStore? = nil) {
         self.keyStore = keyStore
@@ -79,6 +82,8 @@ final class Vault {
             let decoded = try VaultCoding.decoder.decode(VaultContents.self, from: plain)
             // Opening counts as a visit; new plants (or a new herbarium) are saved right away.
             var opened = decoded
+            for change in waiting { change(&opened) }
+            waiting = []
             opened.checkHerbarium(visit: true)
             if opened != decoded { try? write(opened, key: loaded) }
             contents = opened
@@ -110,12 +115,23 @@ final class Vault {
         onChange?(next)
     }
 
+    /// For work that ends after Fallow may have locked, such as Claude's answer: saved now when the
+    /// vault is open, otherwise at the next unlock (as long as the app was not closed meanwhile).
+    func updateWhenOpen(_ change: @escaping (inout VaultContents) -> Void) {
+        if state == .unlocked, (try? update(change)) != nil { return }
+        waiting.append(change)
+    }
+
+    /// How many changes wait for the next unlock.
+    var waitingChanges: Int { waiting.count }
+
     /// Deletes the key and the file. Nothing can be recovered afterwards.
     func eraseEverything() throws {
         try keyStore.deleteKey()
         try? FileManager.default.removeItem(at: fileURL)
         SharedStore.eraseAll()
         photos.deleteAll()
+        waiting = []
         key = nil
         contents = nil
         state = .notSetUp

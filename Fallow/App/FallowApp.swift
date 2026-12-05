@@ -10,6 +10,8 @@ struct FallowApp: App {
     @State private var run: ExerciseRun
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @Environment(\.scenePhase) private var scenePhase
+    /// When Fallow last left the screen, for the lock delay chosen in Me.
+    @State private var leftAt: Date?
 
     init() {
         Theme.applyBarAppearance()
@@ -31,11 +33,7 @@ struct FallowApp: App {
                 run.showStepsOnWatch = contents.settings.watchExerciseSteps
             }
             guard !testing else { return }
-            Task.detached {
-                // The permission prompt shows only the first time.
-                await ReminderScheduler.requestPermission()
-                await ReminderScheduler.reschedule(contents)
-            }
+            Task.detached { await ReminderQueue.shared.submit(contents) }
         }
         vault.onErase = {
             // Nothing of the old journal may keep showing: reminders, widgets, the Claude sign-in.
@@ -44,7 +42,7 @@ struct FallowApp: App {
             WidgetCenter.shared.reloadAllTimelines()
             // The watch forgets its copy too (the App Group is already empty).
             WatchBridge.shared.sendCurrent()
-            Task.detached { await ReminderScheduler.removeAll() }
+            Task.detached { await ReminderQueue.shared.removeAll() }
         }
         _vault = State(initialValue: vault)
         _backup = State(initialValue: backup)
@@ -99,11 +97,21 @@ struct FallowApp: App {
                 }
         }
         .onChange(of: scenePhase) { _, phase in
+            // Lock when the app leaves the screen, at once or after the time chosen in Me.
+            if phase == .active {
+                if LockDelay.current.shouldLock(leftAt: leftAt) {
+                    vault.lock()
+                } else if leftAt != nil, vault.state == .unlocked {
+                    // Still open: take in what widgets and Siri left meanwhile.
+                    SharedBridge.drain(into: vault)
+                }
+                leftAt = nil
+            }
             // The App Switcher shows a leaf, not the journal.
             if phase == .active { PrivacyShield.shared.hide() } else { PrivacyShield.shared.show() }
-            // Lock as soon as the app leaves the screen.
             if phase == .background {
-                vault.lock()
+                if leftAt == nil { leftAt = .now }
+                if LockDelay.current == .immediately { vault.lock() }
                 // Ask iOS for a few seconds, so the last change still reaches iCloud
                 // before the app is suspended.
                 let work = BackgroundWork.begin("Fallow backup")

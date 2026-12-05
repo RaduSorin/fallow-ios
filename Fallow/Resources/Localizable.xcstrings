@@ -8411,6 +8411,504 @@
           }
         }
       }
+    },
+    "%@ · given this year": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · dăruit anul acesta"
+          }
+        }
+      }
+    },
+    "%lld days before": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cu %lld zile înainte"
+          }
+        }
+      }
+    },
+    "1 day before": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cu o zi înainte"
+          }
+        }
+      }
+    },
+    "A calmer Today": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un Azi mai liniștit"
+          }
+        }
+      }
+    },
+    "A month before": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cu o lună înainte"
+          }
+        }
+      }
+    },
+    "A reminder that does not show what you wrote. The one before leaves time to plan.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un memento care nu arată ce ai scris. Cel de dinainte îți lasă timp să plănuiești."
+          }
+        }
+      }
+    },
+    "A week before": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cu o săptămână înainte"
+          }
+        }
+      }
+    },
+    "After 1 minute": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "După 1 minut"
+          }
+        }
+      }
+    },
+    "After 5 minutes": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "După 5 minute"
+          }
+        }
+      }
+    },
+    "Also before": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Și înainte"
+          }
+        }
+      }
+    },
+    "Choose what Today shows": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alege ce arată Azi"
+          }
+        }
+      }
+    },
+    "Claude keeps the thread": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude nu pierde firul"
+          }
+        }
+      }
+    },
+    "Delete this yearly gift?": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ștergi acest dar anual?"
+          }
+        }
+      }
+    },
+    "Delete yearly gift": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Șterge darul anual"
+          }
+        }
+      }
+    },
+    "Edit yearly gift": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schimbă darul anual"
+          }
+        }
+      }
+    },
+    "Every year": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "În fiecare an"
+          }
+        }
+      }
+    },
+    "Every year on": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "În fiecare an pe"
+          }
+        }
+      }
+    },
+    "Every year · in %lld days": {
+      "localizations": {
+        "ro": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "În fiecare an · peste %lld zi"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "În fiecare an · peste %lld zile"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "În fiecare an · peste %lld de zile"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Every year · today": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "În fiecare an · azi"
+          }
+        }
+      }
+    },
+    "Every year · tomorrow": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "În fiecare an · mâine"
+          }
+        }
+      }
+    },
+    "For a hard moment": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pentru un moment greu"
+          }
+        }
+      }
+    },
+    "Given": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dăruit"
+          }
+        }
+      }
+    },
+    "Given to myself this year": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dăruit mie anul acesta"
+          }
+        }
+      }
+    },
+    "If you leave Fallow while Claude is answering, the answer is saved after Face ID. What you were writing to Claude waits for you too.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dacă ieși din Fallow cât Claude răspunde, răspunsul se salvează după Face ID. Te așteaptă și ce începuseși să-i scrii lui Claude."
+          }
+        }
+      }
+    },
+    "Immediately": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imediat"
+          }
+        }
+      }
+    },
+    "In Me you can let Fallow stay open for 1 or 5 minutes after you leave it, so a quick switch does not ask for Face ID again.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "În Eu poți lăsa Fallow deschis 1 sau 5 minute după ce ieși, ca o trecere rapidă în altă aplicație să nu mai ceară Face ID."
+          }
+        }
+      }
+    },
+    "In My needs: a gift you give yourself once a year, on the same day, with a reminder on the day and, if you want, a few days before.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "În Nevoile mele: un dar pe care ți-l faci o dată pe an, în aceeași zi, cu un memento în ziua lui și, dacă vrei, cu câteva zile înainte."
+          }
+        }
+      }
+    },
+    "Larger text on the wheel": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Text mai mare pe roată"
+          }
+        }
+      }
+    },
+    "Lock after a while": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Încuiere după un timp"
+          }
+        }
+      }
+    },
+    "Lock when I leave Fallow": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Încuie când ies din Fallow"
+          }
+        }
+      }
+    },
+    "Make room for it in the days ahead.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fă-i loc în zilele care vin."
+          }
+        }
+      }
+    },
+    "New yearly gift": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dar anual nou"
+          }
+        }
+      }
+    },
+    "Once a year": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O dată pe an"
+          }
+        }
+      }
+    },
+    "Only on the day": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doar în ziua lui"
+          }
+        }
+      }
+    },
+    "Only the day and month count; it comes back every year.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contează doar ziua și luna; revine în fiecare an."
+          }
+        }
+      }
+    },
+    "Remind me": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Amintește-mi"
+          }
+        }
+      }
+    },
+    "Something you give yourself once a year, on the same day: a trip, a day at the spa, a letter to yourself on your birthday.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ceva ce îți dăruiești o dată pe an, în aceeași zi: o călătorie, o zi la spa, o scrisoare către tine de ziua ta."
+          }
+        }
+      }
+    },
+    "Sunday letter and the week's need": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scrisoarea de duminică și nevoia săptămânii"
+          }
+        }
+      }
+    },
+    "The anger wheel's words follow the iPhone's text size.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuvintele de pe roata furiei urmează mărimea textului din iPhone."
+          }
+        }
+      }
+    },
+    "The month's intention, tonight's Friday, the day's gifts and your notes always show. Nothing is deleted when a card is off, and reminders stay as they are.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intenția lunii, vinerea din seara asta, darurile zilei și notițele tale apar mereu. Nu se șterge nimic când un card e oprit, iar mementourile rămân la fel."
+          }
+        }
+      }
+    },
+    "Today is the day you keep for yourself every year.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Azi e ziua pe care ți-o păstrezi în fiecare an."
+          }
+        }
+      }
+    },
+    "Two minutes and the anger wheel": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Două minute și roata furiei"
+          }
+        }
+      }
+    },
+    "Two minutes this week: %lld": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Două minute săptămâna aceasta: %lld"
+          }
+        }
+      }
+    },
+    "Two minutes, the anger wheel and the worry list share one card. Choose which cards Today shows, at the bottom of Today or in Me.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Două minute, roata furiei și lista de griji stau într-un singur card. Alege ce carduri arată Azi, jos pe Azi sau în Eu."
+          }
+        }
+      }
+    },
+    "Two weeks before": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cu două săptămâni înainte"
+          }
+        }
+      }
+    },
+    "With a delay, coming back soon after does not ask for Face ID again; the App Switcher still shows only a leaf. If you turn off the iPhone passcode, iOS removes this key and the journal on this iPhone can no longer be opened. The iCloud backup can bring it back.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cu o întârziere, dacă revii repede nu ți se mai cere Face ID; în lista de aplicații se vede tot doar o frunză. Dacă scoți codul iPhone-ului, iOS șterge această cheie și jurnalul de pe acest iPhone nu se mai poate deschide. Backupul din iCloud îl poate aduce înapoi."
+          }
+        }
+      }
+    },
+    "Your yearly gift to yourself is coming soon. Make room for it.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Darul tău de o dată pe an se apropie. Fă-i loc."
+          }
+        }
+      }
+    },
+    "e.g. A day at the sea, only for me": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ex. O zi la mare, doar pentru mine"
+          }
+        }
+      }
     }
   }
 }
