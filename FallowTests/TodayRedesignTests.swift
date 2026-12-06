@@ -72,7 +72,8 @@ struct TodayRedesignTests {
         #expect(changed)
         #expect(contents.mood(on: "2026-12-01") == .good)
         #expect(contents.mood(on: "2026-12-02") == .soSo)
-        #expect(!contents.applyHealthMoods(["2026-12-02": .good]))
+        let again = contents.applyHealthMoods(["2026-12-02": .good])
+        #expect(!again)
     }
 
     @Test func olderSettingsDecodeWithTheNewSwitchesOff() throws {
@@ -90,10 +91,12 @@ struct TodayRedesignTests {
         var contents = VaultContents(createdAt: .now, settings: VaultSettings())
         contents.save(Note(date: "2026-12-06", month: december, kind: .free, title: "Scrisoarea de duminică", text: "**Draga mea,**"))
         contents.save(Note(date: "2026-12-06", month: december, kind: .free, title: "Mine", text: "**keep**"))
-        #expect(contents.cleanKeptLetters())
+        let cleaned = contents.cleanKeptLetters()
+        #expect(cleaned)
         #expect(contents.notes.contains { $0.text == "Draga mea," })
         #expect(contents.notes.contains { $0.text == "**keep**" })
-        #expect(!contents.cleanKeptLetters())
+        let cleanedAgain = contents.cleanKeptLetters()
+        #expect(!cleanedAgain)
     }
 
     @Test func theNewestLetterAndWhetherItWasOpened() {
