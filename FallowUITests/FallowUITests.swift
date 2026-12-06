@@ -136,6 +136,7 @@ final class FallowUITests: XCTestCase {
     func testWritingANoteShowsItToday() {
         launch()
         finishSetup()
+        tab("Month").tap()
         let write = app.buttons["Write a note"]
         scrollTo(write)
         write.tap()
@@ -150,6 +151,7 @@ final class FallowUITests: XCTestCase {
     func testANoteBeingWrittenComesBackAfterLeavingTheApp() {
         launch()
         finishSetup()
+        tab("Month").tap()
         let write = app.buttons["Write a note"]
         scrollTo(write)
         write.tap()
@@ -170,7 +172,7 @@ final class FallowUITests: XCTestCase {
     func testARhythmIsTickedForToday() {
         launch()
         finishSetup()
-        app.buttons["Add"].firstMatch.tap()
+        app.buttons["habits.edit"].tap()
         type("Walk without the phone\n", into: "rhythm.new")
         app.buttons["Done"].tap()
         let row = app.buttons["rhythm.Walk without the phone"]
@@ -187,9 +189,10 @@ final class FallowUITests: XCTestCase {
     func testTheWorryListGoesToTheJournal() {
         launch()
         finishSetup()
-        let start = app.buttons["Start the worry list"]
-        scrollTo(start)
-        start.tap()
+        let hard = app.buttons["today.hard"]
+        scrollTo(hard)
+        hard.tap()
+        app.buttons["feeling.worry"].tap()
         XCTAssertFalse(app.buttons["Continue"].isEnabled, "an empty list can go on")
         type("3 bills to pay", into: "worry.text")
         app.buttons["Continue"].tap() // sort: clay by default
@@ -201,6 +204,10 @@ final class FallowUITests: XCTestCase {
         app.buttons["Continue"].tap() // the Good Parent
         app.buttons["Save to journal"].tap()
         dismissPlantMoments()
+        // Notes are on Month now.
+        let close = app.buttons["Close"].firstMatch
+        if close.waitForExistence(timeout: 3) { close.tap() }
+        tab("Month").tap()
         XCTAssertTrue(anyText(containing: "Clay: 3 bills to pay").waitForExistence(timeout: 5))
     }
 

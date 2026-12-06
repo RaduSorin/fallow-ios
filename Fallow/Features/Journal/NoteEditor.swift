@@ -241,7 +241,7 @@ struct NoteRow: View {
                 Text(title).font(.notebookTitle(.headline))
             }
             if !note.text.isEmpty {
-                Text(note.text)
+                Text(note.text.markdownText)
                     .lineLimit(3)
                     .foregroundStyle(Theme.ink)
             }

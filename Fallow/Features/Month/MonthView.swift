@@ -7,6 +7,8 @@ struct MonthView: View {
     @Environment(Router.self) private var router
     @State private var planning: MonthPlan?
     @State private var reflecting: MonthID?
+    @State private var writing: Note?
+    @State private var letters = false
 
     private var month: MonthID { .current() }
     private var contents: VaultContents? { vault.contents }
@@ -18,6 +20,8 @@ struct MonthView: View {
             Text(month.nameWithYear).specimen()
 
             intention
+
+            notesCard
 
             MonthNeedCard(month: month)
 
@@ -76,11 +80,54 @@ struct MonthView: View {
         .sheet(item: $reflecting) { month in
             ReflectionView(month: month)
         }
+        .sheet(item: $writing) { note in
+            let exists = vault.contents?.notes.contains { $0.id == note.id } ?? false
+            NoteEditor(note: note, isNew: !exists)
+        }
+        .sheet(isPresented: $letters) {
+            NavigationStack { LettersView() }
+        }
         .onChange(of: router.pending, initial: true) { _, route in
             // The first Monday of a month: its notification opens the reflection.
             guard route == .reflection else { return }
             router.pending = nil
             reflecting = reflectionMonth
+        }
+    }
+
+    /// Notes moved here from Today: today's notes, a new one, the journal and the letters.
+    private var notesCard: some View {
+        let notes = contents?.notes(on: todayKey) ?? []
+        return NotebookCard {
+            SpecimenLabel(text: "Notes")
+            ForEach(notes) { note in
+                Button {
+                    writing = note
+                } label: {
+                    NoteRow(note: note)
+                }
+                .buttonStyle(.fallowRow)
+            }
+            Button {
+                writing = Note(date: todayKey, month: month, kind: .free)
+            } label: {
+                Label { Text("Write a note") } icon: { Image(systemName: "square.and.pencil") }
+            }
+            .buttonStyle(.fallowSecondary)
+            NavigationLink {
+                JournalView()
+            } label: {
+                Label { Text("Journal") } icon: { Image(systemName: "book.closed") }
+            }
+            .buttonStyle(.fallowRow)
+            if !(contents?.weekLetters.isEmpty ?? true) {
+                Button {
+                    letters = true
+                } label: {
+                    Label { Text("My letters") } icon: { Image(systemName: "envelope") }
+                }
+                .buttonStyle(.fallowRow)
+            }
         }
     }
 

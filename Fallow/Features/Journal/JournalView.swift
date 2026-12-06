@@ -35,6 +35,28 @@ struct JournalView: View {
                     }
                 }
             }
+            // Notes from this day a month and a year ago, moved here from Today.
+            if query.isEmpty, let past = vault.contents?.onThisDay(), !past.isEmpty {
+                Section {
+                    ForEach(past.indices, id: \.self) { index in
+                        Text(past[index].when.label)
+                            .font(.footnote.weight(.semibold))
+                            .foregroundStyle(Theme.inkMuted)
+                            .listRowBackground(Theme.card)
+                        ForEach(past[index].notes) { note in
+                            Button {
+                                editing = note
+                            } label: {
+                                NoteRow(note: note)
+                            }
+                            .buttonStyle(.plain)
+                            .listRowBackground(Theme.card)
+                        }
+                    }
+                } header: {
+                    Text("On this day")
+                }
+            }
             if groups.isEmpty {
                 Group {
                     if query.trimmingCharacters(in: .whitespaces).isEmpty {

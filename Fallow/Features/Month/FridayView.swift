@@ -13,7 +13,7 @@ struct FridayList: View {
         let nextDate = plan.fridays.first { $0.date >= todayKey }?.date
         NotebookCard {
             HStack(alignment: .firstTextBaseline) {
-                SpecimenLabel(text: "My Fridays")
+                SpecimenLabel(text: "Weekly exercise")
                 Spacer()
                 Text("\(done.count) of \(plan.fridays.count)")
                     .font(.specimenLabel)

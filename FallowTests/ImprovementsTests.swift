@@ -97,20 +97,6 @@ struct YearlyGiftTests {
 }
 
 struct TodayAndLockTests {
-    @Test func cardsShowUntilTurnedOff() throws {
-        var settings = VaultSettings()
-        #expect(TodayCard.allCases.allSatisfy { settings.shows($0) })
-        settings.setShows(.rhythms, false)
-        settings.setShows(.rhythms, false)
-        #expect(settings.todayHidden == ["rhythms"])
-        #expect(!settings.shows(.rhythms))
-        settings.setShows(.rhythms, true)
-        #expect(settings.shows(.rhythms))
-        // Older vaults have no list: everything shows.
-        let old = try JSONDecoder().decode(VaultSettings.self, from: Data("{}".utf8))
-        #expect(old.todayHidden.isEmpty)
-    }
-
     @Test func lockDelayCountsFromLeaving() {
         let left = Date(timeIntervalSince1970: 1_000)
         #expect(LockDelay.immediately.shouldLock(leftAt: left, now: left))

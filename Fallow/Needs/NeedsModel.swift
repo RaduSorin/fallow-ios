@@ -493,6 +493,27 @@ struct NeedsBook: Codable, Equatable, Sendable {
         Self.hungriest(recentMap(now: now, calendar: calendar))
     }
 
+    /// The needs to look after this week, one or two: the month's need first (it is the one
+    /// chosen with the intention), then the one most neglected lately (hungry most against how
+    /// often it was fed; with no taps, the one fed least long ago). Two only when the month's need
+    /// is not also the most neglected one.
+    func suggestedNeeds(for month: MonthID, now: Date = .now, calendar: Calendar = .current) -> [Need] {
+        let rows = recentMap(now: now, calendar: calendar)
+        // With nothing tapped or given yet there is nothing to tell which need waits.
+        let hasData = rows.contains { $0.fed + $0.hungry > 0 }
+        let lastFed: [String: String] = Dictionary(given.compactMap { item in item.needId.map { ($0, item.day) } }, uniquingKeysWith: { max($0, $1) })
+        let neglected = !hasData ? nil : rows.min { a, b in
+            let scoreA = a.fed - a.hungry, scoreB = b.fed - b.hungry
+            if scoreA != scoreB { return scoreA < scoreB }
+            // Never fed comes first, then fed longest ago.
+            return (lastFed[a.need.id] ?? "") < (lastFed[b.need.id] ?? "")
+        }?.need
+        var result: [Need] = []
+        if let monthNeed = monthNeed(month) { result.append(monthNeed) }
+        if let neglected, !result.contains(where: { $0.id == neglected.id }) { result.append(neglected) }
+        return Array(result.prefix(2))
+    }
+
     // MARK: Care box
 
     mutating func openBox(on day: String) {
