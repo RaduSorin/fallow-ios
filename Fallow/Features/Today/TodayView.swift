@@ -14,6 +14,12 @@ struct TodayView: View {
     private var plan: MonthPlan? { vault.contents?.plan(for: month) }
     private var todayKey: String { DayKey.string(.now) }
     private var todaysFriday: FridayPlan? { plan?.fridays.first { $0.date == todayKey } }
+    private var isMonday: Bool { Calendar.current.component(.weekday, from: .now) == 2 }
+    private var isSunday: Bool { Calendar.current.component(.weekday, from: .now) == 1 }
+
+    private func shows(_ card: TodayCard) -> Bool {
+        vault.contents?.settings.shows(card) ?? true
+    }
 
     var body: some View {
         NotebookPage {
@@ -34,10 +40,6 @@ struct TodayView: View {
                     }
                     .buttonStyle(.fallowPrimary)
                 }
-            }
-
-            if let plan, !plan.fridays.isEmpty {
-                FridayList(plan: plan)
             }
 
             if let friday = todaysFriday {
@@ -70,28 +72,52 @@ struct TodayView: View {
                 }
             }
 
+            // What today holds first: the day's gifts, then how the day is.
             SeriesTodayCards()
+
+            YearlyTodayCards()
 
             todayHint
 
-            MoodCard()
+            if shows(.mood) {
+                MoodCard()
+            }
 
             CareBoxOffer()
 
-            if Calendar.current.component(.weekday, from: .now) == 1 {
+            if isSunday, shows(.sunday) {
                 SundayLetterCard()
                 HungryNeedCard()
             }
 
-            RhythmsCard()
+            if isMonday, shows(.worry) {
+                worryCard
+            }
 
-            pauseCard
+            if let plan, !plan.fridays.isEmpty, shows(.fridays) {
+                FridayList(plan: plan)
+            }
 
-            worryCard
+            if shows(.rhythms) {
+                RhythmsCard()
+            }
+
+            if shows(.tools) || (!isMonday && shows(.worry)) {
+                toolsCard
+            }
 
             notesToday
 
-            onThisDay
+            if shows(.onThisDay) {
+                onThisDay
+            }
+
+            NavigationLink {
+                TodayCardsSettings()
+            } label: {
+                Label { Text("Choose what Today shows") } icon: { Image(systemName: "slider.horizontal.3") }
+            }
+            .buttonStyle(.fallowRow)
         }
         .sheet(item: $planning) { plan in
             PlannerView(plan: plan)
@@ -143,7 +169,6 @@ struct TodayView: View {
         }
     }
 
-    /// "Two minutes" for a hard moment, and how many this week (no streak, no goal).
     /// One hint at a time on Today, in this order.
     @ViewBuilder
     private var todayHint: some View {
@@ -160,40 +185,48 @@ struct TodayView: View {
         }
     }
 
-    private var pauseCard: some View {
+    /// One card for a hard moment: two minutes of breathing, the anger wheel and, on days other
+    /// than Monday, the worry list. How many pauses this week (no streak, no goal).
+    private var toolsCard: some View {
         let week = vault.contents?.pausesThisWeek() ?? []
         return NotebookCard {
-            SpecimenLabel(text: "Two minutes")
-            Text("For a hard moment: two minutes of breathing, or the anger wheel for one small thing that helps.")
-                .foregroundStyle(Theme.inkMuted)
-            Button {
-                TwoMinutesHint().invalidate(reason: .actionPerformed)
-                PauseCenter.shared.isShowing = true
-            } label: {
-                Label { Text("Breathe for two minutes") } icon: { Image(systemName: "wind") }
+            SpecimenLabel(text: "For a hard moment")
+            if shows(.tools) {
+                Button {
+                    TwoMinutesHint().invalidate(reason: .actionPerformed)
+                    PauseCenter.shared.isShowing = true
+                } label: {
+                    Label { Text("Breathe for two minutes") } icon: { Image(systemName: "wind") }
+                }
+                .buttonStyle(.fallowSecondary)
+                Button {
+                    WheelCenter.shared.isShowing = true
+                } label: {
+                    Label { Text("Spin the anger wheel") } icon: { Image(systemName: "circle.circle") }
+                }
+                .buttonStyle(.fallowSecondary)
             }
-            .buttonStyle(.fallowSecondary)
-            Button {
-                WheelCenter.shared.isShowing = true
-            } label: {
-                Label { Text("Spin the anger wheel") } icon: { Image(systemName: "circle.circle") }
+            if !isMonday, shows(.worry) {
+                Button {
+                    worrying = true
+                } label: {
+                    Label { Text("Start the worry list") } icon: { Image(systemName: "list.bullet") }
+                }
+                .buttonStyle(.fallowSecondary)
             }
-            .buttonStyle(.fallowSecondary)
-            if !week.isEmpty {
-                Text("This week: \(week.count)")
+            if shows(.tools), !week.isEmpty {
+                Text("Two minutes this week: \(week.count)")
                     .font(.footnote)
                     .foregroundStyle(Theme.inkMuted)
             }
         }
     }
 
+    /// Monday: the week's worries get their own card, near the top.
     private var worryCard: some View {
-        let isMonday = Calendar.current.component(.weekday, from: .now) == 2
-        return NotebookCard {
+        NotebookCard {
             SpecimenLabel(text: "Worry list")
-            if isMonday {
-                Text("Monday: sort the week's worries").font(.notebookTitle(.title3))
-            }
+            Text("Monday: sort the week's worries").font(.notebookTitle(.title3))
             Text("Write down what weighs on you, then sort it into stone and clay.")
                 .foregroundStyle(Theme.inkMuted)
             Button {
@@ -201,7 +234,7 @@ struct TodayView: View {
             } label: {
                 Label { Text("Start the worry list") } icon: { Image(systemName: "list.bullet") }
             }
-            .buttonStyle(.fallowSecondary)
+            .buttonStyle(.fallowPrimary)
         }
     }
 

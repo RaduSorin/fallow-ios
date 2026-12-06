@@ -9,6 +9,7 @@ struct SettingsView: View {
     @State private var claudeInMe = true
     @State private var confirmErase = false
     @AppStorage(SeasonalIcon.key) private var seasonalIcon = false
+    @AppStorage(LockDelay.key) private var lockDelay = LockDelay.immediately.rawValue
     @State private var hintsAgain = Hints.willShowAgain
     @State private var showingWhatsNew: WhatsNew.Edition?
 
@@ -41,6 +42,11 @@ struct SettingsView: View {
                     NeedsView()
                 } label: {
                     Label { Text("My needs") } icon: { Image(systemName: "leaf") }
+                }
+                NavigationLink {
+                    TodayCardsSettings()
+                } label: {
+                    Label { Text("Choose what Today shows") } icon: { Image(systemName: "slider.horizontal.3") }
                 }
                 NavigationLink {
                     WheelEditor()
@@ -137,6 +143,13 @@ struct SettingsView: View {
             }
 
             Section {
+                Picker(selection: $lockDelay) {
+                    ForEach(LockDelay.allCases) { delay in
+                        Text(delay.label).tag(delay.rawValue)
+                    }
+                } label: {
+                    Label { Text("Lock when I leave Fallow") } icon: { Image(systemName: "timer") }
+                }
                 Button {
                     vault.lock()
                 } label: {
@@ -150,7 +163,7 @@ struct SettingsView: View {
             } header: {
                 Text("Privacy")
             } footer: {
-                Text("If you turn off the iPhone passcode, iOS removes this key and the journal on this iPhone can no longer be opened. The iCloud backup can bring it back.")
+                Text("With a delay, coming back soon after does not ask for Face ID again; the App Switcher still shows only a leaf. If you turn off the iPhone passcode, iOS removes this key and the journal on this iPhone can no longer be opened. The iCloud backup can bring it back.")
             }
 
             Section {

@@ -44,6 +44,8 @@ struct CoachState: Codable, Equatable, Sendable {
     var messages: [Message] = []
     /// Earlier conversations, newest first.
     var past: [Conversation] = []
+    /// What was being written to Claude when Fallow locked. It comes back after Face ID.
+    var draft: String?
 
     /// Messages kept on the phone, and how many recent ones go with each message.
     static let keep = 300
@@ -78,7 +80,7 @@ struct CoachState: Codable, Equatable, Sendable {
 }
 
 extension CoachState {
-    enum CodingKeys: String, CodingKey { case consent, level, note, messages, past }
+    enum CodingKeys: String, CodingKey { case consent, level, note, messages, past, draft }
 
     /// Vaults written before the conversation list have no `past`.
     init(from decoder: Decoder) throws {
@@ -88,6 +90,7 @@ extension CoachState {
         note = try c.decodeIfPresent(String.self, forKey: .note) ?? ""
         messages = try c.decodeIfPresent([Message].self, forKey: .messages) ?? []
         past = try c.decodeIfPresent([Conversation].self, forKey: .past) ?? []
+        draft = try c.decodeIfPresent(String.self, forKey: .draft)
     }
 }
 

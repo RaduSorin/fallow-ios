@@ -97,6 +97,80 @@ struct GiftPromise: Codable, Equatable, Sendable, Identifiable {
     func covers(_ month: MonthID) -> Bool { month >= from && monthIDs.contains(month) }
 }
 
+/// Something you give yourself once a year, on the same day: a trip, a day at the spa, a letter
+/// to yourself on your birthday. A reminder comes on the day, and a few days before if wanted.
+struct YearlyGift: Codable, Equatable, Sendable, Identifiable {
+    var id: String = UUID().uuidString
+    var title: String
+    var needId: String?
+    var month: Int
+    var day: Int
+    /// Also a reminder this many days before (0: only on the day).
+    var ahead: Int = 7
+    /// The reminder's time on the day, minutes after midnight. Nil: no reminder.
+    var reminder: Int? = 9 * 60
+    /// Year ("2027") to the day it was given that year.
+    var kept: [String: String] = [:]
+
+    static let aheadChoices = [0, 1, 3, 7, 14, 30]
+
+    init(title: String, needId: String? = nil, month: Int, day: Int) {
+        self.title = title
+        self.needId = needId
+        self.month = month
+        self.day = day
+    }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = try c.decodeIfPresent(String.self, forKey: .id) ?? UUID().uuidString
+        title = try c.decodeIfPresent(String.self, forKey: .title) ?? ""
+        needId = try c.decodeIfPresent(String.self, forKey: .needId)
+        month = try c.decodeIfPresent(Int.self, forKey: .month) ?? 1
+        day = try c.decodeIfPresent(Int.self, forKey: .day) ?? 1
+        ahead = try c.decodeIfPresent(Int.self, forKey: .ahead) ?? 7
+        reminder = try c.decodeIfPresent(Int.self, forKey: .reminder)
+        kept = try c.decodeIfPresent([String: String].self, forKey: .kept) ?? [:]
+    }
+
+    /// The day it falls on in a year. 29 February falls on the 28th in other years.
+    func date(in year: Int, calendar: Calendar = .current) -> Date? {
+        var components = DateComponents(year: year, month: month, day: day)
+        if month == 2, day == 29, !calendar.isLeap(year) { components.day = 28 }
+        return calendar.date(from: components)
+    }
+
+    func dayKey(in year: Int, calendar: Calendar = .current) -> String? {
+        date(in: year, calendar: calendar).map { DayKey.string($0, calendar: calendar) }
+    }
+
+    /// The next day it falls on, today included.
+    func next(from now: Date = .now, calendar: Calendar = .current) -> Date? {
+        let today = calendar.startOfDay(for: now)
+        let year = calendar.component(.year, from: now)
+        for candidate in [year, year + 1] {
+            if let date = date(in: candidate, calendar: calendar), date >= today { return date }
+        }
+        return nil
+    }
+
+    /// Days from today to the next time it falls (0 today).
+    func daysUntil(from now: Date = .now, calendar: Calendar = .current) -> Int? {
+        guard let next = next(from: now, calendar: calendar) else { return nil }
+        return calendar.dateComponents([.day], from: calendar.startOfDay(for: now), to: next).day
+    }
+
+    func wasKept(in year: Int) -> Bool { kept[String(year)] != nil }
+}
+
+extension Calendar {
+    func isLeap(_ year: Int) -> Bool {
+        guard let start = date(from: DateComponents(year: year, month: 2, day: 1)),
+              let days = range(of: .day, in: .month, for: start) else { return false }
+        return days.count == 29
+    }
+}
+
 /// A gift given: which one, on what day, for which need. It feeds the needs map.
 struct GiftGiven: Codable, Equatable, Sendable, Identifiable {
     var id: String = UUID().uuidString
@@ -131,6 +205,8 @@ struct NeedsBook: Codable, Equatable, Sendable {
     var hiddenGifts: [String] = []
     var series: [GiftSeries] = []
     var promises: [GiftPromise] = []
+    /// Gifts that come back every year on the same day.
+    var yearly: [YearlyGift] = []
     var given: [GiftGiven] = []
     /// Sunday ("2026-12-06") to the need that went hungry that week.
     var hungry: [String: String] = [:]
@@ -148,6 +224,7 @@ struct NeedsBook: Codable, Equatable, Sendable {
         hiddenGifts = try c.decodeIfPresent([String].self, forKey: .hiddenGifts) ?? []
         series = try c.decodeIfPresent([GiftSeries].self, forKey: .series) ?? []
         promises = try c.decodeIfPresent([GiftPromise].self, forKey: .promises) ?? []
+        yearly = try c.decodeIfPresent([YearlyGift].self, forKey: .yearly) ?? []
         given = try c.decodeIfPresent([GiftGiven].self, forKey: .given) ?? []
         hungry = try c.decodeIfPresent([String: String].self, forKey: .hungry) ?? [:]
         monthNeeds = try c.decodeIfPresent([String: String].self, forKey: .monthNeeds) ?? [:]
@@ -203,6 +280,7 @@ struct NeedsBook: Codable, Equatable, Sendable {
         // Gifts and promises keep their text; they are no longer under a need.
         for index in gifts.indices where gifts[index].needId == id { gifts[index].needId = nil }
         for index in promises.indices where promises[index].needId == id { promises[index].needId = nil }
+        for index in yearly.indices where yearly[index].needId == id { yearly[index].needId = nil }
         monthNeeds = monthNeeds.filter { $0.value != id }
     }
 
@@ -298,6 +376,55 @@ struct NeedsBook: Codable, Equatable, Sendable {
         }
     }
 
+    // MARK: Every year
+
+    mutating func save(_ gift: YearlyGift) {
+        if let index = yearly.firstIndex(where: { $0.id == gift.id }) {
+            yearly[index] = gift
+        } else {
+            yearly.append(gift)
+        }
+    }
+
+    mutating func deleteYearly(_ id: String) {
+        yearly.removeAll { $0.id == id }
+    }
+
+    /// Marks a yearly gift given this year (on `day`), or takes the mark off.
+    mutating func toggleKept(yearly id: String, year: Int, day: String) {
+        guard let index = yearly.firstIndex(where: { $0.id == id }) else { return }
+        let key = String(year)
+        yearly[index].kept[key] = yearly[index].kept[key] == nil ? day : nil
+    }
+
+    struct YearlyComing: Equatable, Sendable, Identifiable {
+        var gift: YearlyGift
+        /// 0: today.
+        var days: Int
+        var year: Int
+        var kept: Bool
+        var id: String { gift.id }
+    }
+
+    /// Yearly gifts to show on a day: from their notice days before (at least 3) until the day.
+    /// Before the day only while not given this year; on the day always, with a tick. Nearest first.
+    func yearlyComing(now: Date = .now, calendar: Calendar = .current) -> [YearlyComing] {
+        yearly.compactMap { gift in
+            guard let next = gift.next(from: now, calendar: calendar), let days = gift.daysUntil(from: now, calendar: calendar),
+                  days <= max(gift.ahead, 3) else { return nil }
+            let year = calendar.component(.year, from: next)
+            let kept = gift.wasKept(in: year)
+            guard days == 0 || !kept else { return nil }
+            return YearlyComing(gift: gift, days: days, year: year, kept: kept)
+        }
+        .sorted { $0.days < $1.days }
+    }
+
+    /// Yearly gifts sorted by when they come next.
+    func yearlyByNext(now: Date = .now, calendar: Calendar = .current) -> [YearlyGift] {
+        yearly.sorted { ($0.daysUntil(from: now, calendar: calendar) ?? 999) < ($1.daysUntil(from: now, calendar: calendar) ?? 999) }
+    }
+
     // MARK: The month's need and the Sunday tap
 
     func monthNeed(_ month: MonthID) -> Need? {
@@ -340,7 +467,9 @@ struct NeedsBook: Codable, Equatable, Sendable {
     func map(since: String, until: String) -> [MapRow] {
         allNeeds.map { need in
             let gifts = given.filter { $0.needId == need.id && $0.day >= since && $0.day <= until }.count
-            let kept = promises.filter { $0.needId == need.id }.flatMap { $0.kept.values }.filter { $0 >= since && $0 <= until }.count
+            let kept = (promises.filter { $0.needId == need.id }.flatMap { $0.kept.values }
+                + yearly.filter { $0.needId == need.id }.flatMap { $0.kept.values })
+                .filter { $0 >= since && $0 <= until }.count
             let weeks = hungry.filter { $0.value == need.id && $0.key >= since && $0.key <= until }.count
             return MapRow(need: need, fed: gifts + kept, hungry: weeks)
         }
