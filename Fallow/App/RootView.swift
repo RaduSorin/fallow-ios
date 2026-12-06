@@ -97,6 +97,13 @@ struct MainTabs: View {
                 }
                 // Last nights from Apple Health, for a sleep rhythm.
                 await SleepSync.run(vault)
+                // Weekly letters kept before their asterisks were fixed.
+                var copy = vault.contents
+                if copy?.cleanKeptLetters() == true {
+                    try? vault.update { _ = $0.cleanKeptLetters() }
+                }
+                // The last month of moods from Apple Health, when that is on.
+                await MoodSync.run(vault)
             }
             .onChange(of: router.pending, initial: true) { _, route in
                 guard let route else { return }

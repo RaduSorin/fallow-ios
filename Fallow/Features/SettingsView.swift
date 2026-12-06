@@ -9,6 +9,7 @@ struct SettingsView: View {
     @State private var claudeInMe = true
     @State private var confirmErase = false
     @AppStorage(SeasonalIcon.key) private var seasonalIcon = false
+    @AppStorage(Season.settingKey) private var seasonalToday = true
     @AppStorage(LockDelay.key) private var lockDelay = LockDelay.immediately.rawValue
     @State private var hintsAgain = Hints.willShowAgain
     @State private var showingWhatsNew: WhatsNew.Edition?
@@ -42,11 +43,6 @@ struct SettingsView: View {
                     NeedsView()
                 } label: {
                     Label { Text("My needs") } icon: { Image(systemName: "leaf") }
-                }
-                NavigationLink {
-                    TodayCardsSettings()
-                } label: {
-                    Label { Text("Choose what Today shows") } icon: { Image(systemName: "slider.horizontal.3") }
                 }
                 NavigationLink {
                     WheelEditor()
@@ -116,11 +112,31 @@ struct SettingsView: View {
                     )) {
                         Text("Save mindful minutes")
                     }
+                    Toggle(isOn: Binding(
+                        get: { vault.contents?.settings.healthMood ?? false },
+                        set: { on in
+                            if on {
+                                Task { await MoodHealthSwitch.turnOn(vault) }
+                            } else {
+                                try? vault.update { $0.settings.healthMood = false }
+                            }
+                        }
+                    )) {
+                        Text("How the day feels, as State of Mind")
+                    }
                 } header: {
                     Text("Apple Health")
                 } footer: {
-                    Text("After a guided exercise with a timer, its length goes to Health as mindful minutes. Nothing you wrote goes there.")
+                    Text("After a guided exercise with a timer, its length goes to Health as mindful minutes. The face you tap on Today goes to Health as the day's mood, and moods logged in Health fill the days you did not tap. Nothing you wrote goes there.")
                 }
+            }
+
+            Section {
+                Toggle(isOn: $seasonalToday) { Text("Snow in winter, petals in spring") }
+            } header: {
+                Text("Today")
+            } footer: {
+                Text("The intention card on Today takes the colours of the season, with something falling gently on it. It stays still when Reduce Motion is on.")
             }
 
             Section {

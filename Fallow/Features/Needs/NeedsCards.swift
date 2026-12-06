@@ -70,55 +70,163 @@ struct CareBoxOffer: View {
     }
 }
 
-/// On Sundays: which need went hungry this week. One tap; tap again to take it off.
-struct HungryNeedCard: View {
+/// The need tile on Today: one need to look after this week (two at most), the month's need
+/// first, then the one neglected longest. Tap for its gift and the Sunday question.
+struct NeedTile: View {
     @Environment(Vault.self) private var vault
+    @State private var showing = false
+
+    var body: some View {
+        let book = vault.contents?.needsBook ?? NeedsBook()
+        let month = MonthID.current()
+        let needs = book.suggestedNeeds(for: month)
+        let isMonthNeed = needs.first.map { $0.id == book.monthNeed(month)?.id } ?? false
+        Button {
+            showing = true
+        } label: {
+            VStack(alignment: .leading, spacing: 6) {
+                SpecimenLabel(text: "Need of the week")
+                Spacer(minLength: 0)
+                if let first = needs.first {
+                    Text(first.title)
+                        .font(.notebookTitle(.title3))
+                        .foregroundStyle(Theme.ink)
+                        .lineLimit(2)
+                        .minimumScaleFactor(0.8)
+                    Group {
+                        if isMonthNeed {
+                            Text("The month's need")
+                        } else {
+                            Text("Waiting the longest")
+                        }
+                    }
+                    .font(.caption)
+                    .foregroundStyle(Theme.inkMuted)
+                    if needs.count > 1 {
+                        Text("and \(needs[1].title)")
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(Theme.moss)
+                            .lineLimit(1)
+                    }
+                } else {
+                    Text("Which need went hungry this week?")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(Theme.ink)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            .tileStyle(background: Theme.card, border: Theme.cardBorder)
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("today.need")
+        .sheet(isPresented: $showing) {
+            NeedsWeekSheet()
+        }
+    }
+}
+
+/// The week's need, bigger: what it feels like when it is met, a gift for it, and one tap to
+/// say it went hungry this week. Every other need is one more tap away.
+struct NeedsWeekSheet: View {
+    @Environment(Vault.self) private var vault
+    @Environment(\.dismiss) private var dismiss
+    @State private var others = false
     private let columns = [GridItem(.flexible(), spacing: 8), GridItem(.flexible(), spacing: 8)]
 
     var body: some View {
         let book = vault.contents?.needsBook ?? NeedsBook()
         let sunday = NeedsBook.sunday(of: .now)
         let chosen = book.hungry[sunday]
-        NotebookCard {
-            SpecimenLabel(text: "This week")
-            Text("Which need went hungry this week?")
-                .font(.notebookTitle(.title3))
-            LazyVGrid(columns: columns, alignment: .leading, spacing: 8) {
-                ForEach(book.allNeeds) { need in
-                    let isChosen = chosen == need.id
-                    Button {
-                        try? vault.updateNeeds { $0.tapHungry(need.id, week: sunday) }
-                    } label: {
+        let needs = book.suggestedNeeds(for: .current())
+        NavigationStack {
+            NotebookPage {
+                Text("This week, look after")
+                    .font(.notebookTitle(.title2).italic())
+                    .foregroundStyle(Theme.moss)
+                ForEach(needs) { need in
+                    NotebookCard {
                         Text(need.title)
-                            .font(.subheadline.weight(isChosen ? .semibold : .regular))
-                            .multilineTextAlignment(.center)
-                            .foregroundStyle(isChosen ? Theme.moss : Theme.ink)
-                            .frame(maxWidth: .infinity, minHeight: 44)
-                            .padding(.horizontal, 6)
-                            .background(isChosen ? Theme.moss.opacity(0.13) : Color.clear, in: Capsule())
-                            .overlay(Capsule().strokeBorder(isChosen ? Theme.moss : Theme.cardBorder))
-                            .contentShape(Capsule())
+                            .font(.notebookTitle(.title2))
+                        if let feels = need.feels, !feels.isEmpty {
+                            Text(feels)
+                                .foregroundStyle(Theme.inkMuted)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                        if let gift = book.gifts(for: need.id).first {
+                            NavigationLink {
+                                GiftDetail(giftID: gift.id)
+                            } label: {
+                                Label { Text("A gift for it: \(gift.title)") } icon: { Image(systemName: "gift") }
+                            }
+                            .buttonStyle(.fallowRow)
+                        }
+                        hungryButton(need, chosen: chosen == need.id, sunday: sunday)
                     }
-                    .buttonStyle(.plain)
-                    .accessibilityAddTraits(isChosen ? .isSelected : [])
                 }
-            }
-            .sensoryFeedback(.selection, trigger: chosen)
-            if let need = book.need(chosen), let gift = book.gifts(for: need.id).first {
+                NotebookCard {
+                    Button {
+                        withAnimation { others.toggle() }
+                    } label: {
+                        Label { Text("Another need went hungry") } icon: { Image(systemName: others ? "chevron.up" : "chevron.down") }
+                    }
+                    .buttonStyle(.fallowRow)
+                    if others || needs.isEmpty {
+                        LazyVGrid(columns: columns, alignment: .leading, spacing: 8) {
+                            ForEach(book.allNeeds) { need in
+                                chip(need, chosen: chosen == need.id, sunday: sunday)
+                            }
+                        }
+                        .sensoryFeedback(.selection, trigger: chosen)
+                    }
+                }
                 NavigationLink {
-                    GiftDetail(giftID: gift.id)
+                    NeedsView()
                 } label: {
-                    Label { Text("A gift for it: \(gift.title)") } icon: { Image(systemName: "gift") }
+                    Label { Text("My needs") } icon: { Image(systemName: "leaf") }
                 }
                 .buttonStyle(.fallowRow)
             }
-            NavigationLink {
-                NeedsView()
-            } label: {
-                Label { Text("My needs") } icon: { Image(systemName: "leaf") }
+            .navigationTitle(Text("Need of the week"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button { dismiss() } label: { Text("Done") }
+                }
             }
-            .buttonStyle(.fallowRow)
         }
+    }
+
+    private func hungryButton(_ need: Need, chosen: Bool, sunday: String) -> some View {
+        Button {
+            try? vault.updateNeeds { $0.tapHungry(need.id, week: sunday) }
+        } label: {
+            Label {
+                if chosen { Text("It went hungry this week") } else { Text("It went hungry this week?") }
+            } icon: {
+                Image(systemName: chosen ? "checkmark.circle.fill" : "circle")
+            }
+        }
+        .buttonStyle(.fallowSecondary)
+        .sensoryFeedback(.selection, trigger: chosen)
+        .accessibilityAddTraits(chosen ? .isSelected : [])
+    }
+
+    private func chip(_ need: Need, chosen: Bool, sunday: String) -> some View {
+        Button {
+            try? vault.updateNeeds { $0.tapHungry(need.id, week: sunday) }
+        } label: {
+            Text(need.title)
+                .font(.subheadline.weight(chosen ? .semibold : .regular))
+                .multilineTextAlignment(.center)
+                .foregroundStyle(chosen ? Theme.moss : Theme.ink)
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .padding(.horizontal, 6)
+                .background(chosen ? Theme.moss.opacity(0.13) : Color.clear, in: Capsule())
+                .overlay(Capsule().strokeBorder(chosen ? Theme.moss : Theme.cardBorder))
+                .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(chosen ? .isSelected : [])
     }
 }
 

@@ -19,9 +19,17 @@ enum WhatsNew {
     }
 
     static let editions: [Edition] = [
+        Edition(id: "2026-12-d", shipped: "2026-12-06", items: [
+            Item(symbol: "square.grid.2x2", title: "A simpler Today", text: "The intention on top, how the day feels, then a few tiles: the weekly letter, the weekly exercise, the need of the week and a hard moment. Nothing to choose: a tile shows on its day."),
+            Item(symbol: "snowflake", title: "In the colours of the season", text: "Snow and a tree in December, petals in spring. Turn it off in Me if you prefer it still."),
+            Item(symbol: "lightbulb", title: "Small habits", text: "Rhythms are now small habits: lights on the intention card that you switch on with a tap."),
+            Item(symbol: "heart", title: "Apple Health", text: "How the day feels can go to Health as State of Mind, and moods logged there fill the days you did not tap."),
+            Item(symbol: "envelope", title: "The weekly letter", text: "Claude's Sunday letter arrives sealed in an envelope. Open it with a tap, and find every letter in My letters, on Month."),
+            Item(symbol: "drop", title: "What do you feel now?", text: "For a hard moment: pick anger, worry, too much or sadness and get one thing to do, or draw a card."),
+            Item(symbol: "book.closed", title: "Notes moved to Month", text: "Write a note and the journal are on Month now; on this day is in the journal."),
+        ]),
         Edition(id: "2026-12-c", shipped: "2026-12-05", items: [
             Item(symbol: "calendar.badge.clock", title: "Every year", text: "In My needs: a gift you give yourself once a year, on the same day, with a reminder on the day and, if you want, a few days before."),
-            Item(symbol: "slider.horizontal.3", title: "A calmer Today", text: "Two minutes, the anger wheel and the worry list share one card. Choose which cards Today shows, at the bottom of Today or in Me."),
             Item(symbol: "timer", title: "Lock after a while", text: "In Me you can let Fallow stay open for 1 or 5 minutes after you leave it, so a quick switch does not ask for Face ID again."),
             Item(symbol: "quote.bubble", title: "Claude keeps the thread", text: "If you leave Fallow while Claude is answering, the answer is saved after Face ID. What you were writing to Claude waits for you too."),
             Item(symbol: "textformat.size", title: "Larger text on the wheel", text: "The anger wheel's words follow the iPhone's text size."),

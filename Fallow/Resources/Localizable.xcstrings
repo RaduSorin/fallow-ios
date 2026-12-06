@@ -2537,7 +2537,7 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vinerile mele"
+            "value": "Exercițiul săptămânii"
           }
         }
       }
@@ -4157,7 +4157,7 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Scrisoarea de duminică"
+            "value": "Scrisoarea săptămânii"
           }
         }
       }
@@ -8906,6 +8906,696 @@
           "stringUnit": {
             "state": "translated",
             "value": "ex. O zi la mare, doar pentru mine"
+          }
+        }
+      }
+    },
+    "A hard day?": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O zi grea?"
+          }
+        }
+      }
+    },
+    "A hard moment?": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un moment greu?"
+          }
+        }
+      }
+    },
+    "A simpler Today": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un Azi mai simplu"
+          }
+        }
+      }
+    },
+    "A walk without the phone, water, bed before 11: things you want on most days. A day skipped costs nothing.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O plimbare fără telefon, apă, la culcare înainte de 23: lucruri pe care le vrei în cele mai multe zile. O zi sărită nu costă nimic."
+          }
+        }
+      }
+    },
+    "Add a small habit": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adaugă un obicei mic"
+          }
+        }
+      }
+    },
+    "After a guided exercise with a timer, its length goes to Health as mindful minutes. The face you tap on Today goes to Health as the day's mood, and moods logged in Health fill the days you did not tap. Nothing you wrote goes there.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "După un exercițiu ghidat cu cronometru, durata lui ajunge în Sănătate ca minute de mindfulness. Fața pe care o atingi pe Azi ajunge în Sănătate ca dispoziția zilei, iar dispozițiile notate în Sănătate completează zilele în care n-ai atins nimic. Nimic din ce ai scris nu ajunge acolo."
+          }
+        }
+      }
+    },
+    "Anger": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Furie"
+          }
+        }
+      }
+    },
+    "Another card": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Altă carte"
+          }
+        }
+      }
+    },
+    "Another need went hungry": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A fost flămândă altă nevoie"
+          }
+        }
+      }
+    },
+    "Ask Claude for this week's": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cere-i lui Claude scrisoarea de acum"
+          }
+        }
+      }
+    },
+    "Breathe, the wheel, worries": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Respiră, roata, grijile"
+          }
+        }
+      }
+    },
+    "Claude's Sunday letter arrives sealed in an envelope. Open it with a tap, and find every letter in My letters, on Month.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scrisoarea de duminică de la Claude vine sigilată într-un plic. O deschizi cu o atingere, iar toate scrisorile sunt în Scrisorile mele, pe Luna."
+          }
+        }
+      }
+    },
+    "Draw a small gift": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trage un dar mic"
+          }
+        }
+      }
+    },
+    "Drink a glass of water, slowly.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bea un pahar cu apă, încet."
+          }
+        }
+      }
+    },
+    "Edit small habits": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schimbă obiceiurile mici"
+          }
+        }
+      }
+    },
+    "Every Friday of the month is behind you.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toate vinerile lunii sunt în urma ta."
+          }
+        }
+      }
+    },
+    "For a hard moment: pick anger, worry, too much or sadness and get one thing to do, or draw a card.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pentru un moment greu: alege furie, griji, prea mult sau tristețe și primești un singur lucru de făcut, sau trage o carte."
+          }
+        }
+      }
+    },
+    "How the day feels can go to Health as State of Mind, and moods logged there fill the days you did not tap.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cum e ziua poate ajunge în Sănătate ca Stare de spirit, iar dispozițiile notate acolo completează zilele în care n-ai atins nimic."
+          }
+        }
+      }
+    },
+    "How the day feels, as State of Mind": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cum e ziua, ca Stare de spirit"
+          }
+        }
+      }
+    },
+    "I don't know. Draw a card.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nu știu. Trage o carte."
+          }
+        }
+      }
+    },
+    "In Health": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "În Sănătate"
+          }
+        }
+      }
+    },
+    "In the colours of the season": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "În culorile anotimpului"
+          }
+        }
+      }
+    },
+    "Intention for %@": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intenția lui %@"
+          }
+        }
+      }
+    },
+    "It went hungry this week": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A fost flămândă săptămâna asta"
+          }
+        }
+      }
+    },
+    "It went hungry this week?": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A fost flămândă săptămâna asta?"
+          }
+        }
+      }
+    },
+    "Keep it in Apple Health too": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Păstrează și în Apple Sănătate"
+          }
+        }
+      }
+    },
+    "Last 7 days": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ultimele 7 zile"
+          }
+        }
+      }
+    },
+    "My letters": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scrisorile mele"
+          }
+        }
+      }
+    },
+    "Name five things you see, four you can touch, three you hear.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Numește cinci lucruri pe care le vezi, patru pe care le poți atinge, trei pe care le auzi."
+          }
+        }
+      }
+    },
+    "Need of the week": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nevoia săptămânii"
+          }
+        }
+      }
+    },
+    "New": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nouă"
+          }
+        }
+      }
+    },
+    "No letters yet. On Sundays Claude can write you a few lines about your week.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Încă nicio scrisoare. Duminica, Claude îți poate scrie câteva rânduri despre săptămâna ta."
+          }
+        }
+      }
+    },
+    "Notes moved to Month": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notele s-au mutat pe Luna"
+          }
+        }
+      }
+    },
+    "One small thing, at random.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un lucru mic, la întâmplare."
+          }
+        }
+      }
+    },
+    "Only this week": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doar săptămâna asta"
+          }
+        }
+      }
+    },
+    "Open a window or step outside for one minute.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deschide o fereastră sau ieși afară un minut."
+          }
+        }
+      }
+    },
+    "Open the envelope": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deschide plicul"
+          }
+        }
+      }
+    },
+    "Open your box for a hard day": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deschide cutia pentru o zi grea"
+          }
+        }
+      }
+    },
+    "Pick one, and Fallow gives you one thing to do.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alege una, iar Fallow îți dă un singur lucru de făcut."
+          }
+        }
+      }
+    },
+    "Put a hand on your heart and breathe out longer than in.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pune o mână pe inimă și expiră mai lung decât inspiri."
+          }
+        }
+      }
+    },
+    "Rhythms are now small habits: lights on the intention card that you switch on with a tap.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ritmurile sunt acum obiceiuri mici: beculețe pe placa intenției, pe care le aprinzi cu o atingere."
+          }
+        }
+      }
+    },
+    "Sadness": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tristețe"
+          }
+        }
+      }
+    },
+    "Sealed": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sigilată"
+          }
+        }
+      }
+    },
+    "Small habits": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obiceiuri mici"
+          }
+        }
+      }
+    },
+    "Small habits today": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obiceiuri mici azi"
+          }
+        }
+      }
+    },
+    "Small things you want on most days. They light up on Today when you tap them. Keep it to two or three. Swipe left to remove one. Tap one to tick it from your sleep in Apple Health.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lucruri mici pe care le vrei în cele mai multe zile. Se aprind pe Azi când le atingi. Păstrează două-trei. Glisează la stânga ca să scoți unul. Atinge unul ca să se bifeze din somnul din Apple Sănătate."
+          }
+        }
+      }
+    },
+    "Snow and a tree in December, petals in spring. Turn it off in Me if you prefer it still.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zăpadă și un brad în decembrie, petale primăvara. Le poți opri din Eu, dacă preferi liniște."
+          }
+        }
+      }
+    },
+    "Snow in winter, petals in spring": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zăpadă iarna, petale primăvara"
+          }
+        }
+      }
+    },
+    "Stone or clay: the worry list": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Piatră sau plastilină: lista de griji"
+          }
+        }
+      }
+    },
+    "Tap the seal": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atinge sigiliul"
+          }
+        }
+      }
+    },
+    "Tap to open it": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atinge ca s-o deschizi"
+          }
+        }
+      }
+    },
+    "Tell Fallow what you feel and do one small thing.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spune-i lui Fallow ce simți și fă un singur lucru mic."
+          }
+        }
+      }
+    },
+    "The intention card on Today takes the colours of the season, with something falling gently on it. It stays still when Reduce Motion is on.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Placa intenției de pe Azi ia culorile anotimpului, cu ceva care cade încet peste ea. Stă nemișcată când e pornit Reducere mișcare."
+          }
+        }
+      }
+    },
+    "The intention on top, how the day feels, then a few tiles: the weekly letter, the weekly exercise, the need of the week and a hard moment. Nothing to choose: a tile shows on its day.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intenția sus, cum e ziua, apoi câteva plăci: scrisoarea săptămânii, exercițiul săptămânii, nevoia săptămânii și un moment greu. Nimic de ales: o placă apare în ziua ei."
+          }
+        }
+      }
+    },
+    "The month's need": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nevoia lunii"
+          }
+        }
+      }
+    },
+    "The weekly letter": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scrisoarea săptămânii"
+          }
+        }
+      }
+    },
+    "This week, look after": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Săptămâna asta, ai grijă de"
+          }
+        }
+      }
+    },
+    "Too much": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prea mult"
+          }
+        }
+      }
+    },
+    "Waiting the longest": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Așteaptă de cel mai mult timp"
+          }
+        }
+      }
+    },
+    "Wash your hands in warm water and feel it.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spală-te pe mâini cu apă caldă și simte apa."
+          }
+        }
+      }
+    },
+    "Weekly exercise": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exercițiul săptămânii"
+          }
+        }
+      }
+    },
+    "Weekly letter": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scrisoarea săptămânii"
+          }
+        }
+      }
+    },
+    "What do you feel now?": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce simți acum?"
+          }
+        }
+      }
+    },
+    "Worry": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Griji"
+          }
+        }
+      }
+    },
+    "Write a note and the journal are on Month now; on this day is in the journal.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„Scrie o notă” și jurnalul sunt acum pe Luna; „În ziua asta” e în jurnal."
+          }
+        }
+      }
+    },
+    "Write one sentence about what you feel, then close the notebook.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scrie o propoziție despre ce simți, apoi închide caietul."
+          }
+        }
+      }
+    },
+    "Yes, and every Sunday by itself": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Da, și în fiecare duminică, singură"
+          }
+        }
+      }
+    },
+    "Your letters": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scrisorile tale"
+          }
+        }
+      }
+    },
+    "and %@": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "și %@"
           }
         }
       }

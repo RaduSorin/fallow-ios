@@ -15,109 +15,50 @@ struct TodayView: View {
     private var todayKey: String { DayKey.string(.now) }
     private var todaysFriday: FridayPlan? { plan?.fridays.first { $0.date == todayKey } }
     private var isMonday: Bool { Calendar.current.component(.weekday, from: .now) == 2 }
-    private var isSunday: Bool { Calendar.current.component(.weekday, from: .now) == 1 }
-
-    private func shows(_ card: TodayCard) -> Bool {
-        vault.contents?.settings.shows(card) ?? true
-    }
 
     var body: some View {
+        let hardToday = vault.contents?.mood(on: todayKey) == .hard
         NotebookPage {
             Text(Date.now, format: .dateTime.weekday(.wide).day().month(.wide)).specimen()
 
-            if let plan, !plan.intention.isEmpty {
-                IntentionLine(text: plan.intention, sign: plan.success)
-            } else {
-                NotebookCard {
-                    Text("No intention yet for \(month.name).")
-                        .font(.notebookTitle(.title3))
-                    Text("One sentence is enough: what do you want to give yourself this month?")
-                        .foregroundStyle(Theme.inkMuted)
-                    Button {
-                        planning = plan ?? .blank(month)
-                    } label: {
-                        Text("Plan the month")
-                    }
-                    .buttonStyle(.fallowPrimary)
-                }
+            IntentionHero(month: month) {
+                planning = plan ?? .blank(month)
+            }
+
+            if hardToday {
+                HardMomentTile(prominent: true)
+                CareBoxOffer()
             }
 
             if let friday = todaysFriday {
-                NotebookCard {
-                    SpecimenLabel(text: "Tonight")
-                    Text(friday.title.isEmpty ? String(localized: "A free Friday") : friday.title)
-                        .font(.notebookTitle(.title3))
-                    if let exercise = vault.contents?.exercise(friday.exerciseId) {
-                        Button {
-                            run.start(exercise, friday: friday.date)
-                        } label: {
-                            Label { Text("Start the exercise") } icon: { Image(systemName: "play.fill") }
-                        }
-                        .buttonStyle(.fallowPrimary)
-                    }
-                    Button {
-                        writeFridayNote(friday)
-                    } label: {
-                        Label { Text("Write after the exercise") } icon: { Image(systemName: "square.and.pencil") }
-                    }
-                    .buttonStyle(.fallowSecondary)
-                    if let exercise = vault.contents?.exercise(friday.exerciseId) {
-                        NavigationLink {
-                            ExerciseDetail(exerciseID: exercise.id)
-                        } label: {
-                            Label { Text("Read it first") } icon: { Image(systemName: "book") }
-                        }
-                        .buttonStyle(.fallowRow)
-                    }
-                }
+                tonight(friday)
             }
 
-            // What today holds first: the day's gifts, then how the day is.
+            // The day's gifts and the yearly ones, only on their day.
             SeriesTodayCards()
 
             YearlyTodayCards()
 
-            todayHint
-
-            if shows(.mood) {
-                MoodCard()
-            }
-
-            CareBoxOffer()
-
-            if isSunday, shows(.sunday) {
-                SundayLetterCard()
-                HungryNeedCard()
-            }
-
-            if isMonday, shows(.worry) {
+            if isMonday {
                 worryCard
             }
 
-            if let plan, !plan.fridays.isEmpty, shows(.fridays) {
-                FridayList(plan: plan)
-            }
+            MoodCard()
 
-            if shows(.rhythms) {
-                RhythmsCard()
-            }
+            todayHint
 
-            if shows(.tools) || (!isMonday && shows(.worry)) {
-                toolsCard
+            LazyVGrid(columns: tileColumns, spacing: 12) {
+                if LetterTile.shows(vault) {
+                    LetterTile()
+                }
+                if let plan, !plan.fridays.isEmpty {
+                    WeekExerciseTile(plan: plan)
+                }
+                NeedTile()
+                if !hardToday {
+                    HardMomentTile()
+                }
             }
-
-            notesToday
-
-            if shows(.onThisDay) {
-                onThisDay
-            }
-
-            NavigationLink {
-                TodayCardsSettings()
-            } label: {
-                Label { Text("Choose what Today shows") } icon: { Image(systemName: "slider.horizontal.3") }
-            }
-            .buttonStyle(.fallowRow)
         }
         .sheet(item: $planning) { plan in
             PlannerView(plan: plan)
@@ -131,6 +72,39 @@ struct TodayView: View {
         }
         .onChange(of: router.pending, initial: true) { _, route in
             follow(route)
+        }
+    }
+
+    private let tileColumns = [GridItem(.flexible(), spacing: 12, alignment: .top), GridItem(.flexible(), spacing: 12, alignment: .top)]
+
+    /// Tonight's Friday, when there is one: start the exercise, write after it, or read it first.
+    private func tonight(_ friday: FridayPlan) -> some View {
+        NotebookCard {
+            SpecimenLabel(text: "Tonight")
+            Text(friday.title.isEmpty ? String(localized: "A free Friday") : friday.title)
+                .font(.notebookTitle(.title3))
+            if let exercise = vault.contents?.exercise(friday.exerciseId) {
+                Button {
+                    run.start(exercise, friday: friday.date)
+                } label: {
+                    Label { Text("Start the exercise") } icon: { Image(systemName: "play.fill") }
+                }
+                .buttonStyle(.fallowPrimary)
+            }
+            Button {
+                writeFridayNote(friday)
+            } label: {
+                Label { Text("Write after the exercise") } icon: { Image(systemName: "square.and.pencil") }
+            }
+            .buttonStyle(.fallowSecondary)
+            if let exercise = vault.contents?.exercise(friday.exerciseId) {
+                NavigationLink {
+                    ExerciseDetail(exerciseID: exercise.id)
+                } label: {
+                    Label { Text("Read it first") } icon: { Image(systemName: "book") }
+                }
+                .buttonStyle(.fallowRow)
+            }
         }
     }
 
@@ -172,53 +146,13 @@ struct TodayView: View {
     /// One hint at a time on Today, in this order.
     @ViewBuilder
     private var todayHint: some View {
-        let twoMinutes = TwoMinutesHint()
         let mood = MoodHint()
         let sleep = SleepHint()
         let canSleep = vault.contents.map { !$0.rhythms.isEmpty && $0.sleepRhythm == nil && SleepHealth.isAvailable } ?? false
-        if twoMinutes.shouldDisplay {
-            HintView(twoMinutes)
-        } else if mood.shouldDisplay {
+        if mood.shouldDisplay {
             HintView(mood)
         } else if canSleep, sleep.shouldDisplay {
             HintView(sleep)
-        }
-    }
-
-    /// One card for a hard moment: two minutes of breathing, the anger wheel and, on days other
-    /// than Monday, the worry list. How many pauses this week (no streak, no goal).
-    private var toolsCard: some View {
-        let week = vault.contents?.pausesThisWeek() ?? []
-        return NotebookCard {
-            SpecimenLabel(text: "For a hard moment")
-            if shows(.tools) {
-                Button {
-                    TwoMinutesHint().invalidate(reason: .actionPerformed)
-                    PauseCenter.shared.isShowing = true
-                } label: {
-                    Label { Text("Breathe for two minutes") } icon: { Image(systemName: "wind") }
-                }
-                .buttonStyle(.fallowSecondary)
-                Button {
-                    WheelCenter.shared.isShowing = true
-                } label: {
-                    Label { Text("Spin the anger wheel") } icon: { Image(systemName: "circle.circle") }
-                }
-                .buttonStyle(.fallowSecondary)
-            }
-            if !isMonday, shows(.worry) {
-                Button {
-                    worrying = true
-                } label: {
-                    Label { Text("Start the worry list") } icon: { Image(systemName: "list.bullet") }
-                }
-                .buttonStyle(.fallowSecondary)
-            }
-            if shows(.tools), !week.isEmpty {
-                Text("Two minutes this week: \(week.count)")
-                    .font(.footnote)
-                    .foregroundStyle(Theme.inkMuted)
-            }
         }
     }
 
@@ -235,57 +169,6 @@ struct TodayView: View {
                 Label { Text("Start the worry list") } icon: { Image(systemName: "list.bullet") }
             }
             .buttonStyle(.fallowPrimary)
-        }
-    }
-
-    /// Notes from this day a month ago and a year ago, when there are any.
-    @ViewBuilder
-    private var onThisDay: some View {
-        let past = vault.contents?.onThisDay() ?? []
-        if !past.isEmpty {
-            NotebookCard {
-                SpecimenLabel(text: "On this day")
-                ForEach(past.indices, id: \.self) { index in
-                    Text(past[index].when.label)
-                        .font(.footnote.weight(.semibold))
-                        .foregroundStyle(Theme.inkMuted)
-                    ForEach(past[index].notes) { note in
-                        Button {
-                            writing = note
-                        } label: {
-                            NoteRow(note: note)
-                        }
-                        .buttonStyle(.fallowRow)
-                    }
-                }
-            }
-        }
-    }
-
-    private var notesToday: some View {
-        let notes = vault.contents?.notes(on: todayKey) ?? []
-        return NotebookCard {
-            SpecimenLabel(text: "Notes")
-            ForEach(notes) { note in
-                Button {
-                    writing = note
-                } label: {
-                    NoteRow(note: note)
-                }
-                .buttonStyle(.fallowRow)
-            }
-            Button {
-                writing = Note(date: todayKey, month: month, kind: .free)
-            } label: {
-                Label { Text("Write a note") } icon: { Image(systemName: "square.and.pencil") }
-            }
-            .buttonStyle(.fallowSecondary)
-            NavigationLink {
-                JournalView()
-            } label: {
-                Label { Text("Journal") } icon: { Image(systemName: "book.closed") }
-            }
-            .buttonStyle(.fallowRow)
         }
     }
 }

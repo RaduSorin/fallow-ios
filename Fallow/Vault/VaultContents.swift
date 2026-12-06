@@ -33,6 +33,8 @@ struct VaultContents: Codable, Equatable, Sendable {
     var moods: [String: Int] = [:]
     /// Claude's Sunday letter about the week, by that Sunday ("2026-12-06").
     var weekLetters: [String: String] = [:]
+    /// The weekly letters already opened from their envelope, by Sunday.
+    var openedLetters: [String] = []
     /// Needs, gifts to yourself, series, promises and the box for a hard day (nil until first used).
     var needs: NeedsBook?
     /// The anger wheel's slices, in order. Nil: the starter ones in the app's language.
@@ -64,6 +66,7 @@ struct VaultContents: Codable, Equatable, Sendable {
         yearLetters = try c.decodeIfPresent([String: String].self, forKey: .yearLetters) ?? [:]
         moods = try c.decodeIfPresent([String: Int].self, forKey: .moods) ?? [:]
         weekLetters = try c.decodeIfPresent([String: String].self, forKey: .weekLetters) ?? [:]
+        openedLetters = try c.decodeIfPresent([String].self, forKey: .openedLetters) ?? []
         needs = try c.decodeIfPresent(NeedsBook.self, forKey: .needs)
         wheel = try c.decodeIfPresent([String].self, forKey: .wheel)
     }
@@ -122,8 +125,15 @@ struct VaultSettings: Codable, Equatable, Sendable {
     var healthSleep = false
     /// The first Saturday of a month, 10:00, while a promise to yourself is not kept that month.
     var promiseReminder = true
-    /// Cards the person took off Today (`TodayCard` raw values). Empty: all of them show.
+    /// Cards once taken off Today. No longer used (Today now picks its tiles by itself); kept so
+    /// older vaults decode and nothing is lost.
     var todayHidden: [String] = []
+    /// Write how the day felt to Apple Health (State of Mind) and read the days logged there.
+    /// Off until the person turns it on from Today or Me.
+    var healthMood = false
+    /// The weekly letter is written by itself on Sunday morning, without asking each time.
+    /// Turned on the first time the person asks for one and agrees.
+    var letterByItself = false
 
     init() {}
 
@@ -142,6 +152,8 @@ struct VaultSettings: Codable, Equatable, Sendable {
         healthSleep = try c.decodeIfPresent(Bool.self, forKey: .healthSleep) ?? false
         promiseReminder = try c.decodeIfPresent(Bool.self, forKey: .promiseReminder) ?? true
         todayHidden = try c.decodeIfPresent([String].self, forKey: .todayHidden) ?? []
+        healthMood = try c.decodeIfPresent(Bool.self, forKey: .healthMood) ?? false
+        letterByItself = try c.decodeIfPresent(Bool.self, forKey: .letterByItself) ?? false
     }
 
     static func minutes(from date: Date, calendar: Calendar = .current) -> Int {
