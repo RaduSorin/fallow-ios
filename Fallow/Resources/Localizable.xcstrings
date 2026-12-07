@@ -9599,6 +9599,196 @@
           }
         }
       }
+    },
+    "You are here, now.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ești aici, acum."
+          }
+        }
+      }
+    },
+    "Take one more slow breath before you go on.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mai respiră o dată, încet, înainte să mergi mai departe."
+          }
+        }
+      }
+    },
+    "I noticed one": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Am observat unul"
+          }
+        }
+      }
+    },
+    "Name each one quietly, in your head or out loud.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Numește-l pe fiecare încet, în gând sau cu voce tare."
+          }
+        }
+      }
+    },
+    "Five things you can see": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cinci lucruri pe care le vezi"
+          }
+        }
+      }
+    },
+    "Four things you can touch": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Patru lucruri pe care le poți atinge"
+          }
+        }
+      }
+    },
+    "Three things you can hear": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trei lucruri pe care le auzi"
+          }
+        }
+      }
+    },
+    "Two things you can smell": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Două lucruri pe care le miroși"
+          }
+        }
+      }
+    },
+    "One thing you can taste": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un lucru pe care îl guști"
+          }
+        }
+      }
+    },
+    "You were here for yourself. That counts.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ai fost aici pentru tine. Asta contează."
+          }
+        }
+      }
+    },
+    "Put a hand on your heart and feel its warmth.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pune o mână pe inimă și simte-i căldura."
+          }
+        }
+      }
+    },
+    "Breathe out slowly, longer than you breathe in.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expiră încet, mai lung decât inspiri."
+          }
+        }
+      }
+    },
+    "Say to yourself: this is hard, and I am here for me.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spune-ți: e greu, și sunt aici pentru mine."
+          }
+        }
+      }
+    },
+    "Hand on heart": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mâna pe inimă"
+          }
+        }
+      }
+    },
+    "Back to the room through your senses": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Înapoi în cameră, prin simțuri"
+          }
+        }
+      }
+    },
+    "Thirty seconds of kindness": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Treizeci de secunde de blândețe"
+          }
+        }
+      }
+    },
+    "For a hard moment: five things you see, four you can touch, three you hear, two you smell, one you taste. One tap for each.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pentru un moment greu: cinci lucruri pe care le vezi, patru pe care le poți atinge, trei pe care le auzi, două pe care le miroși, unul pe care îl guști. O atingere pentru fiecare."
+          }
+        }
+      }
+    },
+    "Thirty seconds with a slow beat you feel in the iPhone and a few kind words to yourself.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Treizeci de secunde cu o bătaie lentă pe care o simți în iPhone și câteva vorbe blânde pentru tine."
+          }
+        }
+      }
+    },
+    "5-4-3-2-1": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5-4-3-2-1"
+          }
+        }
+      }
     }
   }
 }
