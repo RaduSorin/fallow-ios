@@ -90,6 +90,8 @@ struct HardMomentSheet: View {
     @Environment(\.dismiss) private var dismiss
     @State private var worrying = false
     @State private var boxOpen = false
+    @State private var grounding = false
+    @State private var heart = false
     @State private var card: String?
     @State private var draws = 0
 
@@ -113,6 +115,14 @@ struct HardMomentSheet: View {
                     LazyVGrid(columns: columns, spacing: 10) {
                         ForEach(Feeling.allCases) { feeling in
                             tile(feeling)
+                        }
+                    }
+                    HStack(spacing: 10) {
+                        shortTool(symbol: "eye", title: Text(verbatim: "5-4-3-2-1"), text: Text("Back to the room through your senses"), id: "hard.grounding") {
+                            grounding = true
+                        }
+                        shortTool(symbol: "heart", title: Text("Hand on heart"), text: Text("Thirty seconds of kindness"), id: "hard.heart") {
+                            heart = true
                         }
                     }
                     drawCard
@@ -139,6 +149,37 @@ struct HardMomentSheet: View {
         .sheet(isPresented: $boxOpen) {
             CareBoxView()
         }
+        .sheet(isPresented: $grounding) {
+            GroundingView()
+        }
+        .sheet(isPresented: $heart) {
+            HandOnHeartView()
+        }
+    }
+
+    /// One of the short tools under the feelings: a white tile with an icon.
+    private func shortTool(symbol: String, title: Text, text: Text, id: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            VStack(alignment: .leading, spacing: 6) {
+                Image(systemName: symbol)
+                    .font(.title3)
+                    .foregroundStyle(HardMoment.accent)
+                title
+                    .font(.subheadline.weight(.semibold))
+                text
+                    .font(.caption)
+                    .foregroundStyle(HardMoment.inkSoft)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .foregroundStyle(HardMoment.ink)
+            .padding(14)
+            .frame(maxWidth: .infinity, minHeight: 104, alignment: .topLeading)
+            .background(.white, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(HardMoment.border))
+            .contentShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier(id)
     }
 
     private var hasBox: Bool {

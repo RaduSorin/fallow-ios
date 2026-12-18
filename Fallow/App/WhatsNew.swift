@@ -19,6 +19,10 @@ enum WhatsNew {
     }
 
     static let editions: [Edition] = [
+        Edition(id: "2026-12-e", shipped: "2026-12-07", items: [
+            Item(symbol: "eye", title: "5-4-3-2-1", text: "For a hard moment: five things you see, four you can touch, three you hear, two you smell, one you taste. One tap for each."),
+            Item(symbol: "heart", title: "Hand on heart", text: "Thirty seconds with a slow beat you feel in the iPhone and a few kind words to yourself."),
+        ]),
         Edition(id: "2026-12-d", shipped: "2026-12-06", items: [
             Item(symbol: "square.grid.2x2", title: "A simpler Today", text: "The intention on top, how the day feels, then a few tiles: the weekly letter, the weekly exercise, the need of the week and a hard moment. Nothing to choose: a tile shows on its day."),
             Item(symbol: "snowflake", title: "In the colours of the season", text: "Snow and a tree in December, petals in spring. Turn it off in Me if you prefer it still."),
