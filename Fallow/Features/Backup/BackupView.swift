@@ -33,9 +33,10 @@ struct BackupView: View {
     @State private var exportDocument: FallowDocument?
     @State private var importing = false
     @State private var importedData: Data?
-    @State private var replacement: VaultContents?
+    /// An opened file, waiting for "add" or "replace".
+    @State private var opened: TransferFile.Opened?
     /// Made inside the passphrase sheet, shown once it has closed (one sheet at a time).
-    @State private var afterSheet: (document: FallowDocument?, contents: VaultContents?) = (nil, nil)
+    @State private var afterSheet: (document: FallowDocument?, opened: TransferFile.Opened?) = (nil, nil)
     @State private var message: LocalizedStringResource?
 
     var body: some View {
@@ -93,7 +94,7 @@ struct BackupView: View {
         .navigationTitle(Text("Backup and transfer"))
         .sheet(item: $asking, onDismiss: {
             exportDocument = afterSheet.document
-            replacement = afterSheet.contents
+            opened = afterSheet.opened
             afterSheet = (nil, nil)
         }) { mode in
             PassphraseSheet(mode: mode) { passphrase in
@@ -122,19 +123,24 @@ struct BackupView: View {
             }
         }
         .confirmationDialog(
-            Text("Replace what is on this iPhone?"),
-            isPresented: Binding(get: { replacement != nil }, set: { if !$0 { replacement = nil } }),
+            Text("Bring in the file?"),
+            isPresented: Binding(get: { opened != nil }, set: { if !$0 { opened = nil } }),
             titleVisibility: .visible
         ) {
-            Button(role: .destructive) {
-                if let replacement { try? vault.update { $0 = TransferFile.replacing($0, with: replacement) } }
-                replacement = nil
-                message = "Everything from the file is here now."
+            Button {
+                if let opened { add(opened) }
+                opened = nil
             } label: {
-                Text("Replace")
+                Text("Add to what is here")
+            }
+            Button(role: .destructive) {
+                if let opened { replace(with: opened) }
+                opened = nil
+            } label: {
+                Text("Replace everything")
             }
         } message: {
-            Text("Your journal, months, exercises and herbarium here are replaced by the ones in the file.")
+            Text("Adding keeps everything on this iPhone and brings in only what is new in the file. Replacing swaps your journal, months, exercises and herbarium for the ones in the file.")
         }
         .alert(
             Text(message ?? ""),
@@ -168,11 +174,32 @@ struct BackupView: View {
             afterSheet.document = FallowDocument(data: data)
         case .open:
             guard let data = importedData else { return }
-            let opened = try await Task.detached { try TransferFile.openWithPhotos(data, passphrase: passphrase) }.value
+            let file = try await Task.detached { try TransferFile.openWithPhotos(data, passphrase: passphrase) }.value
             importedData = nil
-            // Unused photo files are cleaned up at the next Face ID if the person does not replace.
-            for (id, sealed) in opened.photos { try? vault.photos.write(sealed, id: id) }
-            afterSheet.contents = opened.contents
+            afterSheet.opened = file
+        }
+    }
+
+    /// Keeps everything here and brings in what is new in the file.
+    private func add(_ file: TransferFile.Opened) {
+        let photos = TransferFile.photosForMerge(file.photos, fileKey: file.contents.photoKey, currentKey: vault.contents?.photoKey)
+        for (id, sealed) in photos { try? vault.photos.write(sealed, id: id) }
+        do {
+            try vault.update { $0 = TransferFile.merging($0, with: file.contents) }
+            message = "Done. What was new in the file is here now, and nothing on this iPhone was removed."
+        } catch {
+            message = "That file could not be read."
+        }
+    }
+
+    /// Swaps what is here for the file.
+    private func replace(with file: TransferFile.Opened) {
+        for (id, sealed) in file.photos { try? vault.photos.write(sealed, id: id) }
+        do {
+            try vault.update { $0 = TransferFile.replacing($0, with: file.contents) }
+            message = "Everything from the file is here now."
+        } catch {
+            message = "That file could not be read."
         }
     }
 }

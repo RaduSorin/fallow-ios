@@ -3502,26 +3502,6 @@
         }
       }
     },
-    "Replace": {
-      "localizations": {
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Înlocuiește"
-          }
-        }
-      }
-    },
-    "Replace what is on this iPhone?": {
-      "localizations": {
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Înlocuiești ce e pe acest iPhone?"
-          }
-        }
-      }
-    },
     "Restore from iCloud": {
       "localizations": {
         "ro": {
@@ -5478,16 +5458,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Jurnalul nu a putut fi deschis. Datele tale sunt încă pe acest iPhone."
-          }
-        }
-      }
-    },
-    "Your journal, months, exercises and herbarium here are replaced by the ones in the file.": {
-      "localizations": {
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Jurnalul, lunile, exercițiile și ierbarul de aici sunt înlocuite cu cele din fișier."
           }
         }
       }
@@ -9786,6 +9756,76 @@
           "stringUnit": {
             "state": "translated",
             "value": "5-4-3-2-1"
+          }
+        }
+      }
+    },
+    "Bring in the file?": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aduci fișierul?"
+          }
+        }
+      }
+    },
+    "Add to what is here": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adaugă la ce e aici"
+          }
+        }
+      }
+    },
+    "Replace everything": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Înlocuiește tot"
+          }
+        }
+      }
+    },
+    "Adding keeps everything on this iPhone and brings in only what is new in the file. Replacing swaps your journal, months, exercises and herbarium for the ones in the file.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dacă adaugi, tot ce e pe acest iPhone rămâne și vine doar ce e nou în fișier. Dacă înlocuiești, jurnalul, lunile, exercițiile și ierbarul de aici sunt schimbate cu cele din fișier."
+          }
+        }
+      }
+    },
+    "Done. What was new in the file is here now, and nothing on this iPhone was removed.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gata. Ce era nou în fișier e acum aici și nimic de pe acest iPhone nu s-a șters."
+          }
+        }
+      }
+    },
+    "Open a file without losing anything": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deschide un fișier fără să pierzi nimic"
+          }
+        }
+      }
+    },
+    "Opening a .fallow file now asks whether to add it to what you have or replace everything. Adding keeps all you wrote here and brings in only what is new.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Când deschizi un fișier .fallow, Fallow te întreabă acum dacă îl adaugi la ce ai sau înlocuiești tot. Dacă adaugi, tot ce ai scris aici rămâne și vine doar ce e nou."
           }
         }
       }
