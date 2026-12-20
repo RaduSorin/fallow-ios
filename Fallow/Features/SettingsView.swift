@@ -13,6 +13,8 @@ struct SettingsView: View {
     @AppStorage(LockDelay.key) private var lockDelay = LockDelay.immediately.rawValue
     @State private var hintsAgain = Hints.willShowAgain
     @State private var showingWhatsNew: WhatsNew.Edition?
+    @State private var syncing = false
+    @State private var synced: MoodSync.Result?
 
     var body: some View {
         Form {
@@ -124,10 +126,34 @@ struct SettingsView: View {
                     )) {
                         Text("How the day feels, as State of Mind")
                     }
+                    if vault.contents?.settings.healthMood == true {
+                        Button {
+                            syncing = true
+                            Task {
+                                let result = await MoodSync.run(vault)
+                                syncing = false
+                                synced = result
+                            }
+                        } label: {
+                            HStack {
+                                Label { Text("Sync moods now") } icon: { Image(systemName: "arrow.triangle.2.circlepath") }
+                                if syncing {
+                                    Spacer()
+                                    ProgressView()
+                                }
+                            }
+                        }
+                        .disabled(syncing)
+                        if let synced {
+                            Text("\(synced.brought) days from Health · \(synced.sent) sent to Health")
+                                .font(.footnote)
+                                .foregroundStyle(Theme.inkMuted)
+                        }
+                    }
                 } header: {
                     Text("Apple Health")
                 } footer: {
-                    Text("After a guided exercise with a timer, its length goes to Health as mindful minutes. The face you tap on Today goes to Health as the day's mood, and moods logged in Health fill the days you did not tap. Nothing you wrote goes there.")
+                    Text("After a guided exercise with a timer, its length goes to Health as mindful minutes. The faces you set in Fallow, today or on an earlier day, go to Health as the day's mood, and every mood other apps logged in Health comes into Fallow. Fallow only changes what it wrote and deletes nothing there. Nothing you wrote goes there.")
                 }
             }
 

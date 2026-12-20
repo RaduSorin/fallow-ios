@@ -110,8 +110,8 @@ extension VaultContents {
             guard !text.isEmpty, let date = DayKey.date(entry.day) else { return }
             save(Note(date: entry.day, month: MonthID(date), kind: .free, text: text, createdAt: entry.createdAt))
         case .mood:
-            guard let value = entry.feeling, DayMood(rawValue: value) != nil else { return }
-            moods[entry.day] = value
+            guard let value = entry.feeling, let mood = DayMood(rawValue: value) else { return }
+            chooseMood(mood, on: entry.day)
         case .pause:
             addPause(feeling: entry.feeling.flatMap(PauseFeeling.init(rawValue:)), trigger: entry.text, day: entry.day, at: entry.createdAt)
         }

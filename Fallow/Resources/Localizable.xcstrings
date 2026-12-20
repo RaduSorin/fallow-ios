@@ -402,16 +402,6 @@
         }
       }
     },
-    "A photo could not be added.": {
-      "localizations": {
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O poză nu a putut fi adăugată."
-          }
-        }
-      }
-    },
     "A plant for the herbarium": {
       "localizations": {
         "ro": {
@@ -528,16 +518,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Adaugă exerciții în bancă, din Eu, ca să le alegi aici."
-          }
-        }
-      }
-    },
-    "Add photos": {
-      "localizations": {
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Adaugă poze"
           }
         }
       }
@@ -2212,16 +2192,6 @@
         }
       }
     },
-    "Kept encrypted with your journal, without location or camera details.": {
-      "localizations": {
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Păstrate criptat cu jurnalul tău, fără locație sau detalii despre cameră."
-          }
-        }
-      }
-    },
     "Kept in your journal": {
       "localizations": {
         "ro": {
@@ -3268,16 +3238,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fotografiile în fișierul .fallow"
-          }
-        }
-      }
-    },
-    "Photos stay locked": {
-      "localizations": {
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fotografiile rămân încuiate"
           }
         }
       }
@@ -4848,16 +4808,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Deblochează"
-          }
-        }
-      }
-    },
-    "Up to four per note. They are encrypted with your journal and travel in the .fallow file.": {
-      "localizations": {
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Până la patru pe notă. Sunt criptate odată cu jurnalul și călătoresc în fișierul .fallow."
           }
         }
       }
@@ -8930,16 +8880,6 @@
         }
       }
     },
-    "After a guided exercise with a timer, its length goes to Health as mindful minutes. The face you tap on Today goes to Health as the day's mood, and moods logged in Health fill the days you did not tap. Nothing you wrote goes there.": {
-      "localizations": {
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "După un exercițiu ghidat cu cronometru, durata lui ajunge în Sănătate ca minute de mindfulness. Fața pe care o atingi pe Azi ajunge în Sănătate ca dispoziția zilei, iar dispozițiile notate în Sănătate completează zilele în care n-ai atins nimic. Nimic din ce ai scris nu ajunge acolo."
-          }
-        }
-      }
-    },
     "Anger": {
       "localizations": {
         "ro": {
@@ -9826,6 +9766,226 @@
           "stringUnit": {
             "state": "translated",
             "value": "Când deschizi un fișier .fallow, Fallow te întreabă acum dacă îl adaugi la ce ai sau înlocuiești tot. Dacă adaugi, tot ce ai scris aici rămâne și vine doar ce e nou."
+          }
+        }
+      }
+    },
+    "How the days were": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cum au fost zilele"
+          }
+        }
+      }
+    },
+    "Year before": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anul dinainte"
+          }
+        }
+      }
+    },
+    "Year after": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anul următor"
+          }
+        }
+      }
+    },
+    "Tap a month to see its days and to set a day you missed.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atinge o lună ca să-i vezi zilele și să completezi o zi pe care ai sărit-o."
+          }
+        }
+      }
+    },
+    "%lld good · %lld so-so · %lld hard": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld bune · %lld așa și așa · %lld grele"
+          }
+        }
+      }
+    },
+    "Days marked with a heart came from Apple Health and are changed there. What you set here goes to Health too.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zilele cu o inimă vin din Apple Health și se schimbă acolo. Ce alegi aici ajunge și în Health."
+          }
+        }
+      }
+    },
+    "From Apple Health": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Din Apple Health"
+          }
+        }
+      }
+    },
+    "Another app logged this day in Health. Fallow only shows it; change it in the Health app.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Altă aplicație a notat ziua asta în Health. Fallow doar o arată; o schimbi din aplicația Sănătate."
+          }
+        }
+      }
+    },
+    "Nothing set": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nimic ales"
+          }
+        }
+      }
+    },
+    "%@, %lld of 10": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, %lld din 10"
+          }
+        }
+      }
+    },
+    "How was this day?": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cum a fost ziua asta?"
+          }
+        }
+      }
+    },
+    "Take it off in Fallow": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scoate-o din Fallow"
+          }
+        }
+      }
+    },
+    "Sync moods now": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sincronizează stările acum"
+          }
+        }
+      }
+    },
+    "%lld days from Health · %lld sent to Health": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld zile din Health · %lld trimise în Health"
+          }
+        }
+      }
+    },
+    "After a guided exercise with a timer, its length goes to Health as mindful minutes. The faces you set in Fallow, today or on an earlier day, go to Health as the day's mood, and every mood other apps logged in Health comes into Fallow. Fallow only changes what it wrote and deletes nothing there. Nothing you wrote goes there.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "După un exercițiu ghidat cu cronometru, durata lui ajunge în Health ca minute de mindfulness. Fețele alese în Fallow, azi sau într-o zi trecută, ajung în Health ca starea zilei, iar toate stările notate în Health de alte aplicații vin în Fallow. Fallow schimbă doar ce a scris el și nu șterge nimic acolo. Nimic din ce ai scris nu ajunge acolo."
+          }
+        }
+      }
+    },
+    "How hard was it?": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cât de greu a fost?"
+          }
+        }
+      }
+    },
+    "1 very easy · 10 impossibly hard": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 foarte ușor · 10 imposibil de greu"
+          }
+        }
+      }
+    },
+    "%lld of 10": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld din 10"
+          }
+        }
+      }
+    },
+    "Your whole Health history": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tot istoricul din Health"
+          }
+        }
+      }
+    },
+    "In Month: every day you logged, a year at a time. Open a month and set a day you missed; it goes to Apple Health too.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "În Lună: fiecare zi notată, an cu an. Deschide o lună și completează o zi pe care ai sărit-o; ajunge și în Apple Health."
+          }
+        }
+      }
+    },
+    "With the Health link on, every mood logged in Health comes into Fallow, not only the last month. Fallow never changes what other apps wrote.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cu legătura cu Health pornită, toate stările notate în Health vin în Fallow, nu doar ultima lună. Fallow nu schimbă niciodată ce au scris alte aplicații."
+          }
+        }
+      }
+    },
+    "After the face, you can give the day a score from 1, very easy, to 10, impossibly hard.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "După față, poți da zilei o notă de la 1, foarte ușor, la 10, imposibil de greu."
           }
         }
       }

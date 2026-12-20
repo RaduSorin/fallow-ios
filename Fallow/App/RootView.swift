@@ -102,7 +102,7 @@ struct MainTabs: View {
                 if copy?.cleanKeptLetters() == true {
                     try? vault.update { _ = $0.cleanKeptLetters() }
                 }
-                // The last month of moods from Apple Health, when that is on.
+                // Moods with Apple Health, both ways, when that is on.
                 await MoodSync.run(vault)
             }
             .onChange(of: router.pending, initial: true) { _, route in

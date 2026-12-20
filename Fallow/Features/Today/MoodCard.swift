@@ -29,6 +29,9 @@ struct MoodCard: View {
                 }
             }
             .sensoryFeedback(.selection, trigger: chosen)
+            if chosen != nil {
+                MoodScoreRow(day: todayKey)
+            }
             week
             if !linked, MoodHealth.isAvailable {
                 Button {
@@ -122,7 +125,7 @@ struct MoodMonthCard: View {
     var body: some View {
         let days = vault.contents?.moodDays(in: month) ?? []
         let tapped = days.compactMap { $0.mood }
-        if !tapped.isEmpty {
+        if !tapped.isEmpty || !(vault.contents?.moods.isEmpty ?? true) {
             NotebookCard {
                 HStack(alignment: .firstTextBaseline) {
                     SpecimenLabel(text: "Days")
@@ -146,6 +149,12 @@ struct MoodMonthCard: View {
                 }
                 .font(.caption2)
                 .foregroundStyle(Theme.inkMuted)
+                NavigationLink {
+                    MoodHistoryView()
+                } label: {
+                    Label { Text("How the days were") } icon: { Image(systemName: "calendar") }
+                }
+                .buttonStyle(.fallowRow)
             }
         }
     }
@@ -173,5 +182,49 @@ struct MoodMonthCard: View {
             .frame(width: 9, height: 9)
             text
         }
+    }
+}
+
+/// "How hard was it?": an optional score from 1 (very easy) to 10 (impossibly hard), under the
+/// faces. The face follows the score; the same number again takes the score off.
+struct MoodScoreRow: View {
+    @Environment(Vault.self) private var vault
+    let day: String
+
+    var body: some View {
+        let score = vault.contents?.score(on: day)
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(alignment: .firstTextBaseline) {
+                Text("How hard was it?")
+                    .font(.caption)
+                    .foregroundStyle(Theme.inkMuted)
+                Spacer()
+                Text("1 very easy · 10 impossibly hard")
+                    .font(.caption2)
+                    .foregroundStyle(Theme.inkMuted)
+            }
+            HStack(spacing: 3) {
+                ForEach(1...10, id: \.self) { value in
+                    Button {
+                        try? vault.update { $0.chooseScore(value, on: day) }
+                        MoodHealthSwitch.tapped(vault)
+                    } label: {
+                        Text(verbatim: String(value))
+                            .font(.subheadline.weight(score == value ? .semibold : .regular).monospacedDigit())
+                            .foregroundStyle(score == value ? Theme.onMoss : Theme.ink)
+                            .frame(maxWidth: .infinity, minHeight: 36)
+                            .background(score == value ? Theme.moss : Theme.paper.opacity(0.6), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+                            .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(score == value ? Theme.moss : Theme.cardBorder))
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(Text("\(value) of 10"))
+                    .accessibilityAddTraits(score == value ? .isSelected : [])
+                }
+            }
+            .sensoryFeedback(.selection, trigger: score)
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(Text("How hard was it?"))
     }
 }
