@@ -42,8 +42,8 @@ struct VaultContents: Codable, Equatable, Sendable {
     var wheel: [String]?
     /// The link with Apple Health's moods: days that came from there, and what Fallow wrote.
     var moodHealth: MoodHealthState?
-    /// Day to how hard it was, 1 (very easy) to 10 (impossibly hard), when a score was given.
-    var dayScores: [String: Int] = [:]
+    /// Day to its step on Health's scale, 1 (very unpleasant) to 7 (very pleasant), when one was chosen.
+    var dayLevels: [String: Int] = [:]
 
     init(createdAt: Date, settings: VaultSettings) {
         self.createdAt = createdAt
@@ -74,7 +74,7 @@ struct VaultContents: Codable, Equatable, Sendable {
         needs = try c.decodeIfPresent(NeedsBook.self, forKey: .needs)
         wheel = try c.decodeIfPresent([String].self, forKey: .wheel)
         moodHealth = try c.decodeIfPresent(MoodHealthState.self, forKey: .moodHealth)
-        dayScores = try c.decodeIfPresent([String: Int].self, forKey: .dayScores) ?? [:]
+        dayLevels = try c.decodeIfPresent([String: Int].self, forKey: .dayLevels) ?? [:]
     }
 
     func plan(for month: MonthID) -> MonthPlan? {

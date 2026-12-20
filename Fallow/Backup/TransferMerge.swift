@@ -66,7 +66,7 @@ extension TransferFile {
         next.draft = current.draft ?? file.draft
         next.wheel = current.wheel ?? file.wheel
         next.moodHealth = current.moodHealth ?? file.moodHealth
-        next.dayScores = current.dayScores.merging(file.dayScores) { mine, _ in mine }
+        next.dayLevels = current.dayLevels.merging(file.dayLevels) { mine, _ in mine }
         next.pauses = union(current.pauses, file.pauses).sorted { $0.at < $1.at }
         next.sleepLog = current.sleepLog.merging(file.sleepLog) { mine, _ in mine }
         next.yearLetters = current.yearLetters.merging(file.yearLetters) { mine, _ in mine }

@@ -9860,16 +9860,6 @@
         }
       }
     },
-    "%@, %lld of 10": {
-      "localizations": {
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@, %lld din 10"
-          }
-        }
-      }
-    },
     "How was this day?": {
       "localizations": {
         "ro": {
@@ -9920,36 +9910,6 @@
         }
       }
     },
-    "How hard was it?": {
-      "localizations": {
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cât de greu a fost?"
-          }
-        }
-      }
-    },
-    "1 very easy · 10 impossibly hard": {
-      "localizations": {
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "1 foarte ușor · 10 imposibil de greu"
-          }
-        }
-      }
-    },
-    "%lld of 10": {
-      "localizations": {
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld din 10"
-          }
-        }
-      }
-    },
     "Your whole Health history": {
       "localizations": {
         "ro": {
@@ -9980,12 +9940,102 @@
         }
       }
     },
-    "After the face, you can give the day a score from 1, very easy, to 10, impossibly hard.": {
+    "More exactly, as in Health": {
       "localizations": {
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "După față, poți da zilei o notă de la 1, foarte ușor, la 10, imposibil de greu."
+            "value": "Mai exact, ca în Health"
+          }
+        }
+      }
+    },
+    "After the face, you can pick one of the seven steps Apple Health uses, from very unpleasant to very pleasant. It is optional.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "După față, poți alege una din cele șapte trepte din Apple Health, de la foarte neplăcută la foarte plăcută. E opțional."
+          }
+        }
+      }
+    },
+    "Very unpleasant": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foarte neplăcută"
+          }
+        }
+      }
+    },
+    "Unpleasant": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neplăcută"
+          }
+        }
+      }
+    },
+    "Slightly unpleasant": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ușor neplăcută"
+          }
+        }
+      }
+    },
+    "Neutral": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neutră"
+          }
+        }
+      }
+    },
+    "Slightly pleasant": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ușor plăcută"
+          }
+        }
+      }
+    },
+    "Pleasant": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plăcută"
+          }
+        }
+      }
+    },
+    "Very pleasant": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foarte plăcută"
+          }
+        }
+      }
+    },
+    "%@, %@": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, %2$@"
           }
         }
       }

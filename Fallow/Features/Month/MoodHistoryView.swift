@@ -193,7 +193,6 @@ struct MoodMonthHistoryView: View {
                 Text(verbatim: String(number))
                     .font(.caption2)
                     .foregroundStyle(Theme.inkMuted)
-                let score = vault.contents?.score(on: day)
                 ZStack(alignment: .topTrailing) {
                     if let mood {
                         PauseFace(mouth: mood.mouth)
@@ -203,12 +202,6 @@ struct MoodMonthHistoryView: View {
                         Circle()
                             .strokeBorder(Theme.cardBorder, style: StrokeStyle(lineWidth: 1, dash: [2, 2]))
                             .frame(width: 26, height: 26)
-                    }
-                    if let score {
-                        Text(verbatim: String(score))
-                            .font(.system(size: 9, weight: .semibold).monospacedDigit())
-                            .foregroundStyle(Theme.ink)
-                            .offset(x: 6, y: 18)
                     }
                     if fromHealth {
                         Image(systemName: "heart.fill")
@@ -228,7 +221,7 @@ struct MoodMonthHistoryView: View {
 
     private func accessibilityValue(_ day: String, mood: DayMood?) -> Text {
         guard let mood else { return Text("Nothing set") }
-        if let score = vault.contents?.score(on: day) { return Text("\(Text(mood.label)), \(score) of 10") }
+        if let level = vault.contents?.level(on: day) { return Text("\(Text(mood.label)), \(Text(MoodScale.label(level: level)))") }
         return Text(mood.label)
     }
 
@@ -287,7 +280,7 @@ private struct MoodDaySheet: View {
             }
             .sensoryFeedback(.selection, trigger: chosen)
             if chosen != nil {
-                MoodScoreRow(day: day)
+                MoodLevelRow(day: day)
                 Button {
                     try? vault.update { $0.chooseMood(nil, on: day) }
                     dismiss()

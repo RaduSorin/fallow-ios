@@ -22,7 +22,7 @@ enum WhatsNew {
         Edition(id: "2026-12-g", shipped: "2026-12-21", items: [
             Item(symbol: "calendar", title: "How the days were", text: "In Month: every day you logged, a year at a time. Open a month and set a day you missed; it goes to Apple Health too."),
             Item(symbol: "heart", title: "Your whole Health history", text: "With the Health link on, every mood logged in Health comes into Fallow, not only the last month. Fallow never changes what other apps wrote."),
-            Item(symbol: "number", title: "How hard was it?", text: "After the face, you can give the day a score from 1, very easy, to 10, impossibly hard."),
+            Item(symbol: "slider.horizontal.3", title: "More exactly, as in Health", text: "After the face, you can pick one of the seven steps Apple Health uses, from very unpleasant to very pleasant. It is optional."),
         ]),
         Edition(id: "2026-12-f", shipped: "2026-12-18", items: [
             Item(symbol: "square.and.arrow.down", title: "Open a file without losing anything", text: "Opening a .fallow file now asks whether to add it to what you have or replace everything. Adding keeps all you wrote here and brings in only what is new."),

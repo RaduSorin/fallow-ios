@@ -2,43 +2,44 @@ import Foundation
 import Testing
 @testable import Fallow
 
-/// The whole mood history with Apple Health, earlier days and the 1–10 score.
+/// The whole mood history with Apple Health, earlier days and Health's seven steps.
 struct MoodHistoryTests {
     func vault() -> VaultContents {
         VaultContents(createdAt: Date(timeIntervalSince1970: 1_790_000_000), settings: VaultSettings())
     }
 
-    @Test func theScoreRunsAgainstHealthsScale() {
-        #expect(MoodScale.valence(score: 1) == 1)
-        #expect(MoodScale.valence(score: 10) == -1)
-        for score in 1...10 {
-            #expect(MoodScale.score(valence: MoodScale.valence(score: score)) == score)
+    @Test func theStepsAreHealthsSeven() {
+        #expect(MoodScale.valence(level: 4) == 0)
+        #expect(MoodScale.level(valence: -1) == 1)
+        #expect(MoodScale.level(valence: 1) == 7)
+        #expect(MoodScale.level(valence: 0) == 4)
+        for level in 1...7 {
+            #expect(MoodScale.level(valence: MoodScale.valence(level: level)) == level)
         }
-        #expect(MoodScale.score(valence: 0) == 6)
-        #expect(DayMood(score: 3) == .good)
-        #expect(DayMood(score: 4) == .soSo)
-        #expect(DayMood(score: 7) == .soSo)
-        #expect(DayMood(score: 8) == .hard)
+        #expect(DayMood(level: 2) == .hard)
+        #expect(DayMood(level: 3) == .soSo)
+        #expect(DayMood(level: 5) == .soSo)
+        #expect(DayMood(level: 6) == .good)
         // A face alone keeps its face when it comes back from Health.
         for mood in DayMood.allCases {
-            #expect(DayMood(score: MoodScale.score(valence: MoodScale.valence(mood: mood))) == mood)
+            #expect(DayMood(level: MoodScale.level(valence: MoodScale.valence(mood: mood))) == mood)
         }
     }
 
-    @Test func aScoreSetsTheFaceAndAnotherFaceDropsIt() {
+    @Test func aStepSetsTheFaceAndAnotherFaceDropsIt() {
         var c = vault()
-        c.chooseScore(9, on: "2026-12-10")
+        c.chooseLevel(1, on: "2026-12-10")
         #expect(c.mood(on: "2026-12-10") == .hard)
-        #expect(c.score(on: "2026-12-10") == 9)
+        #expect(c.level(on: "2026-12-10") == 1)
 
         c.chooseMood(.hard, on: "2026-12-10")
-        #expect(c.score(on: "2026-12-10") == 9)
+        #expect(c.level(on: "2026-12-10") == 1)
         c.chooseMood(.good, on: "2026-12-10")
-        #expect(c.score(on: "2026-12-10") == nil)
+        #expect(c.level(on: "2026-12-10") == nil)
 
-        c.chooseScore(2, on: "2026-12-11")
-        c.chooseScore(2, on: "2026-12-11")
-        #expect(c.score(on: "2026-12-11") == nil)
+        c.chooseLevel(7, on: "2026-12-11")
+        c.chooseLevel(7, on: "2026-12-11")
+        #expect(c.level(on: "2026-12-11") == nil)
         #expect(c.mood(on: "2026-12-11") == .good)
     }
 
@@ -51,7 +52,7 @@ struct MoodHistoryTests {
         #expect(c.mood(on: "2026-12-10") == .good)
         // From Health, any age.
         #expect(c.mood(on: "2025-03-02") == .hard)
-        #expect(c.score(on: "2025-03-02") == 10)
+        #expect(c.level(on: "2025-03-02") == 1)
         #expect(c.moodIsFromHealth("2025-03-02"))
         #expect(c.moodYears(now: DayKey.date("2026-12-20")!) == [2025, 2026])
 
@@ -66,19 +67,19 @@ struct MoodHistoryTests {
     @Test func onlyFallowsOwnDaysGoToHealthAndOnlyOnce() throws {
         var c = vault()
         c.chooseMood(.soSo, on: "2026-12-10")
-        c.chooseScore(8, on: "2026-11-02")
+        c.chooseLevel(2, on: "2026-11-02")
         c.syncMoods(fromHealth: ["2026-12-01": 0.6])
 
         let pending = c.moodsToWrite
         #expect(Set(pending.keys) == ["2026-12-10", "2026-11-02"])
-        #expect(pending["2026-11-02"] == MoodScale.valence(score: 8))
+        #expect(pending["2026-11-02"] == MoodScale.valence(level: 2))
         #expect(pending["2026-12-10"] == MoodScale.valence(mood: .soSo))
 
         for (day, valence) in pending { c.markWritten(valence, on: day) }
         #expect(c.moodsToWrite.isEmpty)
 
         // Changing an earlier day sends it again; taking one off sends nothing (nothing is deleted).
-        c.chooseScore(3, on: "2026-11-02")
+        c.chooseLevel(6, on: "2026-11-02")
         c.chooseMood(nil, on: "2026-12-10")
         #expect(Array(c.moodsToWrite.keys) == ["2026-11-02"])
     }
@@ -88,7 +89,7 @@ struct MoodHistoryTests {
         c.syncMoods(fromHealth: ["2026-12-10": -1])
         c.setMood(.good, on: "2026-12-10")
         #expect(!c.moodIsFromHealth("2026-12-10"))
-        #expect(c.score(on: "2026-12-10") == nil)
+        #expect(c.level(on: "2026-12-10") == nil)
         #expect(c.moodsToWrite["2026-12-10"] == MoodScale.valence(mood: .good))
     }
 

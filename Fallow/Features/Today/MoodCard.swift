@@ -30,7 +30,7 @@ struct MoodCard: View {
             }
             .sensoryFeedback(.selection, trigger: chosen)
             if chosen != nil {
-                MoodScoreRow(day: todayKey)
+                MoodLevelRow(day: todayKey)
             }
             week
             if !linked, MoodHealth.isAvailable {
@@ -185,46 +185,48 @@ struct MoodMonthCard: View {
     }
 }
 
-/// "How hard was it?": an optional score from 1 (very easy) to 10 (impossibly hard), under the
-/// faces. The face follows the score; the same number again takes the score off.
-struct MoodScoreRow: View {
+/// The finer step, as in Apple Health: seven plain dots from very unpleasant to very pleasant,
+/// under the faces. Optional, no numbers, nothing better or worse marked; only the chosen
+/// step's word shows. The face follows the step; the same dot again takes the step off.
+struct MoodLevelRow: View {
     @Environment(Vault.self) private var vault
     let day: String
 
     var body: some View {
-        let score = vault.contents?.score(on: day)
-        VStack(alignment: .leading, spacing: 6) {
+        let level = vault.contents?.level(on: day)
+        VStack(alignment: .leading, spacing: 4) {
             HStack(alignment: .firstTextBaseline) {
-                Text("How hard was it?")
+                Text("More exactly, as in Health")
                     .font(.caption)
                     .foregroundStyle(Theme.inkMuted)
                 Spacer()
-                Text("1 very easy · 10 impossibly hard")
-                    .font(.caption2)
-                    .foregroundStyle(Theme.inkMuted)
+                if let level {
+                    Text(MoodScale.label(level: level))
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(Theme.moss)
+                }
             }
-            HStack(spacing: 3) {
-                ForEach(1...10, id: \.self) { value in
+            HStack(spacing: 0) {
+                ForEach(1...MoodScale.steps, id: \.self) { value in
                     Button {
-                        try? vault.update { $0.chooseScore(value, on: day) }
+                        try? vault.update { $0.chooseLevel(value, on: day) }
                         MoodHealthSwitch.tapped(vault)
                     } label: {
-                        Text(verbatim: String(value))
-                            .font(.subheadline.weight(score == value ? .semibold : .regular).monospacedDigit())
-                            .foregroundStyle(score == value ? Theme.onMoss : Theme.ink)
-                            .frame(maxWidth: .infinity, minHeight: 36)
-                            .background(score == value ? Theme.moss : Theme.paper.opacity(0.6), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
-                            .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(score == value ? Theme.moss : Theme.cardBorder))
+                        Circle()
+                            .fill(level == value ? Theme.moss : Theme.paper.opacity(0.6))
+                            .overlay(Circle().strokeBorder(level == value ? Theme.moss : Theme.cardBorder, lineWidth: 1.5))
+                            .frame(width: 18, height: 18)
+                            .frame(maxWidth: .infinity, minHeight: 44)
                             .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel(Text("\(value) of 10"))
-                    .accessibilityAddTraits(score == value ? .isSelected : [])
+                    .accessibilityLabel(Text(MoodScale.label(level: value)))
+                    .accessibilityAddTraits(level == value ? .isSelected : [])
                 }
             }
-            .sensoryFeedback(.selection, trigger: score)
+            .sensoryFeedback(.selection, trigger: level)
         }
         .accessibilityElement(children: .contain)
-        .accessibilityLabel(Text("How hard was it?"))
+        .accessibilityLabel(Text("More exactly, as in Health"))
     }
 }
