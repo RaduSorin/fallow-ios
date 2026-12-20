@@ -19,6 +19,9 @@ enum WhatsNew {
     }
 
     static let editions: [Edition] = [
+        Edition(id: "2026-12-f", shipped: "2026-12-18", items: [
+            Item(symbol: "square.and.arrow.down", title: "Open a file without losing anything", text: "Opening a .fallow file now asks whether to add it to what you have or replace everything. Adding keeps all you wrote here and brings in only what is new."),
+        ]),
         Edition(id: "2026-12-e", shipped: "2026-12-07", items: [
             Item(symbol: "eye", title: "5-4-3-2-1", text: "For a hard moment: five things you see, four you can touch, three you hear, two you smell, one you taste. One tap for each."),
             Item(symbol: "heart", title: "Hand on heart", text: "Thirty seconds with a slow beat you feel in the iPhone and a few kind words to yourself."),
