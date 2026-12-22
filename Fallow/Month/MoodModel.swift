@@ -16,6 +16,25 @@ enum DayMood: Int, Codable, CaseIterable, Sendable, Identifiable {
         }
     }
 
+    /// The face for one of Health's seven steps: the two unpleasant ones are hard, the two
+    /// pleasant ones good, the three in the middle so-so.
+    init(level: Int) {
+        switch level {
+        case ...2: self = .hard
+        case 3...5: self = .soSo
+        default: self = .good
+        }
+    }
+
+    /// The step a face alone stands for: unpleasant, neutral or pleasant.
+    var level: Int {
+        switch self {
+        case .hard: 2
+        case .soSo: 4
+        case .good: 6
+        }
+    }
+
     var mouth: PauseMouth {
         switch self {
         case .hard: .down
@@ -30,9 +49,14 @@ extension VaultContents {
         moods[day].flatMap(DayMood.init(rawValue:))
     }
 
-    /// Taps the same mood again to take it off.
+    /// The day's step on Health's scale, 1 (very unpleasant) to 7 (very pleasant), when one was chosen.
+    func level(on day: String) -> Int? {
+        dayLevels[day]
+    }
+
+    /// Taps the same mood again to take it off. A step that no longer fits the face goes.
     mutating func setMood(_ mood: DayMood, on day: String) {
-        moods[day] = moods[day] == mood.rawValue ? nil : mood.rawValue
+        chooseMood(moods[day] == mood.rawValue ? nil : mood, on: day)
     }
 
     /// The month's days up to today, oldest first, with their mood if one was tapped.
@@ -109,5 +133,127 @@ extension VaultContents {
             if level != .chat, !title.isEmpty { lines.append("Next Friday's exercise: \(title)") }
         }
         return lines.joined(separator: "\n")
+    }
+}
+
+/// What Fallow knows about its link with Apple Health's moods: the days whose mood came from
+/// another app (shown, never changed here) and what Fallow itself last wrote there.
+struct MoodHealthState: Codable, Equatable, Sendable {
+    /// Days filled from Health, written by another app (the Health app, the watch).
+    var fromHealth: Set<String> = []
+    /// Day to the valence Fallow last wrote to Health for it.
+    var written: [String: Double] = [:]
+}
+
+extension VaultContents {
+    /// Whether the day's mood came from another app in Apple Health (then it only shows here).
+    func moodIsFromHealth(_ day: String) -> Bool {
+        moodHealth?.fromHealth.contains(day) ?? false
+    }
+
+    /// Sets the day's mood exactly (nil takes it off in Fallow only). The day is Fallow's own
+    /// from now on, so it is the one sent to Health.
+    mutating func chooseMood(_ mood: DayMood?, on day: String) {
+        moods[day] = mood?.rawValue
+        if let level = dayLevels[day], mood.map({ DayMood(level: level) != $0 }) ?? true { dayLevels[day] = nil }
+        moodHealth?.fromHealth.remove(day)
+    }
+
+    /// Gives the day one of Health's seven steps; the face follows it. The same step again takes
+    /// it off (the face stays).
+    mutating func chooseLevel(_ level: Int, on day: String) {
+        let level = min(7, max(1, level))
+        if dayLevels[day] == level {
+            dayLevels[day] = nil
+        } else {
+            dayLevels[day] = level
+            moods[day] = DayMood(level: level).rawValue
+        }
+        moodHealth?.fromHealth.remove(day)
+    }
+
+    /// What goes to Health for the day: its step when there is one, else its face.
+    func moodValence(on day: String) -> Double? {
+        if let level = dayLevels[day] { return MoodScale.valence(level: level) }
+        return mood(on: day).map(MoodScale.valence(mood:))
+    }
+
+    /// Brings in the moods other apps logged in Health (day to Health's valence, -1 to 1). A day
+    /// with nothing in Fallow takes Health's mood; a day that came from Health follows it when it
+    /// changes there; a day set in Fallow stays. True when something changed.
+    @discardableResult
+    mutating func syncMoods(fromHealth others: [String: Double]) -> Bool {
+        let before = (moods, dayLevels, moodHealth)
+        var state = moodHealth ?? MoodHealthState()
+        for (day, valence) in others {
+            let level = MoodScale.level(valence: valence)
+            let mood = DayMood(level: level)
+            if moods[day] == nil || state.fromHealth.contains(day) {
+                moods[day] = mood.rawValue
+                dayLevels[day] = level
+                state.fromHealth.insert(day)
+            } else if state.written[day] == nil, dayLevels[day] == nil, moods[day] == mood.rawValue {
+                // Filled from Health before Fallow kept track: it is Health's, not a copy to send.
+                dayLevels[day] = level
+                state.fromHealth.insert(day)
+            }
+        }
+        moodHealth = state
+        return before.0 != moods || before.1 != dayLevels || before.2 != moodHealth
+    }
+
+    /// Fallow's own days whose mood is not in Health yet, or not as it is now (day to valence).
+    var moodsToWrite: [String: Double] {
+        var result: [String: Double] = [:]
+        for day in moods.keys where !moodIsFromHealth(day) {
+            if let valence = moodValence(on: day), moodHealth?.written[day] != valence { result[day] = valence }
+        }
+        return result
+    }
+
+    mutating func markWritten(_ valence: Double, on day: String) {
+        var state = moodHealth ?? MoodHealthState()
+        state.written[day] = valence
+        moodHealth = state
+    }
+
+    /// The years with at least one mood, and this year, newest last.
+    func moodYears(now: Date = .now, calendar: Calendar = .current) -> [Int] {
+        let current = calendar.component(.year, from: now)
+        let years = Set(moods.keys.compactMap { Int($0.prefix(4)) } + [current])
+        return years.filter { $0 <= current }.sorted()
+    }
+}
+
+/// Health's State of Mind valence (-1 very unpleasant to 1 very pleasant) in the seven steps
+/// the Health app shows. A step is sent as the middle of its band, so Health shows the same step.
+enum MoodScale {
+    static let steps = 7
+
+    static func valence(level: Int) -> Double {
+        -1 + 2 * (Double(min(steps, max(1, level))) - 0.5) / Double(steps)
+    }
+
+    static func level(valence: Double) -> Int {
+        let band = Int(((min(1, max(-1, valence)) + 1) * Double(steps) / 2).rounded(.down))
+        return min(steps, max(1, band + 1))
+    }
+
+    /// A face alone: unpleasant, neutral or pleasant.
+    static func valence(mood: DayMood) -> Double {
+        valence(level: mood.level)
+    }
+
+    /// Health's own words for the steps, unpleasant first.
+    static func label(level: Int) -> LocalizedStringResource {
+        switch level {
+        case ...1: "Very unpleasant"
+        case 2: "Unpleasant"
+        case 3: "Slightly unpleasant"
+        case 4: "Neutral"
+        case 5: "Slightly pleasant"
+        case 6: "Pleasant"
+        default: "Very pleasant"
+        }
     }
 }

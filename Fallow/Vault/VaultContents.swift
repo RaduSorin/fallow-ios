@@ -40,6 +40,10 @@ struct VaultContents: Codable, Equatable, Sendable {
     /// The anger wheel's slices, in order. Nil: the starter ones in the app's language.
     /// Mirrored to the widget snapshot, because the wheel opens without Face ID and on the watch.
     var wheel: [String]?
+    /// The link with Apple Health's moods: days that came from there, and what Fallow wrote.
+    var moodHealth: MoodHealthState?
+    /// Day to its step on Health's scale, 1 (very unpleasant) to 7 (very pleasant), when one was chosen.
+    var dayLevels: [String: Int] = [:]
 
     init(createdAt: Date, settings: VaultSettings) {
         self.createdAt = createdAt
@@ -69,6 +73,8 @@ struct VaultContents: Codable, Equatable, Sendable {
         openedLetters = try c.decodeIfPresent([String].self, forKey: .openedLetters) ?? []
         needs = try c.decodeIfPresent(NeedsBook.self, forKey: .needs)
         wheel = try c.decodeIfPresent([String].self, forKey: .wheel)
+        moodHealth = try c.decodeIfPresent(MoodHealthState.self, forKey: .moodHealth)
+        dayLevels = try c.decodeIfPresent([String: Int].self, forKey: .dayLevels) ?? [:]
     }
 
     func plan(for month: MonthID) -> MonthPlan? {

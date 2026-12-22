@@ -58,14 +58,29 @@ struct MainTabs: View {
     private var coming: Herb? {
         guard selection != .herbarium, landing == nil, run.session == nil,
               let book = vault.contents?.herbarium, book.quiet != true,
-              let id = book.pending.first(where: { !later.contains($0) }) else { return nil }
+              let id = book.pending.first(where: { !later.contains($0) && !(book.found ?? []).contains($0) }) else { return nil }
         return Herb.find(id)
+    }
+
+    /// Plants of the new catalogue found in what was already written, shown together once.
+    private var found: [Herb] {
+        guard selection != .herbarium, landing == nil, run.session == nil,
+              let book = vault.contents?.herbarium, book.quiet != true else { return [] }
+        return book.foundPending.filter { !later.contains($0) }.compactMap(Herb.find)
     }
 
     var body: some View {
         tabs
             .overlay {
-                if let herb = coming {
+                if !found.isEmpty {
+                    FoundMoment(herbs: found) {
+                        landing = found.first?.id
+                        selection = .herbarium
+                    } onLater: {
+                        withAnimation { later.formUnion(found.map(\.id)) }
+                    }
+                    .transition(.opacity)
+                } else if let herb = coming {
                     HerbMoment(herb: herb) {
                         landing = herb.id
                         selection = .herbarium
@@ -102,7 +117,7 @@ struct MainTabs: View {
                 if copy?.cleanKeptLetters() == true {
                     try? vault.update { _ = $0.cleanKeptLetters() }
                 }
-                // The last month of moods from Apple Health, when that is on.
+                // Moods with Apple Health, both ways, when that is on.
                 await MoodSync.run(vault)
             }
             .onChange(of: router.pending, initial: true) { _, route in

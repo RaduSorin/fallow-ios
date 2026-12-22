@@ -93,12 +93,6 @@ struct SearchHint: Tip {
     var image: Image? { Image(systemName: "magnifyingglass") }
 }
 
-struct PhotosHint: Tip {
-    var title: Text { Text("Photos stay locked") }
-    var message: Text? { Text("Up to four per note. They are encrypted with your journal and travel in the .fallow file.") }
-    var image: Image? { Image(systemName: "lock") }
-}
-
 struct TransferHint: Tip {
     var title: Text { Text("Moving to a new iPhone") }
     var message: Text? { Text("A .fallow file holds everything, photos included, locked with a passphrase you choose. Open it in Fallow on the other iPhone.") }

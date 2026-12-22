@@ -154,6 +154,71 @@ struct HerbTests {
         #expect(Set(Herb.catalogue.map(\.id)).count == Herb.catalogue.count)
     }
 
+    @Test func theNewPlantsCountWhatWasAlreadyThere() {
+        var c = VaultContents(createdAt: start, settings: VaultSettings())
+        // Written before the herbarium started.
+        c.moods["2026-09-01"] = DayMood.good.rawValue
+        c.addPause(feeling: nil, trigger: "The meeting", day: "2026-09-02", at: start.addingTimeInterval(-500))
+        let earned = Set(c.checkHerbarium(visit: true, now: start, calendar: calendar))
+        #expect(earned.isSuperset(of: ["zi", "pauza", "pornit"]))
+        #expect(!earned.contains("pauze10"))
+        // A new book is on the newest catalogue: nothing is "found", each plant comes as usual.
+        #expect(c.herbarium?.edition == Herb.edition)
+        #expect(c.herbarium?.found == nil)
+    }
+
+    @Test func anOlderBookFindsTheNewPlantsOnce() {
+        var c = fresh()
+        c.herbarium?.edition = nil
+        c.wheel = ["Mine"]
+        c.save(note(.free))
+        let earned = c.checkHerbarium(now: start.addingTimeInterval(90), calendar: calendar)
+        #expect(Set(earned) == ["roata", "randuri"])
+        // Only the new catalogue's plant is found in the notebook; the other comes as usual.
+        #expect(c.herbarium?.found == ["roata"])
+        #expect(c.herbarium?.foundPending == ["roata"])
+        #expect(c.herbarium?.edition == Herb.edition)
+
+        c.pressPlant("roata")
+        #expect(c.herbarium?.found == nil)
+        // Later new plants come one by one.
+        c.addPause(feeling: nil, trigger: nil, day: "2026-09-22")
+        #expect(c.checkHerbarium(now: start.addingTimeInterval(200), calendar: calendar) == ["pauza"])
+        #expect(c.herbarium?.found == nil)
+    }
+
+    @Test func needsPlants() {
+        var c = fresh()
+        var book = NeedsBook()
+        let need = Need(title: "Rest")
+        book.needs = [need]
+        let gifts = (0..<10).map { Gift(needId: need.id, title: "Gift \($0)") }
+        book.gifts = gifts
+        book.series = [GiftSeries(title: "Ten", start: "2026-09-01", giftIds: gifts.map(\.id))]
+        book.given = gifts.map { GiftGiven(giftId: $0.id, needId: need.id, day: "2026-09-10") }
+        c.needs = book
+        let earned = Set(c.checkHerbarium(now: start.addingTimeInterval(60), calendar: calendar))
+        #expect(earned.isSuperset(of: ["dar", "dar10", "serie"]))
+        #expect(!earned.contains("promisiune"))
+        #expect(!earned.contains("anual"))
+    }
+
+    @Test func aLineOnAPlantsPage() {
+        var c = fresh()
+        c.setHerbLine("  It rained. ", for: "pauza")
+        #expect(c.herbarium?.line("pauza") == "It rained.")
+        c.setHerbLine("", for: "pauza")
+        #expect(c.herbarium?.lines == nil)
+    }
+
+    @Test func everyChapterHasPlants() {
+        for chapter in HerbGroup.chapters where chapter != .seasons {
+            #expect(Herb.catalogue.contains { chapter.groups.contains($0.group) })
+        }
+        #expect(Herb.monthHerb(MonthID(year: 2026, month: 1)).group == .seasons)
+        #expect(Herb.catalogue.count == 34)
+    }
+
     @MainActor
     @Test func vaultChecksTheHerbariumOnEverySave() throws {
         let file = URL.temporaryDirectory.appending(path: "herb-\(UUID().uuidString).fallow")

@@ -18,6 +18,13 @@ struct HerbBook: Codable, Equatable, Sendable {
     var lastVisit: String?
     /// No moment when a plant comes: it waits in the herbarium instead.
     var quiet: Bool?
+    /// The catalogue this book has looked through (nil: the first one, of 20 plants).
+    var edition: Int?
+    /// Plants of a new catalogue found in what was already written, shown together in one
+    /// "Found in the notebook" moment instead of one by one.
+    var found: [String]?
+    /// A line written on a plant's page, by plant id.
+    var lines: [String: String]?
 
     /// A new herbarium that sets aside what the vault already holds.
     static func starting(_ contents: VaultContents, now: Date, calendar: Calendar = .current) -> HerbBook {
@@ -25,7 +32,8 @@ struct HerbBook: Codable, Equatable, Sendable {
             since: now,
             oldMonths: contents.months.map(\.id.description),
             oldExercises: contents.exercises.map(\.id),
-            lastVisit: DayKey.string(now, calendar: calendar)
+            lastVisit: DayKey.string(now, calendar: calendar),
+            edition: Herb.edition
         )
     }
 
@@ -33,18 +41,53 @@ struct HerbBook: Codable, Equatable, Sendable {
     var pending: [String] {
         earned.keys.filter { !seen.contains($0) }.sorted { (earned[$0]!, $0) < (earned[$1]!, $1) }
     }
+
+    /// Found in the notebook and not yet pressed.
+    var foundPending: [String] {
+        let found = Set(found ?? [])
+        return pending.filter { found.contains($0) }
+    }
+
+    func line(_ id: String) -> String? {
+        lines?[id].flatMap { $0.isEmpty ? nil : $0 }
+    }
 }
 
+/// A group of plants, and the herbarium's chapters (the program sits in the last one).
 enum HerbGroup: String, CaseIterable, Sendable {
-    case firstSteps, overTime, surprises, program
+    case firstSteps, overTime, seasons, needs, hardMoments, surprises, program
 
     var title: LocalizedStringResource {
         switch self {
         case .firstSteps: "First steps"
         case .overTime: "Over time"
+        case .seasons: "Seasons"
+        case .needs: "My needs"
+        case .hardMoments: "Hard moments"
         case .surprises: "Surprises"
         case .program: "Program"
         }
+    }
+
+    /// The line under a chapter's title.
+    var intro: LocalizedStringResource {
+        switch self {
+        case .firstSteps: "The first time you did something for yourself here."
+        case .overTime: "What grows slowly, from coming back again and again."
+        case .seasons: "One plant for each month you closed with its reflection."
+        case .needs: "For the gifts you give yourself, and the needs you keep fed."
+        case .hardMoments: "Plants that grow on hard ground. They come when you stopped and took care of yourself."
+        case .surprises, .program: "They come on their own, doing what you usually do in Fallow."
+        }
+    }
+
+    static let chapters: [HerbGroup] = [.firstSteps, .overTime, .seasons, .needs, .hardMoments, .surprises]
+
+    /// The groups whose plants are on this chapter's pages.
+    var groups: [HerbGroup] { self == .surprises ? [.surprises, .program] : [self] }
+
+    var roman: String {
+        ["I", "II", "III", "IV", "V", "VI"][Self.chapters.firstIndex(of: self) ?? 0]
     }
 }
 
@@ -61,6 +104,12 @@ struct Herb: Identifiable, Sendable {
     var level: Int?
     /// Shown as a sketch with "Surprise" until it comes.
     var secret = false
+    /// From the second catalogue: counts everything in the vault, also from before the
+    /// herbarium started, so what was already done is found in the notebook.
+    var wholeHistory = false
+
+    /// The catalogue's edition. A book from an older one looks through what was written once.
+    static let edition = 2
 
     var imageName: String { "plant-\(art)" }
 
@@ -71,6 +120,8 @@ struct Herb: Identifiable, Sendable {
         Herb(id: "reflectie", group: .firstSteps, name: "Looking back", how: "Your first month's reflection.", art: "ginkgo", plant: "ginkgo"),
         Herb(id: "randuri", group: .firstSteps, name: "My own lines", how: "Your first free note in the journal.", art: "numauita", plant: "forget-me-not"),
         Herb(id: "exercitiu", group: .firstSteps, name: "My exercise", how: "The first exercise you wrote or changed in your bank.", art: "margareta", plant: "daisy"),
+        Herb(id: "zi", group: .firstSteps, name: "The first day noted", how: "The first day you told Fallow how it felt.", art: "cimbru", plant: "thyme", wholeHistory: true),
+        Herb(id: "obicei", group: .firstSteps, name: "A small habit", how: "The first time you lit up a small habit.", art: "busuioc", plant: "basil", wholeHistory: true),
         Herb(id: "seri5", group: .overTime, name: "5 evenings for me", how: "5 notes after exercises, any time.", art: "spic", plant: "wheat", level: 5),
         Herb(id: "seri15", group: .overTime, name: "15 evenings for me", how: "15 notes after exercises, any time.", art: "spic", plant: "wheat", level: 15),
         Herb(id: "seri30", group: .overTime, name: "30 evenings for me", how: "30 notes after exercises, any time.", art: "spic", plant: "wheat", level: 30),
@@ -79,6 +130,18 @@ struct Herb: Identifiable, Sendable {
         Herb(id: "luni3", group: .overTime, name: "Three seasons", how: "3 months planned, any of them.", art: "mesteacan", plant: "birch", level: 3),
         Herb(id: "banca5", group: .overTime, name: "My bank", how: "5 of your own exercises in the bank, written or changed.", art: "rozmarin", plant: "rosemary", level: 5),
         Herb(id: "semn", group: .overTime, name: "The month's sign", how: "You said in the month's reflection that you saw the sign you chose.", art: "macese", plant: "wild rose"),
+        Herb(id: "dar", group: .needs, name: "The first gift", how: "The first gift you gave yourself for a need.", art: "menta", plant: "mint", wholeHistory: true),
+        Herb(id: "dar10", group: .needs, name: "Ten gifts", how: "10 gifts given to yourself, any time.", art: "salvie", plant: "sage", level: 10, wholeHistory: true),
+        Herb(id: "harta", group: .needs, name: "The whole map", how: "Every need on your map got at least one gift.", art: "galbenele", plant: "marigold", wholeHistory: true),
+        Herb(id: "serie", group: .needs, name: "A series to the end", how: "Every gift of a series, given.", art: "melisa", plant: "lemon balm", wholeHistory: true),
+        Herb(id: "promisiune", group: .needs, name: "A promise kept", how: "A promise to yourself kept three months.", art: "sanziene", plant: "lady's bedstraw", wholeHistory: true),
+        Herb(id: "anual", group: .needs, name: "The gift of the year", how: "A yearly gift given in its year.", art: "iasomie", plant: "jasmine", wholeHistory: true),
+        Herb(id: "pauza", group: .hardMoments, name: "Two minutes", how: "Your first Two minutes of breathing.", art: "pelin", plant: "wormwood", wholeHistory: true),
+        Herb(id: "pauze10", group: .hardMoments, name: "Ten pauses", how: "10 times Two minutes, any time.", art: "pelin", plant: "wormwood", level: 10, wholeHistory: true),
+        Herb(id: "pornit", group: .hardMoments, name: "What set it off", how: "A line about what set off a hard moment, written after Two minutes.", art: "patlagina", plant: "plantain", wholeHistory: true),
+        Herb(id: "roata", group: .hardMoments, name: "My wheel", how: "The wheel's slices changed into your own words.", art: "coadasoricelului", plant: "yarrow", wholeHistory: true),
+        Herb(id: "cutie", group: .hardMoments, name: "The box", how: "The box for a hard day, opened.", art: "valeriana", plant: "valerian", wholeHistory: true),
+        Herb(id: "scrisoare", group: .hardMoments, name: "A letter for later", how: "A letter to yourself left in the box for a hard day.", art: "tataneasa", plant: "comfrey", wholeHistory: true),
         Herb(id: "libera", group: .surprises, name: "A free evening", how: "A Friday left free. Rest is an exercise too.", art: "mac", plant: "poppy", secret: true),
         Herb(id: "pas", group: .surprises, name: "The small step", how: "A small step chosen in the worry list.", art: "fraga", plant: "wild strawberry", secret: true),
         Herb(id: "parinte", group: .surprises, name: "The good parent", how: "The three gentle questions, answered.", art: "musetel", plant: "chamomile", secret: true),
@@ -118,7 +181,7 @@ struct Herb: Identifiable, Sendable {
         }
         let title = month.name.prefix(1).uppercased() + month.name.dropFirst()
         return Herb(
-            id: monthID(month), group: .firstSteps,
+            id: monthID(month), group: .seasons,
             name: "\(title)",
             how: "\(month.nameWithYear), closed with the month's reflection.",
             art: art, plant: plant
@@ -156,12 +219,29 @@ struct HerbTally: Equatable, Sendable {
     var parent = false
     /// [done, all] for the 28-day program, when its pack is in the bank.
     var program: (done: Int, all: Int)?
+    // The second catalogue, from everything in the vault.
+    var moodDays = 0
+    var habitDays = 0
+    var gifts = 0
+    var wholeMap = false
+    var seriesDone = false
+    var promiseKept = false
+    var yearlyKept = false
+    var pauses = 0
+    var pauseNote = false
+    var ownWheel = false
+    var boxOpened = false
+    var boxLetter = false
 
     static func == (a: HerbTally, b: HerbTally) -> Bool {
         a.intention == b.intention && a.evenings == b.evenings && a.worries == b.worries
             && a.reflections == b.reflections && a.free == b.free && a.own == b.own && a.months == b.months
             && a.sign == b.sign && a.rest == b.rest && a.step == b.step && a.parent == b.parent
             && a.program?.done == b.program?.done && a.program?.all == b.program?.all
+            && a.moodDays == b.moodDays && a.habitDays == b.habitDays && a.gifts == b.gifts
+            && a.wholeMap == b.wholeMap && a.seriesDone == b.seriesDone && a.promiseKept == b.promiseKept
+            && a.yearlyKept == b.yearlyKept && a.pauses == b.pauses && a.pauseNote == b.pauseNote
+            && a.ownWheel == b.ownWheel && a.boxOpened == b.boxOpened && a.boxLetter == b.boxLetter
     }
 }
 
@@ -217,6 +297,25 @@ enum Herbarium {
         if !program.isEmpty {
             t.program = (program.filter { done.contains($0.id) }.count, program.count)
         }
+
+        // The second catalogue counts everything, also from before the herbarium started.
+        t.moodDays = contents.moods.count
+        t.habitDays = contents.rhythmLog.values.filter { !$0.isEmpty }.count
+        let needs = contents.needsBook
+        t.gifts = needs.given.count
+        let shown = needs.allNeeds.map(\.id).filter { !needs.hiddenNeeds.contains($0) }
+        let fed = Set(needs.given.compactMap(\.needId))
+        t.wholeMap = shown.count >= 3 && shown.allSatisfy { fed.contains($0) }
+        let given = Set(needs.given.map(\.giftId))
+        t.seriesDone = needs.series.contains { !$0.giftIds.isEmpty && $0.giftIds.allSatisfy { given.contains($0) } }
+        t.promiseKept = needs.promises.contains { $0.kept.count >= 3 }
+        t.yearlyKept = needs.yearly.contains { !$0.kept.isEmpty }
+        t.pauses = contents.pauses.count
+        let pauseTitle = String(localized: "Two minutes")
+        t.pauseNote = contents.notes.contains { $0.kind == .free && $0.title == pauseTitle && filled($0.text) }
+        t.ownWheel = contents.wheel != nil
+        t.boxOpened = !(needs.box?.opened.isEmpty ?? true)
+        t.boxLetter = filled(needs.box?.letter)
         return t
     }
 
@@ -243,6 +342,20 @@ enum Herbarium {
         case "revenit": (facts.returned ? 1 : 0, 1)
         case "claude": (facts.asked ? 1 : 0, 1)
         case "program": t.program.map { ($0.done, $0.all) } ?? (0, 1)
+        case "zi": (t.moodDays, 1)
+        case "obicei": (t.habitDays, 1)
+        case "dar": (t.gifts, 1)
+        case "dar10": (t.gifts, 10)
+        case "harta": (t.wholeMap ? 1 : 0, 1)
+        case "serie": (t.seriesDone ? 1 : 0, 1)
+        case "promisiune": (t.promiseKept ? 1 : 0, 1)
+        case "anual": (t.yearlyKept ? 1 : 0, 1)
+        case "pauza": (t.pauses, 1)
+        case "pauze10": (t.pauses, 10)
+        case "pornit": (t.pauseNote ? 1 : 0, 1)
+        case "roata": (t.ownWheel ? 1 : 0, 1)
+        case "cutie": (t.boxOpened ? 1 : 0, 1)
+        case "scrisoare": (t.boxLetter ? 1 : 0, 1)
         default: (0, 1)
         }
     }
@@ -280,6 +393,13 @@ extension VaultContents {
         let today = DayKey.string(now, calendar: calendar)
         let returned = visit && book.lastVisit.map { Herbarium.daysBetween($0, today, calendar: calendar) > Herbarium.awayDays } == true
         let fresh = Herbarium.earn(&book, self, facts: HerbFacts(asked: askedClaude, returned: returned, today: today), now: now, calendar: calendar)
+        if (book.edition ?? 1) < Herb.edition {
+            // A book from before the new plants: what was already done is found together, once.
+            let added = Set(Herb.catalogue.filter(\.wholeHistory).map(\.id))
+            let found = fresh.filter { added.contains($0) }
+            if !found.isEmpty { book.found = (book.found ?? []) + found }
+            book.edition = Herb.edition
+        }
         if visit { book.lastVisit = today }
         if book != herbarium { herbarium = book }
         return fresh
@@ -289,6 +409,18 @@ extension VaultContents {
     mutating func pressPlant(_ id: String) {
         guard var book = herbarium, !book.seen.contains(id) else { return }
         book.seen.append(id)
+        book.found?.removeAll { $0 == id }
+        if book.found?.isEmpty == true { book.found = nil }
+        herbarium = book
+    }
+
+    /// A line of your own on a plant's page (empty takes it off).
+    mutating func setHerbLine(_ text: String, for id: String) {
+        guard var book = herbarium else { return }
+        let text = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        var lines = book.lines ?? [:]
+        lines[id] = text.isEmpty ? nil : text
+        book.lines = lines.isEmpty ? nil : lines
         herbarium = book
     }
 

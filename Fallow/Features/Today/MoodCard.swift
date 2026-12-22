@@ -29,6 +29,9 @@ struct MoodCard: View {
                 }
             }
             .sensoryFeedback(.selection, trigger: chosen)
+            if chosen != nil {
+                MoodLevelRow(day: todayKey)
+            }
             week
             if !linked, MoodHealth.isAvailable {
                 Button {
@@ -122,7 +125,7 @@ struct MoodMonthCard: View {
     var body: some View {
         let days = vault.contents?.moodDays(in: month) ?? []
         let tapped = days.compactMap { $0.mood }
-        if !tapped.isEmpty {
+        if !tapped.isEmpty || !(vault.contents?.moods.isEmpty ?? true) {
             NotebookCard {
                 HStack(alignment: .firstTextBaseline) {
                     SpecimenLabel(text: "Days")
@@ -146,6 +149,12 @@ struct MoodMonthCard: View {
                 }
                 .font(.caption2)
                 .foregroundStyle(Theme.inkMuted)
+                NavigationLink {
+                    MoodHistoryView()
+                } label: {
+                    Label { Text("How the days were") } icon: { Image(systemName: "calendar") }
+                }
+                .buttonStyle(.fallowRow)
             }
         }
     }
@@ -173,5 +182,51 @@ struct MoodMonthCard: View {
             .frame(width: 9, height: 9)
             text
         }
+    }
+}
+
+/// The finer step, as in Apple Health: seven plain dots from very unpleasant to very pleasant,
+/// under the faces. Optional, no numbers, nothing better or worse marked; only the chosen
+/// step's word shows. The face follows the step; the same dot again takes the step off.
+struct MoodLevelRow: View {
+    @Environment(Vault.self) private var vault
+    let day: String
+
+    var body: some View {
+        let level = vault.contents?.level(on: day)
+        VStack(alignment: .leading, spacing: 4) {
+            HStack(alignment: .firstTextBaseline) {
+                Text("More exactly, as in Health")
+                    .font(.caption)
+                    .foregroundStyle(Theme.inkMuted)
+                Spacer()
+                if let level {
+                    Text(MoodScale.label(level: level))
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(Theme.moss)
+                }
+            }
+            HStack(spacing: 0) {
+                ForEach(1...MoodScale.steps, id: \.self) { value in
+                    Button {
+                        try? vault.update { $0.chooseLevel(value, on: day) }
+                        MoodHealthSwitch.tapped(vault)
+                    } label: {
+                        Circle()
+                            .fill(level == value ? Theme.moss : Theme.paper.opacity(0.6))
+                            .overlay(Circle().strokeBorder(level == value ? Theme.moss : Theme.cardBorder, lineWidth: 1.5))
+                            .frame(width: 18, height: 18)
+                            .frame(maxWidth: .infinity, minHeight: 44)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(Text(MoodScale.label(level: value)))
+                    .accessibilityAddTraits(level == value ? .isSelected : [])
+                }
+            }
+            .sensoryFeedback(.selection, trigger: level)
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(Text("More exactly, as in Health"))
     }
 }

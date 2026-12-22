@@ -65,6 +65,8 @@ extension TransferFile {
         next.photoKey = current.photoKey ?? file.photoKey
         next.draft = current.draft ?? file.draft
         next.wheel = current.wheel ?? file.wheel
+        next.moodHealth = current.moodHealth ?? file.moodHealth
+        next.dayLevels = current.dayLevels.merging(file.dayLevels) { mine, _ in mine }
         next.pauses = union(current.pauses, file.pauses).sorted { $0.at < $1.at }
         next.sleepLog = current.sleepLog.merging(file.sleepLog) { mine, _ in mine }
         next.yearLetters = current.yearLetters.merging(file.yearLetters) { mine, _ in mine }
@@ -118,6 +120,12 @@ extension TransferFile {
         book.seen += other.seen.filter { !book.seen.contains($0) }
         book.lastVisit = [book.lastVisit, other.lastVisit].compactMap { $0 }.max()
         book.quiet = book.quiet ?? other.quiet
+        book.edition = [book.edition, other.edition].compactMap { $0 }.max()
+        let found = (book.found ?? []) + (other.found ?? []).filter { !(book.found ?? []).contains($0) }
+        let unpressed = found.filter { !book.seen.contains($0) }
+        book.found = unpressed.isEmpty ? nil : unpressed
+        let lines = (other.lines ?? [:]).merging(book.lines ?? [:]) { _, mine in mine }
+        book.lines = lines.isEmpty ? nil : lines
         return book
     }
 

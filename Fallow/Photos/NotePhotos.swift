@@ -1,107 +1,52 @@
-import PhotosUI
 import SwiftUI
-import TipKit
 
-/// The photos of a note being written: pick up to four, see them small, remove one, open one.
+/// Photos already kept with a note (adding them was taken out of Fallow): see them small,
+/// remove one, open one. Shown only for notes that have photos.
 struct NotePhotosSection: View {
-    @Environment(Vault.self) private var vault
     @Binding var photos: [String]?
-    @State private var picked: [PhotosPickerItem] = []
-    @State private var adding = false
-    @State private var failed = false
     @State private var showing: String?
-
-    static let limit = 4
 
     private var ids: [String] { photos ?? [] }
 
     var body: some View {
         Section {
-            if !ids.isEmpty {
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 10) {
-                        ForEach(ids, id: \.self) { id in
-                            NotePhoto(id: id)
-                                .frame(width: 84, height: 84)
-                                .clipShape(RoundedRectangle(cornerRadius: 6))
-                                .onTapGesture { showing = id }
-                                .accessibilityAddTraits(.isButton)
-                                .overlay(alignment: .topTrailing) {
-                                    Button {
-                                        withAnimation { photos = ids.filter { $0 != id } }
-                                    } label: {
-                                        Image(systemName: "xmark.circle.fill")
-                                            .symbolRenderingMode(.palette)
-                                            .foregroundStyle(.white, .black.opacity(0.55))
-                                            .font(.title3)
-                                            .padding(3)
-                                            // The circle stays small; the finger gets 44 points.
-                                            .frame(width: 44, height: 44, alignment: .topTrailing)
-                                            .contentShape(Rectangle())
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 10) {
+                    ForEach(ids, id: \.self) { id in
+                        NotePhoto(id: id)
+                            .frame(width: 84, height: 84)
+                            .clipShape(RoundedRectangle(cornerRadius: 6))
+                            .onTapGesture { showing = id }
+                            .accessibilityAddTraits(.isButton)
+                            .overlay(alignment: .topTrailing) {
+                                Button {
+                                    withAnimation {
+                                        let left = ids.filter { $0 != id }
+                                        photos = left.isEmpty ? nil : left
                                     }
-                                    .buttonStyle(.plain)
-                                    .accessibilityLabel(Text("Remove photo"))
+                                } label: {
+                                    Image(systemName: "xmark.circle.fill")
+                                        .symbolRenderingMode(.palette)
+                                        .foregroundStyle(.white, .black.opacity(0.55))
+                                        .font(.title3)
+                                        .padding(3)
+                                        // The circle stays small; the finger gets 44 points.
+                                        .frame(width: 44, height: 44, alignment: .topTrailing)
+                                        .contentShape(Rectangle())
                                 }
-                        }
-                    }
-                    .padding(.vertical, 4)
-                }
-            }
-            if ids.isEmpty {
-                if PhotosHint().shouldDisplay {
-                    HintView(PhotosHint(), inList: true)
-                        .listRowInsets(EdgeInsets())
-                }
-            }
-            if ids.count < Self.limit {
-                PhotosPicker(selection: $picked, maxSelectionCount: Self.limit - ids.count, matching: .images) {
-                    HStack {
-                        Label { Text("Add photos") } icon: { Image(systemName: "photo.on.rectangle") }
-                        if adding {
-                            Spacer()
-                            ProgressView()
-                        }
+                                .buttonStyle(.plain)
+                                .accessibilityLabel(Text("Remove photo"))
+                            }
                     }
                 }
-                .disabled(adding)
-            }
-            if failed {
-                Text("A photo could not be added.")
-                    .font(.footnote)
-                    .foregroundStyle(Theme.inkMuted)
+                .padding(.vertical, 4)
             }
         } header: {
             Text("Photos")
-        } footer: {
-            Text("Kept encrypted with your journal, without location or camera details.")
-        }
-        .onChange(of: picked) { _, items in
-            guard !items.isEmpty else { return }
-            Task { await add(items) }
         }
         .fullScreenCover(item: Binding(get: { showing.map(PhotoID.init) }, set: { showing = $0?.id })) { photo in
             PhotoViewer(id: photo.id)
         }
-    }
-
-    private func add(_ items: [PhotosPickerItem]) async {
-        adding = true
-        failed = false
-        defer {
-            adding = false
-            picked = []
-        }
-        var added = ids
-        for item in items where added.count < Self.limit {
-            guard let original = try? await item.loadTransferable(type: Data.self),
-                  let jpeg = PhotoPrep.jpeg(from: original),
-                  let id = try? vault.addPhoto(jpeg) else {
-                failed = true
-                continue
-            }
-            added.append(id)
-        }
-        photos = added.isEmpty ? nil : added
     }
 }
 

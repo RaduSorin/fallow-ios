@@ -74,7 +74,9 @@ struct NoteEditor: View {
                     Text("Note")
                 }
 
-                NotePhotosSection(photos: $draft.photos)
+                if !(draft.photos ?? []).isEmpty {
+                    NotePhotosSection(photos: $draft.photos)
+                }
 
                 if draft.kind == .free {
                     MomentsPicker { line in

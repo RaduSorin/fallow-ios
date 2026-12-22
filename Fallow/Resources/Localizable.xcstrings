@@ -402,16 +402,6 @@
         }
       }
     },
-    "A photo could not be added.": {
-      "localizations": {
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O poză nu a putut fi adăugată."
-          }
-        }
-      }
-    },
     "A plant for the herbarium": {
       "localizations": {
         "ro": {
@@ -528,16 +518,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Adaugă exerciții în bancă, din Eu, ca să le alegi aici."
-          }
-        }
-      }
-    },
-    "Add photos": {
-      "localizations": {
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Adaugă poze"
           }
         }
       }
@@ -2212,16 +2192,6 @@
         }
       }
     },
-    "Kept encrypted with your journal, without location or camera details.": {
-      "localizations": {
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Păstrate criptat cu jurnalul tău, fără locație sau detalii despre cameră."
-          }
-        }
-      }
-    },
     "Kept in your journal": {
       "localizations": {
         "ro": {
@@ -2438,16 +2408,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reflecția lunii, prima zi de luni, 20:00"
-          }
-        }
-      }
-    },
-    "Months": {
-      "localizations": {
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Luni"
           }
         }
       }
@@ -3268,16 +3228,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fotografiile în fișierul .fallow"
-          }
-        }
-      }
-    },
-    "Photos stay locked": {
-      "localizations": {
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fotografiile rămân încuiate"
           }
         }
       }
@@ -4848,16 +4798,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Deblochează"
-          }
-        }
-      }
-    },
-    "Up to four per note. They are encrypted with your journal and travel in the .fallow file.": {
-      "localizations": {
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Până la patru pe notă. Sunt criptate odată cu jurnalul și călătoresc în fișierul .fallow."
           }
         }
       }
@@ -8930,16 +8870,6 @@
         }
       }
     },
-    "After a guided exercise with a timer, its length goes to Health as mindful minutes. The face you tap on Today goes to Health as the day's mood, and moods logged in Health fill the days you did not tap. Nothing you wrote goes there.": {
-      "localizations": {
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "După un exercițiu ghidat cu cronometru, durata lui ajunge în Sănătate ca minute de mindfulness. Fața pe care o atingi pe Azi ajunge în Sănătate ca dispoziția zilei, iar dispozițiile notate în Sănătate completează zilele în care n-ai atins nimic. Nimic din ce ai scris nu ajunge acolo."
-          }
-        }
-      }
-    },
     "Anger": {
       "localizations": {
         "ro": {
@@ -9826,6 +9756,922 @@
           "stringUnit": {
             "state": "translated",
             "value": "Când deschizi un fișier .fallow, Fallow te întreabă acum dacă îl adaugi la ce ai sau înlocuiești tot. Dacă adaugi, tot ce ai scris aici rămâne și vine doar ce e nou."
+          }
+        }
+      }
+    },
+    "How the days were": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cum au fost zilele"
+          }
+        }
+      }
+    },
+    "Year before": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anul dinainte"
+          }
+        }
+      }
+    },
+    "Year after": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anul următor"
+          }
+        }
+      }
+    },
+    "Tap a month to see its days and to set a day you missed.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atinge o lună ca să-i vezi zilele și să completezi o zi pe care ai sărit-o."
+          }
+        }
+      }
+    },
+    "%lld good · %lld so-so · %lld hard": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld bune · %lld așa și așa · %lld grele"
+          }
+        }
+      }
+    },
+    "Days marked with a heart came from Apple Health and are changed there. What you set here goes to Health too.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zilele cu o inimă vin din Apple Health și se schimbă acolo. Ce alegi aici ajunge și în Health."
+          }
+        }
+      }
+    },
+    "From Apple Health": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Din Apple Health"
+          }
+        }
+      }
+    },
+    "Another app logged this day in Health. Fallow only shows it; change it in the Health app.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Altă aplicație a notat ziua asta în Health. Fallow doar o arată; o schimbi din aplicația Sănătate."
+          }
+        }
+      }
+    },
+    "Nothing set": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nimic ales"
+          }
+        }
+      }
+    },
+    "How was this day?": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cum a fost ziua asta?"
+          }
+        }
+      }
+    },
+    "Take it off in Fallow": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scoate-o din Fallow"
+          }
+        }
+      }
+    },
+    "Sync moods now": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sincronizează stările acum"
+          }
+        }
+      }
+    },
+    "%lld days from Health · %lld sent to Health": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld zile din Health · %lld trimise în Health"
+          }
+        }
+      }
+    },
+    "After a guided exercise with a timer, its length goes to Health as mindful minutes. The faces you set in Fallow, today or on an earlier day, go to Health as the day's mood, and every mood other apps logged in Health comes into Fallow. Fallow only changes what it wrote and deletes nothing there. Nothing you wrote goes there.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "După un exercițiu ghidat cu cronometru, durata lui ajunge în Health ca minute de mindfulness. Fețele alese în Fallow, azi sau într-o zi trecută, ajung în Health ca starea zilei, iar toate stările notate în Health de alte aplicații vin în Fallow. Fallow schimbă doar ce a scris el și nu șterge nimic acolo. Nimic din ce ai scris nu ajunge acolo."
+          }
+        }
+      }
+    },
+    "Your whole Health history": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tot istoricul din Health"
+          }
+        }
+      }
+    },
+    "In Month: every day you logged, a year at a time. Open a month and set a day you missed; it goes to Apple Health too.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "În Lună: fiecare zi notată, an cu an. Deschide o lună și completează o zi pe care ai sărit-o; ajunge și în Apple Health."
+          }
+        }
+      }
+    },
+    "With the Health link on, every mood logged in Health comes into Fallow, not only the last month. Fallow never changes what other apps wrote.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cu legătura cu Health pornită, toate stările notate în Health vin în Fallow, nu doar ultima lună. Fallow nu schimbă niciodată ce au scris alte aplicații."
+          }
+        }
+      }
+    },
+    "More exactly, as in Health": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mai exact, ca în Health"
+          }
+        }
+      }
+    },
+    "After the face, you can pick one of the seven steps Apple Health uses, from very unpleasant to very pleasant. It is optional.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "După față, poți alege una din cele șapte trepte din Apple Health, de la foarte neplăcută la foarte plăcută. E opțional."
+          }
+        }
+      }
+    },
+    "Very unpleasant": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foarte neplăcută"
+          }
+        }
+      }
+    },
+    "Unpleasant": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neplăcută"
+          }
+        }
+      }
+    },
+    "Slightly unpleasant": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ușor neplăcută"
+          }
+        }
+      }
+    },
+    "Neutral": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neutră"
+          }
+        }
+      }
+    },
+    "Slightly pleasant": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ușor plăcută"
+          }
+        }
+      }
+    },
+    "Pleasant": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plăcută"
+          }
+        }
+      }
+    },
+    "Very pleasant": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foarte plăcută"
+          }
+        }
+      }
+    },
+    "%@, %@": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, %2$@"
+          }
+        }
+      }
+    },
+    "Seasons": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anotimpuri"
+          }
+        }
+      }
+    },
+    "Hard moments": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Momente grele"
+          }
+        }
+      }
+    },
+    "The first time you did something for yourself here.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prima dată când ai făcut ceva pentru tine aici."
+          }
+        }
+      }
+    },
+    "What grows slowly, from coming back again and again.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce crește încet, din revenit iar și iar."
+          }
+        }
+      }
+    },
+    "One plant for each month you closed with its reflection.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O plantă pentru fiecare lună încheiată cu reflecția ei."
+          }
+        }
+      }
+    },
+    "For the gifts you give yourself, and the needs you keep fed.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pentru darurile pe care ți le faci și nevoile pe care le ții hrănite."
+          }
+        }
+      }
+    },
+    "Plants that grow on hard ground. They come when you stopped and took care of yourself.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plante care cresc pe pământ greu. Vin când te-ai oprit și ai avut grijă de tine."
+          }
+        }
+      }
+    },
+    "They come on their own, doing what you usually do in Fallow.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vin singure, din ce faci de obicei în Fallow."
+          }
+        }
+      }
+    },
+    "The first day noted": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prima zi notată"
+          }
+        }
+      }
+    },
+    "The first day you told Fallow how it felt.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prima zi în care i-ai spus lui Fallow cum a fost."
+          }
+        }
+      }
+    },
+    "thyme": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "cimbru"
+          }
+        }
+      }
+    },
+    "A small habit": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un obicei mic"
+          }
+        }
+      }
+    },
+    "The first time you lit up a small habit.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prima dată când ai aprins un obicei mic."
+          }
+        }
+      }
+    },
+    "basil": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "busuioc"
+          }
+        }
+      }
+    },
+    "The first gift": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Primul dar"
+          }
+        }
+      }
+    },
+    "The first gift you gave yourself for a need.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Primul dar pe care ți l-ai făcut pentru o nevoie."
+          }
+        }
+      }
+    },
+    "mint": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mentă"
+          }
+        }
+      }
+    },
+    "Ten gifts": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zece daruri"
+          }
+        }
+      }
+    },
+    "10 gifts given to yourself, any time.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10 daruri făcute ție, oricând."
+          }
+        }
+      }
+    },
+    "sage": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "salvie"
+          }
+        }
+      }
+    },
+    "The whole map": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toată harta"
+          }
+        }
+      }
+    },
+    "Every need on your map got at least one gift.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fiecare nevoie de pe hartă a primit cel puțin un dar."
+          }
+        }
+      }
+    },
+    "marigold": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "gălbenele"
+          }
+        }
+      }
+    },
+    "A series to the end": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O serie până la capăt"
+          }
+        }
+      }
+    },
+    "Every gift of a series, given.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toate darurile unei serii, făcute."
+          }
+        }
+      }
+    },
+    "lemon balm": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "melisă"
+          }
+        }
+      }
+    },
+    "A promise kept": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O promisiune ținută"
+          }
+        }
+      }
+    },
+    "A promise to yourself kept three months.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O promisiune față de tine ținută trei luni."
+          }
+        }
+      }
+    },
+    "lady's bedstraw": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sânziene"
+          }
+        }
+      }
+    },
+    "The gift of the year": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Darul anului"
+          }
+        }
+      }
+    },
+    "A yearly gift given in its year.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un dar de an făcut în anul lui."
+          }
+        }
+      }
+    },
+    "jasmine": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iasomie"
+          }
+        }
+      }
+    },
+    "Your first Two minutes of breathing.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Primele tale Două minute de respirație."
+          }
+        }
+      }
+    },
+    "wormwood": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pelin"
+          }
+        }
+      }
+    },
+    "Ten pauses": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zece pauze"
+          }
+        }
+      }
+    },
+    "10 times Two minutes, any time.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De 10 ori Două minute, oricând."
+          }
+        }
+      }
+    },
+    "A line about what set off a hard moment, written after Two minutes.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un rând despre ce a pornit un moment greu, scris după Două minute."
+          }
+        }
+      }
+    },
+    "plantain": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pătlagină"
+          }
+        }
+      }
+    },
+    "My wheel": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Roata mea"
+          }
+        }
+      }
+    },
+    "The wheel's slices changed into your own words.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feliile roții schimbate în cuvintele tale."
+          }
+        }
+      }
+    },
+    "yarrow": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "coada-șoricelului"
+          }
+        }
+      }
+    },
+    "The box": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cutia"
+          }
+        }
+      }
+    },
+    "The box for a hard day, opened.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cutia pentru o zi grea, deschisă."
+          }
+        }
+      }
+    },
+    "valerian": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "valeriană"
+          }
+        }
+      }
+    },
+    "A letter for later": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O scrisoare pentru mai târziu"
+          }
+        }
+      }
+    },
+    "A letter to yourself left in the box for a hard day.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O scrisoare către tine lăsată în cutia pentru o zi grea."
+          }
+        }
+      }
+    },
+    "comfrey": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tătăneasă"
+          }
+        }
+      }
+    },
+    "Contents": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuprins"
+          }
+        }
+      }
+    },
+    "Chapter %@": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capitolul %@"
+          }
+        }
+      }
+    },
+    "Chapter %@, %@": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capitolul %1$@, %2$@"
+          }
+        }
+      }
+    },
+    "Previous page": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pagina de dinainte"
+          }
+        }
+      }
+    },
+    "Next page": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pagina următoare"
+          }
+        }
+      }
+    },
+    "Your line": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rândul tău"
+          }
+        }
+      }
+    },
+    "What was it like? A line for this page.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cum a fost? Un rând pentru pagina asta."
+          }
+        }
+      }
+    },
+    "Found in the notebook": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Găsite în caiet"
+          }
+        }
+      }
+    },
+    "The herbarium has new chapters. Looking through what you already wrote, Fallow found these for you.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ierbarul are capitole noi. Răsfoind ce ai scris deja, Fallow a găsit astea pentru tine."
+          }
+        }
+      }
+    },
+    "The herbarium is a book": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ierbarul e o carte"
+          }
+        }
+      }
+    },
+    "Turn its pages left and right: a contents page and six chapters. Each pressed plant has its page, with room for a line of your own.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Îi răsfoiești paginile stânga-dreapta: un cuprins și șase capitole. Fiecare plantă presată are pagina ei, cu loc pentru un rând al tău."
+          }
+        }
+      }
+    },
+    "14 new plants": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "14 plante noi"
+          }
+        }
+      }
+    },
+    "New chapters for your needs and for hard moments. What you already did counts: Fallow looks through your notebook once and finds them for you.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capitole noi pentru nevoile tale și pentru momentele grele. Ce ai făcut deja contează: Fallow îți răsfoiește caietul o dată și le găsește pentru tine."
+          }
+        }
+      }
+    },
+    "%lld new plants": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld new plant"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld new plants"
+                }
+              }
+            }
+          }
+        },
+        "ro": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld plantă nouă"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld plante noi"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld de plante noi"
+                }
+              }
+            }
           }
         }
       }
